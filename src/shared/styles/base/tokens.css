@@ -1,0 +1,23 @@
+:root{
+    /* Colors */
+    --background: hsl(0, 0%, 6%);
+
+    --surface: hsl(0, 0%, 8%);
+    --surface-raised: hsl(0, 0%, 10%);
+    --surface-overlay: hsl(0, 0%, 12%);
+
+    --primary: hsl(120, 60%, 50%);
+    --primary-raised: hsl(120, 60%, 60%);
+
+    --accent: hsl(120, 60%, 40%);
+    --accent-sunken: hsl(120, 60%, 30%);
+
+    /* Sizings */
+    --radius: 6px;
+    --thickness: 1px;
+
+    --navbar-height: 4em;
+
+    /* Timings */
+    --transition-delay: 100ms;
+}
