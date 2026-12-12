@@ -18,7 +18,7 @@ export function LandingPage(){
                     variant="primary"
                     path="/daily"
                     label="Daily"
-                    summary="The same for everyone questions once a day."
+                    summary="The same questions for everyone once a day."
                 />
                 <ModeCard
                     path="/solo"
