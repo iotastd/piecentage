@@ -1,0 +1,29 @@
+/* All pages */
+.page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Specific pages */
+#page-landing{
+    justify-content: center;
+
+    row-gap: 1em;
+    padding-inline: 1em;
+}
+
+#page-game{
+    justify-content: space-between;
+    padding-bottom: 3em;
+}
+#button-action{
+    padding: 0.8em 2em;
+
+    > *{
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,58 @@
+.navbar{
+    display: flex;
+    width: 100%;
+
+    padding-inline: 0.4em;
+}
+
+.navigator{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    padding: 0.5em 0.3em;
+
+    > .body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        gap: 0.1em;
+        padding: 0.5em 0.7em;
+        border-radius: var(--radius);
+
+        > .label{
+            color: var(--summary);
+            font-weight: normal;
+        }
+        > .icon{
+            fill: var(--icon);
+            font-size: 1.4rem;
+        }
+        > .icon.inactive{display: flex;}
+        > .icon.active{display: none;}
+    }
+}
+.navigator.active{
+    > .body{
+        background: var(--surface-raised);
+
+        > .label{
+            color: var(--label);
+        }
+        > .icon.inactive{display: none;}
+        > .icon.active{display: flex;}
+    }
+}
+.navigator.lead{
+    margin-right: auto;
+}
+
+/* States */
+
+@media (min-width: 400px) {
+    .navigator:not(.active):hover > .body{
+        background: var(--surface);
+    }
+}

@@ -1,7 +1,37 @@
+import { useEffect } from "react";
+import { PageHeader } from "@components";
+import { ModeCard } from "./components/ModeCard/ModeCard";
+
 export function LandingPage(){
+    useEffect(() => {
+        document.title = "Piecentage";
+    }, []);
+
     return(
         <main id="page-landing" className="page" >
-            <h1>Piecentage [prototype]</h1>
+            <PageHeader
+                title="Pick your pie."
+                subtitle="How do you want to play?"
+            />
+            <section id="modes" className="container-y">
+                <ModeCard
+                    variant="primary"
+                    path="/daily"
+                    label="Daily"
+                    summary="The same for everyone questions once a day."
+                />
+                <ModeCard
+                    path="/solo"
+                    label="Solo"
+                    summary="Singleplayer mode with unlimited pies."
+                />
+                <ModeCard
+                    path="/"
+                    label="Online"
+                    summary="Play multiplayer with friends or ranked."
+                    isLocked
+                />
+            </section>
         </main>
     );
 }

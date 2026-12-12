@@ -1,0 +1,63 @@
+/* Base */
+.card{
+    cursor: pointer;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: repeat(auto, 2);
+    grid-template-areas:
+    "label icon"
+    "summary icon";
+
+    width: 100%;
+    text-decoration: none;
+    border: var(--thickness) dashed transparent;
+    border-radius: var(--radius);
+    background: var(--surface);
+    outline: none;
+
+    padding: 1em;
+    transition: var(--transition-delay) all;
+}
+/* Variants */
+.card.primary{
+    border-color: var(--accent);
+}
+
+/* Childrens */
+.label{
+    grid-area: label;
+
+    font-weight: bolder;
+    letter-spacing: 0.11ch;
+}
+.summary{
+    grid-area: summary;
+    color: var(--summary);
+}
+.icon{
+    grid-area: icon;
+    align-self: center;
+    justify-self: center;
+    fill: var(--icon);
+    font-size: 1.4rem;
+    margin: 0.5em;
+}
+
+/* States */
+.card.locked{
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+@media (min-width: 400px) {
+    .card:not(.locked):is(:hover, :focus){
+        scale: 1.02;
+
+        &.solid{
+            background: var(--surface-raised);
+        }
+        &.primary{
+            background: var(--accent);
+        }
+    }
+}

@@ -1,13 +1,12 @@
 *::before,
 *::after,
 *{
-    color: $color-text-label;
-    font-family: $font-roboto, Arial, Helvetica, sans-serif;
+    color: var(--label);
+    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
 
     border: none;
     background: transparent;
 
-    font-size: 1rem;
     box-sizing: border-box;
 
     padding: 0;
@@ -20,7 +19,7 @@ body, #root{
     width: 100%;
     height: 100dvh;
 
-    background-color: $color-base-background;
+    background-color: var(--background);
 }
 body{
     align-items: center;

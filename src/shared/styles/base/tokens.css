@@ -1,22 +1,28 @@
 :root{
     /* Colors */
+    color-scheme: dark;
+
     --background: hsl(0, 0%, 6%);
 
     --surface: hsl(0, 0%, 8%);
     --surface-raised: hsl(0, 0%, 10%);
     --surface-overlay: hsl(0, 0%, 12%);
 
-    --primary: hsl(120, 60%, 50%);
-    --primary-raised: hsl(120, 60%, 60%);
+    --primary: hsl(15, 54%, 40%);
+    --primary-raised: hsl(15, 54%, 50%);
 
-    --accent: hsl(120, 60%, 40%);
-    --accent-sunken: hsl(120, 60%, 30%);
+    --accent: hsl(15, 54%, 30%);
+    --accent-sunken: hsl(15, 54%, 12%);
+
+    --label: hsl(0, 0%, 100%);
+    --summary: hsl(0, 0%, 80%);
+    --icon: hsl(0, 0%, 60%);
 
     /* Sizings */
-    --radius: 6px;
+    --radius: 12px;
     --thickness: 1px;
 
-    --navbar-height: 4em;
+    --media-sm: 400px;
 
     /* Timings */
     --transition-delay: 100ms;
