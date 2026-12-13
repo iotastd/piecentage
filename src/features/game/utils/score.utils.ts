@@ -10,9 +10,9 @@ export interface Tier{
 export const TIERS: Tier[] = [
     { label: "Perfect", min: 0.99, color: "var(--slice-3)" },
     { label: "Great", min: 0.9, color: "var(--slice-3)" },
-    { label: "Good", min: 0.85, color: "var(--slice-3)" },
-    { label: "Average", min: 0.6, color: "var(--slice-2)" },
-    { label: "Poor", min: 0.3, color: "var(--slice-4)" },
+    { label: "Good", min: 0.8, color: "var(--slice-3)" },
+    { label: "Average", min: 0.45, color: "var(--slice-2)" },
+    { label: "Poor", min: 0.25, color: "var(--slice-4)" },
     { label: "Terrible", min: 0, color: "var(--slice-1)" },
 ];
 
