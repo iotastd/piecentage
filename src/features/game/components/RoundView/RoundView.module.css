@@ -1,0 +1,14 @@
+.controls{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    row-gap: 0.8em;
+}
+.score{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5.5rem;
+}

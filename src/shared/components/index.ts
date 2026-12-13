@@ -1,3 +1,6 @@
+export * from "./blocks/Card/Card";
+export * from "./blocks/Card/Card.types";
+
 export * from "./blocks/PageHeader/PageHeader";
 export * from "./blocks/PageHeader/PageHeader.types";
 

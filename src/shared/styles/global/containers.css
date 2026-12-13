@@ -6,3 +6,13 @@
     max-width: var(--media-sm);
     row-gap: 0.5em;
 }
+.container-x{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+
+    width: 100%;
+    max-width: var(--media-sm);
+    column-gap: 0.5em;
+}

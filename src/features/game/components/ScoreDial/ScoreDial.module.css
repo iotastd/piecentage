@@ -1,0 +1,35 @@
+.figure{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.3em;
+}
+.dial{
+    display: grid;
+    place-items: center;
+
+    flex: none;
+    border-radius: 50%;
+}
+.dial.sm{
+    width: 64px;
+    height: 64px;
+}
+.dial.lg{
+    width: 200px;
+    height: 200px;
+}
+.number{
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.sm > .number{
+    font-size: 1.1rem;
+}
+.lg > .number{
+    font-size: 3rem;
+}
+.caption{
+    color: var(--summary);
+    font-size: 0.8rem;
+}

@@ -1,0 +1,30 @@
+.scroll{
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--media-sm);
+    row-gap: 0.5em;
+    margin-block: 0.5em 1em;
+    border-radius: var(--radius);
+
+    > *{
+        flex: none;
+    }
+}
+.scroll::-webkit-scrollbar{
+    display: none;
+}
+.duo{
+    display: flex;
+    justify-content: center;
+    column-gap: 1.5em;
+}
+.label{
+    color: var(--summary);
+    font-size: 0.8rem;
+}

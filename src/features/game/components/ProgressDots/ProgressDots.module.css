@@ -1,0 +1,17 @@
+.dots{
+    display: flex;
+    column-gap: 0.4em;
+    padding: 0.15em 0;
+}
+.dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--surface);
+    outline: var(--thickness) solid var(--icon);
+    transition: var(--transition-delay) all;
+}
+.dot.active{
+    background: var(--primary);
+    outline-color: var(--primary);
+}

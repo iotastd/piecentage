@@ -4,6 +4,9 @@
 
     padding-inline: 0.4em;
 }
+.navbar.centered{
+    justify-content: center;
+}
 
 .navigator{
     display: flex;
@@ -11,6 +14,7 @@
     justify-content: center;
 
     text-decoration: none;
+    font: inherit;
     padding: 0.5em 0.3em;
 
     > .body{
@@ -45,6 +49,9 @@
         > .icon.active{display: flex;}
     }
 }
+.navigator:is(a, button){
+    cursor: pointer;
+}
 .navigator.lead{
     margin-right: auto;
 }
@@ -55,4 +62,4 @@
     .navigator:not(.active):hover > .body{
         background: var(--surface);
     }
-}
+}

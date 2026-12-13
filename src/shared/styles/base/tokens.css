@@ -18,6 +18,15 @@
     --summary: hsl(0, 0%, 80%);
     --icon: hsl(0, 0%, 60%);
 
+    --slice-1: hsl(15, 63%, 60%);
+    --slice-2: hsl(210, 49%, 61%);
+    --slice-3: hsl(91, 22%, 56%);
+    --slice-4: hsl(38, 70%, 70%);
+    --slice-5: hsl(276, 41%, 75%);
+    --slice-6: hsl(159, 27%, 65%);
+    --slice-7: hsl(0, 57%, 75%);
+    --slice-8: hsl(49, 7%, 67%);
+
     /* Sizings */
     --radius: 12px;
     --thickness: 1px;
