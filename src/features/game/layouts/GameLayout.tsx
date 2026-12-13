@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+    MdBalance,
     MdCheck,
     MdChevronLeft,
     MdOutlineLock,
@@ -34,6 +35,22 @@ async function copyText(text: string){
     }catch{
         return copyFallback(text);
     }
+}
+
+function CompareButton(){
+    const showGuess = useGameStore(state => state.showGuess);
+    const setShowGuess = useGameStore(state => state.setShowGuess);
+
+    return(
+        <Navigator
+            id="button-compare"
+            icons={[MdBalance, MdBalance]}
+            active={!showGuess}
+            onClick={() => setShowGuess(!showGuess)}
+            title="Compare"
+            variant="toggle"
+        />
+    )
 }
 
 function CopyResultButton({ mode, history }: { mode: GameMode; history: Round[] }){
@@ -101,10 +118,14 @@ export function GameNavbar(){
                     ariaLabel={lockMode ? "Exit lock mode" : "Lock slices"}
                     title={lockMode ? "Exit lock mode" : "Lock slices"}
                     onClick={() => setLockMode(!lockMode)}
+                    variant="toggle"
                 />
             )}
             {(game.over) && (
                 <CopyResultButton key={mode} mode={mode} history={game.history} />
+            )}
+            {(game.done && !game.over) && (
+                <CompareButton key={mode} />
             )}
         </Navbar>
     );

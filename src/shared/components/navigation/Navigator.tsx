@@ -16,6 +16,7 @@ export function Navigator({
     role,
     ariaLabel,
     title,
+    variant = "default"
 }: NavigatorProps){
     const [IconInactive, IconActive] = icons;
     const tooltip = title ?? ariaLabel ?? label;
@@ -24,7 +25,8 @@ export function Navigator({
         styles.navigator,
         isActive && styles.active,
         lead && styles.lead,
-        className && styles[className]
+        className && styles[className],
+        styles[variant]
     );
 
     const body = (

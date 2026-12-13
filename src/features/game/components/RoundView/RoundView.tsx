@@ -17,7 +17,7 @@ export function RoundView({ mode }: RoundViewProps){
     const toggleLock = useGameStore(state => state.toggleLock);
     const submit = useGameStore(state => state.submit);
     const next = useGameStore(state => state.next);
-    const [showGuess, setShowGuess] = useState(false);
+    const showGuess = useGameStore(state => state.showGuess);
 
     const question = game.deck[game.round];
     const last = game.round === game.deck.length - 1;
@@ -45,16 +45,6 @@ export function RoundView({ mode }: RoundViewProps){
             </div>
             <ProgressDots total={game.deck.length} current={game.round} />
             <div className="container-x">
-                {game.done && (
-                    <Button
-                        id="button-switch"
-                        icon={MdCompareArrows}
-                        ariaLabel={showGuess ? "Show actual answer" : "Show your guess"}
-                        title={showGuess ? "Show actual answer" : "Show your guess"}
-                        active={showGuess}
-                        onClick={() => setShowGuess(current => !current)}
-                    />
-                )}
                 <Button
                     id="button-action"
                     variant="primary"

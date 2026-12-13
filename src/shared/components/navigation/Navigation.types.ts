@@ -9,6 +9,7 @@ export interface NavigatorProps{
     icons?: [IconType?, IconType?];
     lead?: boolean;
     active?: boolean;
+    variant?: "default" | "toggle";
     pressed?: boolean;
     role?: "tab";
     ariaLabel?: string;

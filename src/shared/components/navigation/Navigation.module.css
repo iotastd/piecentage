@@ -60,6 +60,14 @@
 .navigator.lead{
     margin-right: auto;
 }
+.navigator.toggle.active{
+    > .body{
+        background: var(--icon);
+        > .icon{
+            fill: var(--background);
+        }
+    }
+}
 
 /* States */
 
