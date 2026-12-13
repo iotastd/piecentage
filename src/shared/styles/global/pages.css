@@ -42,7 +42,7 @@
 }
 
 /* Specific pages */
-#page-landing{
+#page-landing, #page-inbox{
     justify-content: center;
 
     row-gap: 1em;

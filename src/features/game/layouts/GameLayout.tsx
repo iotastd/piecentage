@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import {
     MdBalance,
     MdCheck,
@@ -135,7 +135,9 @@ export function GameLayout(){
     return(
         <>
         <GameNavbar />
-        <Outlet />
+        <ViewTransition update="page-transition">
+            <Outlet />
+        </ViewTransition>
         </>
     );
 }

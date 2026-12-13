@@ -1,7 +1,7 @@
 import type { RouteObject } from "react-router";
 import { authRoutes } from "./auth.routes";
 import { AppProvider } from "@providers";
-import { GamePage, GameLayout, LandingPage } from "@features";
+import { GamePage, GameLayout, LandingPage, InboxPage, UserProfilePage } from "@features";
 import { AppLayout } from "@layouts";
 
 export const appRoutes: RouteObject[] = [
@@ -17,6 +17,14 @@ export const appRoutes: RouteObject[] = [
                         index: true,
                         element: <LandingPage />
                     },
+                    {
+                        path: "/inbox",
+                        element: <InboxPage />
+                    },
+                    {
+                        path: "/user/:username",
+                        element: <UserProfilePage />
+                    }
                 ],
             },
             {
