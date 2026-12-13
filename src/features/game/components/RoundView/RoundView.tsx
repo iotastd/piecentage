@@ -1,6 +1,3 @@
-import { useState } from "react";
-import { MdCompareArrows } from "react-icons/md";
-
 import { cx } from "@utils";
 import { Button, PieChart, ScoreDial } from "@components";
 import { useGameStore } from "@features/game/stores";
