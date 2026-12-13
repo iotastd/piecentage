@@ -1,12 +1,13 @@
 import type { IconType } from "react-icons";
 
 export interface ButtonProps{
-    id?: string,
+    id?: string;
     label?: string;
     icon?: IconType;
     variant?: "primary" | "solid";
-    pressed?: boolean;
+    active?: boolean;
     disabled?: boolean;
     ariaLabel?: string;
+    title?: string;
     onClick?: () => void;
 }

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { PageHeader } from "@components";
-import { ModeCard } from "./components/ModeCard/ModeCard";
+import { ModeCard } from "./components";
 
 export function LandingPage(){
     useEffect(() => {
@@ -8,12 +8,12 @@ export function LandingPage(){
     }, []);
 
     return(
-        <main id="page-landing" className="page" >
+        <main id="page-landing" className="page">
             <PageHeader
                 title="Pick your pie."
                 subtitle="How do you want to play?"
             />
-            <section id="modes" className="container-y">
+            <section id="modes" className="container-y" aria-label="Game modes">
                 <ModeCard
                     variant="primary"
                     path="/daily"

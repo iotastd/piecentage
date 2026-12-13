@@ -5,8 +5,8 @@
     --background: hsl(0, 0%, 6%);
 
     --surface: hsl(0, 0%, 8%);
-    --surface-raised: hsl(0, 0%, 10%);
-    --surface-overlay: hsl(0, 0%, 12%);
+    --surface-raised: hsl(0, 0%, 12%);
+    --surface-overlay: hsl(0, 0%, 18%);
 
     --primary: hsl(15, 54%, 40%);
     --primary-raised: hsl(15, 54%, 50%);
@@ -34,5 +34,8 @@
     --media-sm: 400px;
 
     /* Timings */
-    --transition-delay: 100ms;
+    --delay-all: 100ms;
+    --delay-page: 200ms;
+
+    --blur-sm: 6px;
 }

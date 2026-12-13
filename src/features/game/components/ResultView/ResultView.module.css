@@ -24,7 +24,7 @@
     justify-content: center;
     column-gap: 1.5em;
 }
-.label{
-    color: var(--summary);
-    font-size: 0.8rem;
+.summary{
+    color: var(--icon);
+    font-size: 0.6rem;
 }

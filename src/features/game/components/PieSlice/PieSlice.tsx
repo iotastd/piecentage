@@ -1,4 +1,5 @@
-import { isFull, RADIUS, sectorPath } from "../../utils/pie.utils";
+import { isFull, RADIUS, sectorPath } from "@features/game/utils";
+
 import type { PieSliceProps } from "./PieSlice.types";
 
 export function PieSlice({ start, end, fill, className, onClick }: PieSliceProps){

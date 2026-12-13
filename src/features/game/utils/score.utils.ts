@@ -1,5 +1,5 @@
-import type { Round } from "../types/game.types";
-import { TOTAL } from "./pie.utils";
+import { TOTAL } from "@utils";
+import type { Round } from "../types";
 
 export interface Tier{
     label: string;
@@ -8,10 +8,12 @@ export interface Tier{
 }
 
 export const TIERS: Tier[] = [
-    { label: "Spot on", min: 0.85, color: "var(--slice-3)" },
-    { label: "Close", min: 0.6, color: "var(--slice-2)" },
-    { label: "Getting warm", min: 0.3, color: "var(--slice-4)" },
-    { label: "Far off", min: 0, color: "var(--slice-1)" },
+    { label: "Perfect", min: 0.99, color: "var(--slice-3)" },
+    { label: "Great", min: 0.9, color: "var(--slice-3)" },
+    { label: "Good", min: 0.85, color: "var(--slice-3)" },
+    { label: "Average", min: 0.6, color: "var(--slice-2)" },
+    { label: "Poor", min: 0.3, color: "var(--slice-4)" },
+    { label: "Terrible", min: 0, color: "var(--slice-1)" },
 ];
 
 // 0 (nothing in common) to 1000 (exact match).

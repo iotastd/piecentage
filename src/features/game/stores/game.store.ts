@@ -1,8 +1,7 @@
 import { create } from "zustand";
 import { saveStorage } from "@utils";
-import type { Game, GameMode } from "../types/game.types";
-import { createGame, dailyKey, freshRound, loadBest, saveBest, today } from "../utils/game.utils";
-import { totalScore } from "../utils/score.utils";
+import type { Game, GameMode } from "../types";
+import { createGame, dailyKey, freshRound, loadBest, saveBest, today, totalScore } from "../utils";
 
 interface GameStore{
     games: Record<GameMode, Game>;

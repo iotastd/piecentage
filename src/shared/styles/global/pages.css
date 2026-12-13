@@ -1,3 +1,33 @@
+/* Page Animations */
+
+@keyframes page-load-in {
+    from {
+        translate: 0 10px;
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes page-load-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        translate: 0 10px;
+        opacity: 0;
+    }
+}
+
+::view-transition-old(.page-transition) {
+    animation: page-load-out var(--delay-page) ease both;
+}
+
+::view-transition-new(.page-transition) {
+    animation: page-load-in var(--delay-page) ease both;
+}
+
 /* All pages */
 .page{
     display: flex;
@@ -7,6 +37,8 @@
     width: 100%;
     flex: 1;
     min-height: 0;
+
+    overflow: auto;
 }
 
 /* Specific pages */
@@ -23,7 +55,7 @@
 }
 #button-action{
     padding: 0.8em 2em;
-    margin-bottom: 3em;
+    margin-bottom: max(1.5em, env(safe-area-inset-bottom));
 
     > *{
         font-size: 1.2rem;

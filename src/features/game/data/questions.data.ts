@@ -1,4 +1,4 @@
-import type { Question } from "../types/game.types";
+import type { Question } from "../types";
 
 export const ROUNDS = 5;
 

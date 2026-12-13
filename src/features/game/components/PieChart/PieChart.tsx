@@ -1,12 +1,21 @@
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { MdOutlineLock, MdOutlineLockOpen } from "react-icons/md";
+
 import { cx } from "@utils";
-import { useMorph } from "../../hooks/useMorph";
-import { beginDrag, stepDrag } from "../../utils/drag.utils";
-import type { DragState } from "../../utils/drag.utils";
-import { layoutLabels } from "../../utils/labels.utils";
-import { moveBoundary, polar, sliceColor, spreadHandles, sumTo } from "../../utils/pie.utils";
+import { useMorph } from "@features/game/hooks";
+import {
+    beginDrag,
+    stepDrag,
+    layoutLabels,
+    moveBoundary,
+    polar,
+    sliceColor,
+    spreadHandles,
+    sumTo,
+    type DragState,
+} from "@features/game/utils";
+
 import { PieSlice } from "../PieSlice/PieSlice";
 import type { PieChartProps } from "./PieChart.types";
 import styles from "./PieChart.module.css";

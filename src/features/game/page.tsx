@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import type { MouseEvent } from "react";
 import { useRouteName } from "@hooks";
-import { Results } from "./components/Results/Results";
-import { RoundView } from "./components/RoundView/RoundView";
-import { useGameStore } from "./stores/game.store";
-import type { GameMode } from "./types/game.types";
+import { ResultView, RoundView } from "@features/game/components";
+import { useGameStore } from "@features/game/stores";
+import type { GameMode } from "@features/game/types";
 
 interface GamePageProps{
     mode: GameMode;
@@ -51,7 +50,7 @@ export function GamePage({ mode }: GamePageProps){
     return(
         <main id="page-game" className="page" onClick={leaveLockMode}>
             {game.over ? (
-                <Results mode={mode} game={game} />
+                <ResultView mode={mode} game={game} />
             ) : (
                 <RoundView key={game.round} mode={mode} />
             )}

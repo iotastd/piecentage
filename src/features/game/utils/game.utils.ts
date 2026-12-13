@@ -1,7 +1,6 @@
-import { shuffle, seededRandom, loadStorage, saveStorage } from "@utils";
-import { QUESTIONS, ROUNDS } from "../data/questions.data";
-import type { Game, GameMode, Question, Round } from "../types/game.types";
-import { evenSplit, TOTAL } from "./pie.utils";
+import { evenSplit, loadStorage, saveStorage, seededRandom, shuffle, TOTAL } from "@utils";
+import { QUESTIONS, ROUNDS } from "../data";
+import type { Game, GameMode, Question, Round } from "../types";
 
 const BEST_KEY = "pc-best";
 

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { MdCompareArrows } from "react-icons/md";
-import { Button } from "@components";
-import { useGameStore } from "../../stores/game.store";
-import { scoreGuess, tierFor } from "../../utils/score.utils";
-import { PieChart } from "../PieChart/PieChart";
-import { ProgressDots } from "../ProgressDots/ProgressDots";
-import { QueryHeader } from "../QueryHeader/QueryHeader";
-import { ScoreDial } from "../ScoreDial/ScoreDial";
+
+import { cx } from "@utils";
+import { Button, PieChart, ScoreDial } from "@components";
+import { useGameStore } from "@features/game/stores";
+import { scoreGuess, tierFor } from "@features/game/utils";
+import { QueryHeader, ProgressDots } from "@features/game/components";
+
 import type { RoundViewProps } from "./RoundView.types";
 import styles from "./RoundView.module.css";
 
@@ -38,8 +38,10 @@ export function RoundView({ mode }: RoundViewProps){
             onToggleLock={index => toggleLock(mode, index)}
         />
         <div className={styles.controls}>
-            <div className={styles.score}>
-                {game.done && <ScoreDial score={score} numbered caption={tierFor(score).label} />}
+            <div className={cx(styles.scoreWrap, game.done && styles.active)} aria-live="polite">
+                <div className={styles.score}>
+                    {game.done && <ScoreDial score={score} numbered caption={tierFor(score).label} />}
+                </div>
             </div>
             <ProgressDots total={game.deck.length} current={game.round} />
             <div className="container-x">
@@ -47,8 +49,9 @@ export function RoundView({ mode }: RoundViewProps){
                     <Button
                         id="button-switch"
                         icon={MdCompareArrows}
-                        ariaLabel="Switch view"
-                        pressed={showGuess}
+                        ariaLabel={showGuess ? "Show actual answer" : "Show your guess"}
+                        title={showGuess ? "Show actual answer" : "Show your guess"}
+                        active={showGuess}
                         onClick={() => setShowGuess(current => !current)}
                     />
                 )}

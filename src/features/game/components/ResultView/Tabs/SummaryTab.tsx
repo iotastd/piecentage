@@ -1,25 +1,23 @@
-import { Card } from "@components";
-import { TIERS, biggestMiss, roundScore, tierFor, totalScore } from "../../utils/score.utils";
-import { Legend } from "../Legend/Legend";
-import { MiniPie } from "../MiniPie/MiniPie";
-import { ScoreDial } from "../ScoreDial/ScoreDial";
-import type { Round } from "../../types/game.types";
-import type { ResultViewProps } from "./results.types";
-import styles from "./results.module.css";
+import { Card, Legend, MiniPie, ScoreDial } from "@components";
+import type { Round } from "@features/game/types";
+import { TIERS, biggestMiss, roundScore, tierFor, totalScore } from "@features/game/utils";
+
+import type { ResultViewProps } from "../ResultView.types";
+import styles from "../ResultView.module.css";
 
 function Duo({ round }: { round: Round }){
     return(
         <>
         <div className={styles.duo}>
-            <MiniPie values={round.guess} label="You" caption="You" />
-            <MiniPie values={round.question.answer} label="Actual" caption="Actual" />
+            <MiniPie values={round.guess} label="Your guess" caption="You" />
+            <MiniPie values={round.question.answer} label="Actual split" caption="Actual" />
         </div>
         <Legend labels={round.question.labels} />
         </>
     );
 }
 
-export function SummaryView({ mode, game }: ResultViewProps){
+export function SummaryTab({ mode, game }: ResultViewProps){
     const { history } = game;
     const total = totalScore(history);
     const average = Math.round(total / (history.length || 1));
@@ -32,7 +30,7 @@ export function SummaryView({ mode, game }: ResultViewProps){
         <>
         <Card>
             <ScoreDial score={average} size="lg" numbered caption={tierFor(average).label} />
-            <small className={styles.label}>The fuller the pie, the closer you were</small>
+            <small className={styles.summary}>The fuller the pie, the closer you were</small>
         </Card>
         {history.length > 1 && (
             <>

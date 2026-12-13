@@ -4,11 +4,29 @@
     align-items: center;
 
     width: 100%;
-    row-gap: 0.8em;
+    row-gap: 0.75em;
+}
+.scoreWrap{
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-bottom: -0.75em;
+    transition: grid-template-rows 250ms ease, opacity 250ms ease, margin-bottom 250ms ease;
+}
+.scoreWrap.active{
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-bottom: 0;
 }
 .score{
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .scoreWrap{
+        transition: none;
+    }
 }

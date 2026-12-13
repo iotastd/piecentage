@@ -1,4 +1,4 @@
-import type { Game, GameMode } from "../../types/game.types";
+import type { Game, GameMode } from "@features/game/types";
 
 export type ResultTab = "summary" | "compare";
 

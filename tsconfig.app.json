@@ -24,9 +24,11 @@
 
     /* Paths */
     "paths": {
+      // Application files
       "@routes": ["./src/app/routes/index.ts"],
       "@layouts": ["./src/app/layouts/index.ts"],
       "@providers": ["./src/app/providers/index.ts"],
+      // Shared files
       "@contexts": ["./src/shared/contexts/index.ts"],
       "@types": ["./src/shared/types/index.ts"],
       "@features": ["./src/features/index.ts"],
@@ -35,6 +37,8 @@
       "@components": ["./src/shared/components/index.ts"],
       "@styles": ["./src/shared/styles/index.ts"],
       "@stores": ["./src/shared/stores/index.ts"],
+      // Shared folders
+      "@features/*": ["./src/features/*"],
     }
   },
   "include": ["src"]

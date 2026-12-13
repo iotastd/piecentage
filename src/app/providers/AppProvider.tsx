@@ -1,10 +1,13 @@
 import { Outlet } from "react-router";
 import { AuthProvider } from "./AuthProvider";
+import { ViewTransition } from "react";
 
 export function AppProvider(){
     return(
         <AuthProvider>
-            <Outlet />
+            <ViewTransition update="page-transition">
+                <Outlet />
+            </ViewTransition>
         </AuthProvider>
     );
 }

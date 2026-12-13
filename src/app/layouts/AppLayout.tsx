@@ -5,10 +5,10 @@ import { Outlet } from "react-router";
 
 export function AppNavbar(){
     return(
-        <Navbar>
-            <Navigator to="/" label="Piecentage" lead />
-            <Navigator to="/inbox" icons={[IoMdNotificationsOutline, MdNotifications]} />
-            <Navigator to="/user" icons={[MdOutlineAccountCircle, MdAccountCircle]} />
+        <Navbar ariaLabel="Main navigation">
+            <Navigator to="/" label="Piecentage" title="Piecentage home" lead />
+            <Navigator to="/inbox" icons={[IoMdNotificationsOutline, MdNotifications]} ariaLabel="Inbox" title="Inbox" />
+            <Navigator to="/user" icons={[MdOutlineAccountCircle, MdAccountCircle]} ariaLabel="Account" title="Account" />
         </Navbar>
     );
 }

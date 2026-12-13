@@ -7,22 +7,24 @@ export function Button({
     label,
     icon: Icon,
     variant = "solid",
-    pressed,
+    active,
     disabled,
     ariaLabel,
+    title,
     onClick,
 }: ButtonProps){
     return(
         <button
             id={id}
             type="button"
-            className={cx(styles.button, styles[variant], pressed && styles.pressed)}
+            className={cx(styles.button, styles[variant], active && styles.active)}
             aria-label={ariaLabel}
-            aria-pressed={pressed}
+            aria-pressed={active}
+            title={title ?? ariaLabel ?? label}
             disabled={disabled}
             onClick={onClick}
         >
-            {Icon && <Icon className={styles.icon} />}
+            {Icon && <Icon className={styles.icon} aria-hidden="true" />}
             {label && (
                 <strong className={styles.label}>
                     {label}

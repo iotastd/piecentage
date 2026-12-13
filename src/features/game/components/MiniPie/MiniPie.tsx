@@ -1,5 +1,6 @@
-import { sliceColor, sumTo } from "../../utils/pie.utils";
-import { PieSlice } from "../PieSlice/PieSlice";
+import { sliceColor, sumTo } from "@features/game/utils";
+import { PieSlice } from "@features/game/components";
+
 import type { MiniPieProps } from "./MiniPie.types";
 import styles from "./MiniPie.module.css";
 

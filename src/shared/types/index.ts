@@ -1,1 +1,1 @@
-export type * from "./context.types";
+export * from "./context.types";

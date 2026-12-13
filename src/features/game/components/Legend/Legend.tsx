@@ -1,4 +1,4 @@
-import { sliceColor } from "../../utils/pie.utils";
+import { sliceColor } from "@features/game/utils";
 import type { LegendProps } from "./Legend.types";
 import styles from "./Legend.module.css";
 
