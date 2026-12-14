@@ -14,6 +14,10 @@
     --accent: hsl(15, 54%, 30%);
     --accent-sunken: hsl(15, 54%, 12%);
 
+    --error: hsl(0, 64%, 47%);
+    --error-sunken: hsl(0, 64%, 47%, 0.1);
+    --error-raised: hsl(0, 64%, 62%);
+
     --label: hsl(0, 0%, 100%);
     --summary: hsl(0, 0%, 80%);
     --icon: hsl(0, 0%, 60%);

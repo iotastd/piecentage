@@ -21,17 +21,6 @@ export const appRoutes: RouteObject[] = [
                         path: "/inbox",
                         element: <InboxPage />
                     },
-                    {
-                        path: ":username",
-                        loader: ({ params }) => {
-                            if (!params.username?.startsWith("@")) {
-                                return redirect("/");
-                            }
-
-                            return params.username.slice(1);
-                        },
-                        element: <UserProfilePage />,
-                    }
                 ],
             },
             {
@@ -46,6 +35,17 @@ export const appRoutes: RouteObject[] = [
                         element: <GamePage mode="solo" />
                     },
                 ]
+            },
+            {
+                path: ":username",
+                loader: ({ params }) => {
+                    if (!params.username?.startsWith("@")) {
+                        return redirect("/");
+                    }
+
+                    return params.username.slice(1);
+                },
+                element: <UserProfilePage />,
             },
             authRoutes,
         ]

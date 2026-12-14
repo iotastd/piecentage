@@ -1,0 +1,78 @@
+.navbar{
+    display: flex;
+    width: 100%;
+
+    padding-inline: 0.4em;
+}
+.navbar.centered{
+    justify-content: center;
+}
+
+.navigator{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    font: inherit;
+    padding: 0.5em 0.3em;
+    outline: none;
+
+    > .body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        gap: .5em;
+        padding: 0.5em 0.7em;
+        border-radius: var(--radius);
+
+        > .label{
+            color: var(--summary);
+            font-weight: normal;
+        }
+        > .icon{
+            fill: var(--icon);
+            font-size: 1.4rem;
+        }
+        > .icon.inactive{display: flex;}
+        > .icon.active{display: none;}
+    }
+}
+.navigator.active{
+    > .body{
+        background: var(--surface-raised);
+
+        > .label{
+            color: var(--label);
+        }
+        > .icon.inactive{display: none;}
+        > .icon.active{display: flex;}
+    }
+}
+.navigator:is(a, button){
+    cursor: pointer;
+}
+.navigator:focus-visible > .body{
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+.navigator.lead{
+    margin-right: auto;
+}
+.navigator.toggle.active{
+    > .body{
+        background: var(--icon);
+        > .icon{
+            fill: var(--background);
+        }
+    }
+}
+
+/* States */
+
+@media (min-width: 400px) {
+    .navigator:not(.active):hover > .body{
+        background: var(--surface);
+    }
+}

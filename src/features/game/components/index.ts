@@ -1,28 +1,28 @@
-export * from "./Legend/Legend";
-export * from "./Legend/Legend.types";
+export * from "./ui/canvas/MiniPie/MiniPie";
+export * from "./ui/canvas/MiniPie/MiniPie.types";
 
-export * from "./MiniPie/MiniPie";
-export * from "./MiniPie/MiniPie.types";
+export * from "./ui/canvas/PieChart/PieChart";
+export * from "./ui/canvas/PieChart/PieChart.types";
 
-export * from "./PieChart/PieChart";
-export * from "./PieChart/PieChart.types";
+export * from "./ui/canvas/PieSlice/PieSlice";
+export * from "./ui/canvas/PieChart/PieChart.types";
 
-export * from "./PieSlice/PieSlice";
-export * from "./PieChart/PieChart.types";
+export * from "./ui/Legend/Legend";
+export * from "./ui/Legend/Legend.types";
 
-export * from "./ProgressDots/ProgressDots";
-export * from "./ProgressDots/ProgressDots.types";
+export * from "./ui/ProgressDots/ProgressDots";
+export * from "./ui/ProgressDots/ProgressDots.types";
 
-export * from "./QueryHeader/QueryHeader";
-export * from "./QueryHeader/QueryHeader.types";
+export * from "./ui/QueryHeader/QueryHeader";
+export * from "./ui/QueryHeader/QueryHeader.types";
 
-export * from "./ResultView/Tabs/CompareTab";
-export * from "./ResultView/Tabs/SummaryTab";
-export * from "./ResultView/ResultView";
-export * from "./ResultView/ResultView.types";
+export * from "./ui/canvas/ScoreDial/ScoreDial";
+export * from "./ui/canvas/ScoreDial/ScoreDial.types";
 
-export * from "./RoundView/RoundView";
-export * from "./RoundView/RoundView.types";
+export * from "./views/ResultView/tabs/CompareTab";
+export * from "./views/ResultView/tabs/SummaryTab";
+export * from "./views/ResultView/ResultView";
+export * from "./views/ResultView/ResultView.types";
 
-export * from "./ScoreDial/ScoreDial";
-export * from "./ScoreDial/ScoreDial.types";
+export * from "./views/RoundView/RoundView";
+export * from "./views/RoundView/RoundView.types";
