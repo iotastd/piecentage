@@ -1,4 +1,4 @@
-import type { RouteObject } from "react-router";
+import { redirect, type RouteObject } from "react-router";
 import { authRoutes } from "./auth.routes";
 import { AppProvider } from "@providers";
 import { GamePage, GameLayout, LandingPage, InboxPage, UserProfilePage } from "@features";
@@ -22,8 +22,15 @@ export const appRoutes: RouteObject[] = [
                         element: <InboxPage />
                     },
                     {
-                        path: "/user/:username",
-                        element: <UserProfilePage />
+                        path: ":username",
+                        loader: ({ params }) => {
+                            if (!params.username?.startsWith("@")) {
+                                return redirect("/");
+                            }
+
+                            return params.username.slice(1);
+                        },
+                        element: <UserProfilePage />,
                     }
                 ],
             },

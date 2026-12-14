@@ -4,4 +4,5 @@ export interface ModeCardProps{
     summary: string;
     variant?: "primary" | "solid";
     isLocked?: boolean;
+    premiumOnly?: boolean;
 }

@@ -1,6 +1,9 @@
 import { Link } from "react-router";
 import { MdLock, MdNavigateNext } from "react-icons/md";
+import { FaCrown } from "react-icons/fa";
+
 import { cx } from "@utils";
+
 import styles from "./ModeCard.module.css";
 import type { ModeCardProps } from "./ModeCard.types";
 
@@ -10,7 +13,10 @@ export function ModeCard({
     summary,
     isLocked = false,
     variant = "solid",
+    premiumOnly = false,
 }: ModeCardProps){
+    const doesUserHavePremium = premiumOnly; // replace to check if user is subscried
+
     const content = (
         <>
         <strong className={styles.label}>
@@ -19,7 +25,9 @@ export function ModeCard({
         <small className={styles.summary}>
             {summary}
         </small>
-        {isLocked ? (
+        { premiumOnly ? (
+            <FaCrown className={styles.icon} aria-hidden="true" />
+        ) : isLocked ? (
             <MdLock className={styles.icon} aria-hidden="true" />
         ) : (
             <MdNavigateNext className={styles.icon} aria-hidden="true" />
@@ -27,13 +35,13 @@ export function ModeCard({
         </>
     );
 
-    if(isLocked){
+    if(isLocked || doesUserHavePremium){
         return(
             <button
                 type="button"
                 disabled
-                className={cx(styles.card, styles[variant], styles.disabled)}
-                title={`${label} (Coming soon)`}
+                className={cx(styles.card, styles[variant], isLocked && styles.disabled, premiumOnly && styles.premiumOnly)}
+                title={`${label} ${isLocked ? "(Coming soon)" : doesUserHavePremium ? "(Premium only)" : "(Play untimited games)"}`}
                 aria-label={`${label}: ${summary} (Coming soon)`}
             >
                 {content}

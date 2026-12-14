@@ -24,6 +24,7 @@ export function LandingPage(){
                     path="/solo"
                     label="Solo"
                     summary="Singleplayer mode with unlimited pies."
+                    premiumOnly
                 />
                 <ModeCard
                     path="/"

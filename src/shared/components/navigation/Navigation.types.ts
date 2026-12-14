@@ -2,7 +2,8 @@ import type React from "react";
 import type { IconType } from "react-icons";
 import type { To } from "react-router";
 
-export interface NavigatorProps{
+export interface NavigatorProps
+    extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "onClick"> {
     id?: string;
     to?: To;
     label?: string;
@@ -14,7 +15,7 @@ export interface NavigatorProps{
     role?: "tab";
     ariaLabel?: string;
     title?: string;
-    onClick?: React.MouseEventHandler<HTMLElement>;
+    onClick?: React.MouseEventHandler;
     className?: string;
 }
 

@@ -16,7 +16,8 @@ export function Navigator({
     role,
     ariaLabel,
     title,
-    variant = "default"
+    variant = "default",
+    ...buttonProps
 }: NavigatorProps){
     const [IconInactive, IconActive] = icons;
     const tooltip = title ?? ariaLabel ?? label;
@@ -59,6 +60,7 @@ export function Navigator({
     if(onClick){
         return(
             <button
+                {...buttonProps}
                 id={id}
                 type="button"
                 role={role}
