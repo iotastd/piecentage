@@ -1,12 +1,23 @@
 import { Dropdown, DropdownContent, DropdownDangerItem, DropdownLink, DropdownSeparator, DropdownTrigger, Navigator } from "@components";
 import { useState } from "react";
 import { IoMdNotificationsOutline } from "react-icons/io";
-import { MdAccountCircle, MdNotifications, MdOutlineAccountCircle } from "react-icons/md";
+import { MdAccountCircle, MdNavigateBefore, MdNotifications, MdOutlineAccountCircle } from "react-icons/md";
+import { useLocation } from "react-router";
 
 export function BrandLogo(){
     return(
-        <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-8 -8 528 528" fill="white" className="brand-logo">
-            <path fill-rule="evenodd" d="M170.8 0.2A381 381 0 0 1 503.7 458.3A41 41 0 0 1 423.5 441.3A299 299 0 0 0 162.3 81.8A41 41 0 0 1 170.8 0.2ZM1.2 477L102.8 154.3A18.6 18.6 0 0 1 119.7 141.3A238.1 238.1 0 0 1 334.3 503.1A18.6 18.6 0 0 1 318.4 512L26.9 512A26.9 26.9 0 0 1 1.2 477ZM149.7 248.3a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0ZM94.2 394a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0ZM242.4 367.1a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0Z"/>
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="-8 -8 528 528"
+            fill="currentColor"
+            className="brand-logo"
+        >
+            <path
+                fillRule="evenodd"
+                d="M170.8 0.2A381 381 0 0 1 503.7 458.3A41 41 0 0 1 423.5 441.3A299 299 0 0 0 162.3 81.8A41 41 0 0 1 170.8 0.2ZM1.2 477L102.8 154.3A18.6 18.6 0 0 1 119.7 141.3A238.1 238.1 0 0 1 334.3 503.1A18.6 18.6 0 0 1 318.4 512L26.9 512A26.9 26.9 0 0 1 1.2 477ZM149.7 248.3a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0ZM94.2 394a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0ZM242.4 367.1a36.9 36.9 0 1 0 73.8 0a36.9 36.9 0 1 0-73.8 0Z"
+            />
         </svg>
     );
 }
@@ -57,12 +68,15 @@ export function InboxPageNavigator(){
 }
 
 export function LandingPageNavigator(){
+    const { pathname } = useLocation();
+    const MainIcon = pathname === "/" ? BrandLogo : MdNavigateBefore;
+
     return(
         <Navigator
             to="/"
             label="Piecentage"
             title="Go to homepage"
-            icons={[BrandLogo]}
+            icons={[MainIcon]}
             lead
         />
     );

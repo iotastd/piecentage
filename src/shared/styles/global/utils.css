@@ -1,10 +1,11 @@
 .brand-logo{
     --icon-brand: 0.8rem;
 
+    margin-inline: 0.3em;
+
     width: var(--icon-brand);
     height: var(--icon-brand);
 
-    aspect-ratio: 1 / 1;
     color: var(--icon);
     fill: var(--icon);
 }

@@ -11,7 +11,7 @@ export function LandingPage(){
         <main id="page-landing" className="page">
             <PageHeader
                 title="Pick your pie."
-                subtitle="How do you want to play?"
+                subtitle="(Answers are based on real surveys)"
             />
             <section id="modes" className="container-y" aria-label="Game modes">
                 <ModeCard
