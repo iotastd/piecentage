@@ -5,8 +5,10 @@
     row-gap: 0.3em;
 }
 .dial{
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
     flex: none;
     border-radius: 50%;
@@ -29,7 +31,31 @@
 .lg > .number{
     font-size: 3rem;
 }
+.number, .caption{
+    cursor: default;
+    transition: var(--delay-all) font-size;
+}
 .caption{
-    color: var(--summary);
     font-size: 0.8rem;
+    background: var(--accent-sunken);
+    color: var(--primary-raised);
+    border-radius: var(--radius);
+
+    width: fit-content;
+    padding: 0.2em 0.6em;
+}
+.sm .caption{
+    font-size: 0em;
+    background: transparent;
+    text-align: center;
+    color: var(--label);
+    font-weight: bold;
+}
+.sm:is(:hover, :focus-visible, :active){
+    .number{
+        font-size: 0;
+    }
+    .caption{
+        font-size: 0.7rem;
+    }
 }

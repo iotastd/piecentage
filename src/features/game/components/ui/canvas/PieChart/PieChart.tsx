@@ -1,22 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { MdOutlineLock, MdOutlineLockOpen } from "react-icons/md";
 
-import { cx } from "@utils";
-import { useMorph } from "@features/game/hooks";
-import {
-    beginDrag,
-    stepDrag,
-    layoutLabels,
-    moveBoundary,
-    polar,
-    sliceColor,
-    spreadHandles,
-    sumTo,
-    type DragState,
-} from "@features/game/utils";
+import { useMorph } from "@hooks";
+import { cx, moveBoundary, polar, sliceColor, sumTo } from "@utils";
+import { PieSlice } from "@features/game/components";
 
-import { PieSlice } from "../PieSlice/PieSlice";
+import { beginDrag, stepDrag } from "./PieChart.drag";
+import type { DragState } from "./PieChart.drag";
+import { layoutLabels } from "./PieChart.labels";
 import type { PieChartProps } from "./PieChart.types";
 import styles from "./PieChart.module.css";
 
@@ -28,11 +20,23 @@ const KEY_STEPS: Record<string, number> = {
 };
 
 function pointerAngle(e: PointerEvent<SVGSVGElement>){
-    const box = e.currentTarget.getBoundingClientRect();
+    const svg = e.currentTarget;
+    const ctm = svg.getScreenCTM();
+
+    if(ctm){
+        const point = svg.createSVGPoint();
+        point.x = e.clientX;
+        point.y = e.clientY;
+        const local = point.matrixTransform(ctm.inverse());
+
+        // Right at the centre the angle is meaningless, so it is ignored.
+        return { angle: Math.atan2(local.x, -local.y), near: Math.hypot(local.x, local.y) < 10 };
+    }
+
+    const box = svg.getBoundingClientRect();
     const x = e.clientX - box.left - box.width / 2;
     const y = e.clientY - box.top - box.height / 2;
 
-    // Right at the centre the angle is meaningless, so it is ignored.
     return { angle: Math.atan2(x, -y), near: Math.hypot(x, y) < 10 };
 }
 
@@ -49,14 +53,16 @@ export function PieChart({
     const shown = useMorph(values, animate);
     const live = useRef(values);
     const drag = useRef<DragState | null>(null);
+    const [activeHandle, setActiveHandle] = useState<number | null>(null);
 
     useEffect(() => {
         live.current = values;
     }, [values]);
 
     const movable = shown.slice(1).map((_, i) => editable && !locks[i] && !locks[i + 1]);
-    const angles = spreadHandles(shown, movable);
-    const slices = layoutLabels(labels, shown, lockMode);
+    const angles = shown.slice(1).map((_, i) => sumTo(shown, i + 1));
+    const { slices, bounds } = layoutLabels(labels, shown, lockMode);
+    const [halfW, halfH] = useMorph([bounds.halfW, bounds.halfH], true, 220);
 
     function commit(next: number[]){
         if(next !== live.current){
@@ -80,6 +86,7 @@ export function PieChart({
         e.preventDefault();
         e.currentTarget.setPointerCapture(e.pointerId);
         drag.current = started;
+        setActiveHandle(started.group[0] ?? null);
     }
 
     function handlePointerMove(e: PointerEvent<SVGSVGElement>){
@@ -97,12 +104,16 @@ export function PieChart({
 
         const step = stepDrag(state, angle, live.current, locks);
         drag.current = step.drag;
+        if(step.drag.k !== null && step.drag.k !== activeHandle){
+            setActiveHandle(step.drag.k);
+        }
         commit(step.values);
     }
 
     function handlePointerEnd(e: PointerEvent<SVGSVGElement>){
         if(drag.current?.pointerId === e.pointerId){
             drag.current = null;
+            setActiveHandle(null);
         }
     }
 
@@ -124,12 +135,22 @@ export function PieChart({
         }
     }
 
+    const handleIndices = movable.flatMap((isMovable, i) => isMovable && !lockMode ? [i] : []);
+    if(activeHandle !== null){
+        const activeIndex = activeHandle - 1;
+        const pos = handleIndices.indexOf(activeIndex);
+        if(pos !== -1){
+            handleIndices.splice(pos, 1);
+            handleIndices.push(activeIndex);
+        }
+    }
+
     return(
         <svg
             className={cx(styles.chart, editable && styles.editable)}
-            viewBox="-172 -180 344 360"
+            viewBox={`${-halfW} ${-halfH} ${halfW * 2} ${halfH * 2}`}
             role="group"
-            aria-label="Pie chart"
+            aria-label={editable ? "Interactive pie chart" : "Pie chart"}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
@@ -160,18 +181,19 @@ export function PieChart({
                             )}
                             {label.chip && (
                                 <g
-                                    className={cx(styles.lock, locked && styles.locked)}
+                                    className={cx(styles.lock, locked && styles.active)}
                                     data-lock=""
                                     tabIndex={0}
                                     role="button"
                                     aria-pressed={locked}
-                                    aria-label={`Lock ${labels[label.index]}`}
+                                    aria-label={`${locked ? "Unlock" : "Lock"} ${labels[label.index]}`}
                                     onClick={() => onToggleLock(label.index)}
                                     onKeyDown={e => handleLockKey(e, label.index)}
                                 >
+                                    <title>{`${locked ? "Unlock" : "Lock"} ${labels[label.index]}`}</title>
                                     <circle className={styles.hit} cx={label.chip.cx} cy={label.chip.cy} r={15} />
                                     <circle className={styles.chip} cx={label.chip.cx} cy={label.chip.cy} r={11} />
-                                    <Icon className={styles.icon} x={label.chip.cx - 6} y={label.chip.cy - 6} size={12} />
+                                    <Icon className={styles.icon} x={label.chip.cx - 6} y={label.chip.cy - 6} size={12} aria-hidden="true" />
                                 </g>
                             )}
                             {label.lines.map(line => (
@@ -184,18 +206,15 @@ export function PieChart({
                 })}
             </g>
             <g>
-                {movable.map((isMovable, i) => {
-                    if(!isMovable || lockMode){
-                        return null;
-                    }
-
+                {handleIndices.map(i => {
                     const [x, y] = polar(angles[i]);
+                    const isActive = activeHandle === i + 1;
 
                     return(
                         <circle
                             key={i}
-                            className={styles.handle}
-                            r={5}
+                            className={cx(styles.handle, isActive && styles.active)}
+                            r={1}
                             cx={x}
                             cy={y}
                             tabIndex={0}
@@ -203,9 +222,12 @@ export function PieChart({
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(sumTo(shown, i + 1) / 10)}
+                            aria-valuetext={`${labels[i]} ${Math.round(shown[i] / 10)}%, ${labels[i + 1]} ${Math.round(shown[i + 1] / 10)}%`}
                             aria-label={`Boundary between ${labels[i]} and ${labels[i + 1]}`}
                             onKeyDown={e => handleNudge(e, i + 1)}
-                        />
+                        >
+                            <title>{`Adjust boundary between ${labels[i]} and ${labels[i + 1]}`}</title>
+                        </circle>
                     );
                 })}
             </g>

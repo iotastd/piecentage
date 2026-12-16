@@ -2,7 +2,9 @@
     flex: 1;
     min-height: 0;
     width: 100%;
-    max-width: 600px;
+    max-width: min(720px, 100%);
+    max-height: min(500px, 100%);
+    margin-block: auto;
 
     user-select: none;
     -webkit-user-select: none;
@@ -27,7 +29,7 @@
 }
 .text{
     fill: var(--ink);
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 600;
     dominant-baseline: central;
     pointer-events: none;
@@ -47,18 +49,27 @@
     fill: transparent;
 }
 .chip{
-    fill: var(--ink);
+    fill: var(--background);
     fill-opacity: 0.16;
-    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.28));
+    transition: var(--delay-all) fill-opacity;
+}
+.outside > .lock.active{
+    .icon{
+        fill: var(--background);
+    }
+
+    > .chip{
+        fill: var(--label);
+    }
 }
 .icon{
-    color: var(--ink);
+    color: var(--label);
     pointer-events: none;
 }
-.lock.locked > .chip{
+.lock.active > .chip{
     fill-opacity: 1;
 }
-.lock.locked > .icon{
+.lock.active > .icon{
     color: var(--paper);
 }
 .lock:active > .chip{
@@ -71,15 +82,24 @@
 
 /* Handles */
 .handle{
-    fill: var(--label);
-    stroke: var(--background);
-    stroke-width: 2.5;
+    fill: transparent;
+    stroke: var(--label);
+    stroke-width: 6;
     cursor: grab;
     outline: none;
+    transition: var(--delay-all) stroke-width;
+}
+.handle:hover{
+    stroke-width: 10;
 }
 .handle:focus-visible{
     stroke: var(--primary);
+    stroke-width: 3;
 }
-body:has(.handle:active){
+.handle.active{
+    stroke-width: 8;
+    cursor: grabbing;
+}
+body:has(.handle.active){
     cursor: grabbing;
 }

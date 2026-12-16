@@ -1,17 +1,18 @@
 import { cx } from "@utils";
-
 import type { ScoreDialProps } from "./ScoreDial.types";
 import styles from "./ScoreDial.module.css";
 
 export function ScoreDial({ score, size = "sm", numbered = false, caption }: ScoreDialProps){
     const fill = Math.max(0, Math.min(1, score / 1000));
+    const description = `Score: ${score} out of 1000`;
 
     return(
         <figure className={styles.figure}>
             <div
                 className={cx(styles.dial, styles[size])}
                 role="img"
-                aria-label="Score shown as a filled pie"
+                aria-label={description}
+                title={description}
                 style={{ background: `conic-gradient(var(--primary) ${fill}turn, var(--surface-overlay) 0)` }}
             >
                 {numbered && (
@@ -19,12 +20,12 @@ export function ScoreDial({ score, size = "sm", numbered = false, caption }: Sco
                         {score}
                     </strong>
                 )}
+                {caption && (
+                    <figcaption className={styles.caption}>
+                        {caption}
+                    </figcaption>
+                )}  
             </div>
-            {caption && (
-                <figcaption className={styles.caption}>
-                    {caption}
-                </figcaption>
-            )}
         </figure>
     );
 }

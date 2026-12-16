@@ -1,6 +1,8 @@
 export * from "./ui/canvas/MiniPie/MiniPie";
 export * from "./ui/canvas/MiniPie/MiniPie.types";
 
+export * from "./ui/canvas/PieChart/PieChart.drag";
+export * from "./ui/canvas/PieChart/PieChart.labels";
 export * from "./ui/canvas/PieChart/PieChart";
 export * from "./ui/canvas/PieChart/PieChart.types";
 
