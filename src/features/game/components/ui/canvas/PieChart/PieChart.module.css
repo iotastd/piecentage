@@ -82,7 +82,7 @@
 
 /* Handles */
 .handle{
-    fill: transparent;
+    fill: var(--label);
     stroke: var(--label);
     stroke-width: 6;
     cursor: grab;
