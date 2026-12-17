@@ -1,0 +1,29 @@
+/* Base */
+.header{
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    width: 100%;
+
+    row-gap: 0.1em;
+    padding-block: 1em;
+}
+/* Childrens */
+.title{
+    font-size: 2rem;
+}
+.subtitle{
+    color: var(--summary);
+}
+/* Variants */
+.left{
+    align-items: flex-start;
+}
+.center{
+    align-items: center;
+}
+.right{
+    align-items: flex-end;
+}

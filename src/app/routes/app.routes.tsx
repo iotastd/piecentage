@@ -1,7 +1,7 @@
 import { redirect, type RouteObject } from "react-router";
 import { authRoutes } from "./auth.routes";
 import { AppProvider } from "@providers";
-import { GamePage, GameLayout, LandingPage, InboxPage, UserProfilePage, UserProfileLayout } from "@features";
+import { GamePage, PartyPage, GameLayout, LandingPage, InboxPage, UserProfilePage, UserProfileLayout, PartyLayout } from "@features";
 import { AppLayout } from "@layouts";
 
 export const appRoutes: RouteObject[] = [
@@ -22,6 +22,16 @@ export const appRoutes: RouteObject[] = [
                         element: <InboxPage />
                     },
                 ],
+            },
+            {
+                path: "/party",
+                element: <PartyLayout />,
+                children: [
+                    {
+                        path: "/party",
+                        element: <PartyPage />
+                    },
+                ]
             },
             {
                 element: <GameLayout />,
