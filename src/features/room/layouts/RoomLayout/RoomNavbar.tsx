@@ -1,7 +1,7 @@
 import { Navbar, Navigator } from "@components";
 import { MdNavigateBefore } from "react-icons/md";
 
-export function PartyNavbar(){
+export function RoomNavbar(){
     return(
         <Navbar>
             <Navigator

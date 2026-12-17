@@ -7,12 +7,15 @@
     --surface: hsl(0, 0%, 8%);
     --surface-raised: hsl(0, 0%, 12%);
     --surface-overlay: hsl(0, 0%, 18%);
+    
+    --primary-hue: 60;
+    --primary-saturation: 25%;
 
-    --primary: hsl(15, 54%, 40%);
-    --primary-raised: hsl(15, 54%, 50%);
+    --primary: hsl(var(--primary-hue), var(--primary-saturation), 40%);
+    --primary-raised: hsl(var(--primary-hue), var(--primary-saturation), 50%);
 
-    --accent: hsl(15, 54%, 30%);
-    --accent-sunken: hsl(15, 54%, 12%);
+    --accent: hsl(var(--primary-hue), var(--primary-saturation), 30%);
+    --accent-sunken: hsl(var(--primary-hue), var(--primary-saturation), 12%);
 
     --error: hsl(0, 64%, 47%);
     --error-sunken: hsl(0, 64%, 47%, 0.1);
@@ -22,12 +25,12 @@
     --summary: hsl(0, 0%, 80%);
     --icon: hsl(0, 0%, 60%);
 
-    --slice-1: hsl(15, 63%, 60%);
+    --slice-1: hsl(16, 63%, 60%);
     --slice-2: hsl(210, 49%, 61%);
     --slice-3: hsl(91, 22%, 56%);
     --slice-4: hsl(38, 70%, 70%);
     --slice-5: hsl(276, 41%, 75%);
-    --slice-6: hsl(159, 27%, 65%);
+    --slice-6: hsl(169, 27%, 65%);
     --slice-7: hsl(0, 57%, 75%);
     --slice-8: hsl(49, 7%, 67%);
 

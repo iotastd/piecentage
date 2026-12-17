@@ -1,4 +1,4 @@
-export type GameMode = "daily" | "solo";
+export type GameMode = "daily" | "solo" | "online";
 
 export interface Question{
     prompt: string;

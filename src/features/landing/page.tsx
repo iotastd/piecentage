@@ -21,16 +21,15 @@ export function LandingPage(){
                     summary="The same questions for everyone once a day."
                 />
                 <ModeCard
+                    path="/room/join"
+                    label="Online"
+                    summary="Play multiplayer with friends or ranked."
+                />
+                <ModeCard
                     path="/solo"
                     label="Solo"
                     summary="Singleplayer mode with unlimited pies."
                     premiumOnly
-                />
-                <ModeCard
-                    path="/"
-                    label="Online"
-                    summary="Play multiplayer with friends or ranked."
-                    isLocked
                 />
             </section>
         </main>

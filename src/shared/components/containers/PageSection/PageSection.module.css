@@ -8,11 +8,16 @@
     background-color: var(--surface);
     border-radius: var(--radius);
 }
-.title{
+.header{
+    display: flex;
+}
+.header > .title{
+    width: 100%;
     color: var(--summary);
-    font-size: 1.23rem;
+    font-size: 1.4rem;
 }
 .body{
     display: flex;
     gap: 0.5em;
+    color: var(--icon);
 }

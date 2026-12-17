@@ -5,6 +5,7 @@
 .input{
     width: 100%;
     padding: 0.5rem;
+    padding-inline: 1em;
     border: var(--surface-overlay) solid var(--thickness);
     border-radius: var(--radius);
     outline: none;
@@ -19,6 +20,10 @@
 }
 
 /* Variants */
-.input.code{
-    letter-spacing: 1ch;
+.field.code{
+    .input{
+        text-align: center;
+        font-size: 2em;
+        letter-spacing: 1ch;
+    }
 }

@@ -29,6 +29,12 @@
     > .label{
         font-weight: bold;
     }
+    > .icon{
+        fill: var(--label);
+    }
+}
+.button.solid-raised{
+    background: var(--surface-overlay);
 }
 .button.active{
     background: var(--label);
@@ -45,10 +51,20 @@
     outline: 2px solid var(--label);
     outline-offset: 2px;
 }
+.button.circle, .button.play{
+    height: 100%;
+    aspect-ratio: 1 / 1;
+
+    .icon{
+        font-size: 2em;
+    }
+}
+.button.circle{
+    border-radius: 99px;
+}
 
 @media (min-width: 400px) {
     .button.primary:is(:hover, :focus-visible){
-        scale: 1.04;
         background: var(--primary-raised);
     }
     .button:not(.primary, .active, :disabled):is(:hover, :focus-visible){

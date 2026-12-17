@@ -7,17 +7,19 @@ export function Field({
     type = "text",
     placeholder,
     onChange,
+    max = 32,
     variant = "default",
 }: FieldProps){
     return(
-        <label className={styles.field} htmlFor={id}>
+        <label className={`${styles.field} ${styles[variant]}`} htmlFor={id}>
             <input
                 id={id}
                 name={name}
-                className={`${styles.input} ${styles[variant]}`}
+                className={styles.input}
                 type={type}
                 placeholder={placeholder}
                 onChange={onChange}
+                maxLength={max}
             />
         </label>
     );

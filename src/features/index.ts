@@ -6,8 +6,17 @@ export * from "./game/page";
 export * from "./user/layouts/UserProfileLayout/UserProfileLayout";
 export * from "./user/layouts/UserProfileLayout/UserProfileNavbar";
 
-export * from "./party/page";
-export * from "./party/layouts/PartyLayout/PartyLayout";
+export * from "./room/pages/join/page";
+export * from "./room/pages/lobby/page";
+export * from "./room/pages/host/page";
+export * from "./room/layouts/RoomLayout/RoomLayout";
 
 export * from "./user/pages/profile/page";
 export * from "./user/pages/settings/page";
+
+export * from "./room/layouts/LobbyLayout/LobbyLayout";
+export * from "./room/pages/settings/page";
+export * from "./room/pages/results/page";
+
+export * from "./auth/pages/login/page";
+export * from "./auth/pages/register/page";

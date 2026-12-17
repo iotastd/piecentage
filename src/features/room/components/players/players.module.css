@@ -1,0 +1,69 @@
+.list, .item, .header{
+    width: 100%;
+}
+.list, .header{
+    display: flex;
+}
+.list{
+    flex-direction: column;
+    row-gap: 1em;
+    border-top: var(--thickness) solid var(--surface-overlay);
+    padding-top: 1em;
+    height: 100%;
+    overflow: auto;
+}
+.list::-webkit-scrollbar{
+    display: none;
+}
+.item{
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: repeat(auto, 2);
+    grid-template-areas:
+    "avatar displayName actionList"
+    "avatar username actionList";
+    column-gap: 0.8em;
+}
+.avatar{
+    grid-area: avatar;
+}
+.header{
+    grid-area: displayName;
+    align-items: center;
+    gap: 0.6em;
+
+    > .summary{
+        font-size: 0.7em;
+        padding: 0.2em 0.6em;
+        background: var(--accent-sunken);
+        border-radius: var(--radius);
+    }
+}
+.summary{
+    font-size: 0.8rem;
+    color: var(--summary);
+}
+.item > .summary{
+    grid-area: username;
+}
+.actionList{
+    grid-area: actionList;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    outline: none;
+
+    > .icon{
+        font-size: 1.1em;
+        fill: var(--summary);
+    }
+
+    transition: var(--delay-all) all;
+}
+.actionList:is(:hover, :focus-visible){
+    background: var(--surface-raised);
+}

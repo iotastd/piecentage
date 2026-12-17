@@ -25,7 +25,7 @@ export function ResultView({ mode, game }: ResultsProps){
     return(
         <>
         <h1 className="sr-only">
-            {mode === "daily" ? "Daily results" : "Solo results"}
+            {mode === "daily" ? "Daily results" : mode === "solo" ? "Solo results" : "Online results"}
         </h1>
         <Navbar centered role="tablist" ariaLabel="Results view">
             <Navigator

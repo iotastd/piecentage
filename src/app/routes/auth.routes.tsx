@@ -1,15 +1,17 @@
+import { AuthLoginPage, AuthRegisterPage } from "@features";
+import { AuthLayout } from "@features/auth/layouts";
 import type { RouteObject } from "react-router";
 
 export const authRoutes: RouteObject = {
-    element: "AuthLayout",
+    element: <AuthLayout />,
     children: [
         {
             path: "/login",
-            element: "UserAuthLoginPage"
+            element: <AuthLoginPage />
         },
         {
             path: "/register",
-            element: "UserAuthRegisterPage"
+            element: <AuthRegisterPage />
         }
     ]
 }

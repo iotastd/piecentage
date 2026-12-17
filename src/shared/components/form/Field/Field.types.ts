@@ -5,6 +5,7 @@ export interface FieldProps{
     name?: string;
     type?: React.HTMLInputTypeAttribute;
     placeholder?: string;
+    max?: number;
     variant?: "default" | "code";
     onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
 }

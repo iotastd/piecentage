@@ -11,13 +11,15 @@ export function Button({
     disabled,
     ariaLabel,
     title,
+    shape = "round",
+    className = "",
     onClick,
 }: ButtonProps){
     return(
         <button
             id={id}
             type="button"
-            className={cx(styles.button, styles[variant], active && styles.active)}
+            className={cx(styles.button, styles[variant], active && styles.active, styles[shape], styles[className])}
             aria-label={ariaLabel}
             aria-pressed={active}
             title={title ?? ariaLabel ?? label}

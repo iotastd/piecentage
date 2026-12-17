@@ -62,8 +62,71 @@
     }
 }
 
-
-#page-party, #page-user-profile{
-    padding-inline: 2em;
+#page-room-join, #page-room-host, #page-room-lobby, #page-user-profile{
+    align-items: flex-start;
+    padding-inline: 1em;
     gap: 0.5em;
+}
+#page-room-join{
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+#section-host-options{
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    height: 100%;
+    border-top: var(--thickness) solid var(--surface-overlay);
+    display: flex;
+    flex-direction: column;
+
+    gap: 1em;
+
+    > h1{
+        padding-top: 1em;
+        font-size: 1.4em;
+    }
+    > .body{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        gap: 1em;
+    }
+    > .action{
+        padding-block: 1em;
+        > button{
+            width: 100%;
+            margin-inline: auto;
+            max-width: 400px;
+            > *{
+                font-size: 1.4em;
+            }
+        }
+    }
+}
+#button-room-start{
+    width: 100%;
+    max-width: 400px;
+    margin-inline: auto;
+}
+#page-room-lobby{
+    padding-bottom: 1em;
+}
+#page-room-lobby-result{
+    justify-content: center;
+    align-items: center;
+}
+#page-room-lobby-settings{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1em;
+    padding-inline: 1em;
+}
+
+@media (min-width: 600px) {
+    #page-room-join{
+        flex-direction: row;
+    }
 }
