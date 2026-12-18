@@ -2,7 +2,15 @@
 import { create } from "zustand";
 import { saveStorage } from "@utils";
 import type { Game, GameMode } from "../types";
-import { createGame, dailyKey, freshRound, loadBest, saveBest, today, totalScore } from "../utils";
+import {
+    createGame,
+    dailyKey,
+    freshRound,
+    loadBest,
+    saveBest,
+    today,
+    totalScore,
+} from "../utils";
 
 interface GameStore {
     games: Record<GameMode, Game>;
@@ -19,13 +27,19 @@ interface GameStore {
 }
 
 export const useGameStore = create<GameStore>()((set, get) => {
-    const replace = (mode: GameMode, game: Game, lockMode?: boolean) => set(state => ({
-        games: { ...state.games, [mode]: game },
-        lockMode: lockMode ?? state.lockMode,
-    }));
+    const replace = (mode: GameMode, game: Game, lockMode?: boolean) =>
+        set(state => ({
+            games: { ...state.games, [mode]: game },
+            lockMode: lockMode ?? state.lockMode,
+        }));
 
     return {
-        games: { daily: createGame("daily"), solo: createGame("solo") },
+        games: {
+            daily: createGame("daily"),
+            solo: createGame("solo"),
+            online: createGame("online"),
+        },
+
         lockMode: false,
         showGuess: false,
 
@@ -62,7 +76,9 @@ export const useGameStore = create<GameStore>()((set, get) => {
 
             replace(mode, {
                 ...game,
-                locks: game.locks.map((locked, i) => i === index ? !locked : locked),
+                locks: game.locks.map((locked, i) =>
+                    i === index ? !locked : locked
+                ),
             });
         },
 
@@ -75,13 +91,19 @@ export const useGameStore = create<GameStore>()((set, get) => {
                 return;
             }
 
-            const history = [...game.history, {
-                question: game.deck[game.round],
-                guess: [...game.values],
-            }];
+            const history = [
+                ...game.history,
+                {
+                    question: game.deck[game.round],
+                    guess: [...game.values],
+                },
+            ];
 
             if (mode === "daily") {
-                saveStorage(dailyKey(game.day), history.map(round => round.guess));
+                saveStorage(
+                    dailyKey(game.day),
+                    history.map(round => round.guess)
+                );
             }
 
             replace(mode, { ...game, history, done: true }, false);
@@ -107,7 +129,12 @@ export const useGameStore = create<GameStore>()((set, get) => {
             }
 
             const round = game.round + 1;
-            replace(mode, { ...game, round, ...freshRound(game.deck[round]) }, false);
+
+            replace(mode, {
+                ...game,
+                round,
+                ...freshRound(game.deck[round]),
+            }, false);
         },
     };
 });
