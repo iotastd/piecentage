@@ -33,3 +33,8 @@ export * from "./form/UserAvatar/UserAvatar.types";
 
 export * from "./form/AvatarStack/AvatarStack";
 export * from "./form/AvatarStack/AvatarStack.type";
+
+export * from "./notification";
+
+export * from "./form/InputOTP/InputOTP";
+export * from "./form/InputOTP/InputOTP.types";

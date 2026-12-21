@@ -24,7 +24,7 @@ export function scoreGuess(guess: number[], answer: number[]){
 }
 
 export function roundScore(round: Round){
-    return scoreGuess(round.guess, round.question.answer);
+    return round.score ?? scoreGuess(round.guess, round.question.answer);
 }
 
 export function totalScore(history: Round[]){

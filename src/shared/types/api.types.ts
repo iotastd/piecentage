@@ -1,0 +1,218 @@
+import { z } from "zod";
+
+const iso = z.string();
+
+export const preferencesSchema = z.object({
+    theme: z.enum(["dark", "light", "system"]),
+    language: z.literal("en"),
+    motion: z.enum(["system", "reduce"]),
+    publicStats: z.boolean(),
+});
+
+export const userSchema = z.object({
+    id: z.string(),
+    username: z.string(),
+    displayName: z.string(),
+    bio: z.string(),
+    avatarColor: z.number(),
+    email: z.string().nullable(),
+    emailVerified: z.boolean(),
+    role: z.enum(["guest", "user", "admin"]),
+    isGuest: z.boolean(),
+    preferences: preferencesSchema,
+    createdAt: iso,
+});
+
+export const playerSchema = z.object({
+    id: z.string(),
+    displayName: z.string(),
+    avatarColor: z.number(),
+    isGuest: z.boolean(),
+});
+
+export const publicProfileSchema = z.object({
+    id: z.string(),
+    username: z.string().nullable(),
+    displayName: z.string(),
+    bio: z.string(),
+    avatarColor: z.number(),
+    isGuest: z.boolean(),
+    createdAt: iso,
+    stats: z.object({
+        gamesCompleted: z.number(),
+        bestSoloScore: z.number(),
+        bestDailyScore: z.number(),
+        streak: z.number(),
+        bestStreak: z.number(),
+    }).nullable(),
+});
+
+export const sessionSchema = z.object({
+    id: z.string(),
+    current: z.boolean(),
+    userAgent: z.string(),
+    createdAt: iso,
+    lastUsedAt: iso,
+});
+
+const modeStats = z.object({ played: z.number(), completed: z.number(), rounds: z.number(), totalScore: z.number(), bestScore: z.number() });
+
+export const statsSchema = z.object({
+    gamesPlayed: z.number(),
+    gamesCompleted: z.number(),
+    roundsPlayed: z.number(),
+    roundsTimedOut: z.number(),
+    averageRoundScore: z.number(),
+    bestRoundScore: z.number(),
+    averageRoundTimeMs: z.number(),
+    totalTimeMs: z.number(),
+    daily: modeStats,
+    solo: modeStats,
+    room: modeStats,
+    roomWins: z.number(),
+    streak: z.number(),
+    bestStreak: z.number(),
+});
+
+// ---- solo and daily games ----
+
+export const answerSchema = z.array(z.object({ label: z.string(), weight: z.number() }));
+
+export const roundResultSchema = z.object({
+    index: z.number(),
+    prompt: z.string(),
+    status: z.enum(["active", "submitted", "timeout"]),
+    guess: z.array(z.number()),
+    answer: answerSchema,
+    score: z.number(),
+    timeMs: z.number(),
+});
+
+export const activeRoundSchema = z.object({
+    index: z.number(),
+    prompt: z.string(),
+    labels: z.array(z.string()),
+    startedAt: iso,
+    deadlineAt: iso,
+    remainingMs: z.number(),
+    limitMs: z.number(),
+});
+
+export const gameStateSchema = z.object({
+    game: z.object({
+        id: z.string(),
+        mode: z.enum(["daily", "solo"]),
+        dailyDate: z.string().nullable(),
+        status: z.enum(["inProgress", "completed", "expired", "abandoned"]),
+        totalRounds: z.number(),
+        currentRound: z.number(),
+        totalScore: z.number(),
+        totalTimeMs: z.number(),
+        previousBest: z.number(),
+        startedAt: iso,
+        finishedAt: iso.nullable(),
+        expiresAt: iso,
+    }),
+    round: activeRoundSchema.nullable(),
+    results: z.array(roundResultSchema),
+    serverTime: iso,
+});
+
+export const submitResultSchema = z.object({
+    result: roundResultSchema,
+    state: gameStateSchema,
+});
+
+// ---- rooms ----
+
+const roomSettings = z.object({ maxPlayers: z.number(), rounds: z.number(), roundSeconds: z.number() });
+const roomSummary = z.object({
+    code: z.string(),
+    status: z.enum(["lobby", "playing", "finished", "closed"]),
+    visibility: z.enum(["public", "private"]),
+    host: playerSchema,
+    settings: roomSettings,
+    playerCount: z.number(),
+});
+
+export const roomEntrySchema = z.object({
+    userId: z.string(),
+    status: z.enum(["submitted", "timeout"]),
+    guess: z.array(z.number()),
+    score: z.number(),
+    timeMs: z.number(),
+});
+
+export const closedRoundSchema = z.object({
+    index: z.number(),
+    prompt: z.string(),
+    answer: answerSchema,
+    entries: z.array(roomEntrySchema),
+});
+
+export const roomStateSchema = z.object({
+    room: roomSummary.extend({ currentRound: z.number(), totalRounds: z.number() }),
+    players: z.array(z.object({
+        player: playerSchema,
+        isHost: z.boolean(),
+        status: z.enum(["joined", "left", "kicked"]),
+        score: z.number(),
+        answered: z.boolean(),
+    })),
+    me: z.object({ userId: z.string(), isHost: z.boolean(), answered: z.boolean() }),
+    round: z.object({
+        index: z.number(),
+        started: z.boolean(),
+        startsInMs: z.number(),
+        prompt: z.string(),
+        labels: z.array(z.string()),
+        startedAt: iso,
+        deadlineAt: iso,
+        remainingMs: z.number(),
+        limitMs: z.number(),
+    }).nullable(),
+    results: z.array(closedRoundSchema),
+    serverTime: iso,
+});
+
+export const roomPageSchema = z.object({
+    items: z.array(z.object({
+        code: z.string(),
+        host: playerSchema,
+        settings: roomSettings,
+        playerCount: z.number(),
+        players: z.array(playerSchema),
+    })),
+    nextCursor: z.string().nullable(),
+});
+
+export const roomResultSchema = z.object({
+    code: z.string(),
+    winnerId: z.string().nullable(),
+    ranking: z.array(z.object({
+        rank: z.number(),
+        player: playerSchema,
+        totalScore: z.number(),
+        totalTimeMs: z.number(),
+        scores: z.array(z.number()),
+        stayedToEnd: z.boolean(),
+    })),
+    rounds: z.array(closedRoundSchema),
+});
+
+export const myRoomSchema = z.object({ code: z.string(), status: z.string() }).nullable();
+
+export type Preferences = z.infer<typeof preferencesSchema>;
+export type ApiUser = z.infer<typeof userSchema>;
+export type ApiPlayer = z.infer<typeof playerSchema>;
+export type PublicProfile = z.infer<typeof publicProfileSchema>;
+export type ApiSession = z.infer<typeof sessionSchema>;
+export type ApiStats = z.infer<typeof statsSchema>;
+export type RoundResult = z.infer<typeof roundResultSchema>;
+export type GameState = z.infer<typeof gameStateSchema>;
+export type SubmitResult = z.infer<typeof submitResultSchema>;
+export type RoomState = z.infer<typeof roomStateSchema>;
+export type RoomPage = z.infer<typeof roomPageSchema>;
+export type RoomListItem = RoomPage["items"][number];
+export type RoomResult = z.infer<typeof roomResultSchema>;
+export type ClosedRound = z.infer<typeof closedRoundSchema>;

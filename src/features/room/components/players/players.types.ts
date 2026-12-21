@@ -1,9 +1,11 @@
-export interface User{
-    id: string;
-    username: string;
-    displayName: string;
-} // get this from "@types"
+import type { RoomState } from "@types";
+
+export type RoomPlayerEntry = RoomState["players"][number];
 
 export interface PlayerListProps{
-    players: User[];
+    players: RoomPlayerEntry[];
+    // The person looking at the list
+    meId: string;
+    canManage: boolean;
+    onKick: (userId: string) => void;
 }

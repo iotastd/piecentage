@@ -1,0 +1,47 @@
+.field,
+.action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.field {
+    container-type: inline-size;
+    gap: 0.5em;
+    width: 100%;
+}
+
+.action {
+    cursor: pointer;
+    width: 100%;
+    height: 40px;
+    gap: 0.6em;
+    background: var(--primary);
+    border-radius: var(--radius);
+}
+
+.action:hover {
+    background: var(--primary-raised);
+}
+
+@container (width < 400px) {
+    .action {
+        width: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (min-width: 600px) {
+    .field{
+        flex-direction: column;
+    }
+    .action{
+        width: 100%;
+    }
+}
+@media (min-width: 705px) {
+    .field{
+        flex-direction: row;
+    }
+}

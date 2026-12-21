@@ -23,6 +23,9 @@
 
     transition: var(--delay-all) all;
 }
+.button:active{
+    scale: 0.98;
+}
 .button.primary{
     background: var(--primary);
 
@@ -69,5 +72,14 @@
     }
     .button:not(.primary, .active, :disabled):is(:hover, :focus-visible){
         background: var(--surface-raised);
+    }
+}
+
+.spin > .icon{
+    animation: spin 0.8s linear infinite;
+}
+@keyframes spin{
+    to{
+        rotate: 360deg;
     }
 }

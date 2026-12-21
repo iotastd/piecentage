@@ -124,6 +124,11 @@
     gap: 1em;
     padding-inline: 1em;
 }
+#page-error{
+    justify-content: center;
+
+    gap: 1em;
+}
 
 @media (min-width: 600px) {
     #page-room-join{

@@ -1,0 +1,42 @@
+.form{
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.9em;
+
+    width: 100%;
+    max-width: var(--media-sm);
+    padding-inline: 1em;
+}
+.error{
+    color: var(--error-raised);
+    font-size: 0.9rem;
+}
+.submit{
+    cursor: pointer;
+    padding: 0.8em 2em;
+    border-radius: var(--radius);
+    background: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: var(--transition-delay) all;
+}
+.submit:hover:not(:disabled){
+    background: var(--primary-raised);
+}
+.submit:disabled{
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+.footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 0.4em;
+    margin-top: 1em;
+    color: var(--summary);
+    font-size: 0.9rem;
+}
+.footer a{
+    color: var(--label);
+    text-decoration: underline;
+}

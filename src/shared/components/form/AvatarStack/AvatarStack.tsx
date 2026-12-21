@@ -22,6 +22,8 @@ export function AvatarStack({
                 <UserAvatar
                     key={user.id}
                     avatarUrl={user.avatarUrl}
+                    color={user.avatarColor}
+                    name={user.name}
                     className={styles.item}
                 />
             ))}

@@ -1,11 +1,28 @@
 import { ToggleGroup, ToggleGroupItem } from "@components";
 
-export function SelectPlayers() {
-    return (
-        <ToggleGroup defaultValue={["all"]}>
-            <ToggleGroupItem value="all">1v1</ToggleGroupItem>
-            <ToggleGroupItem value="popular">3 players</ToggleGroupItem>
-            <ToggleGroupItem value="recent">4 players</ToggleGroupItem>
+const CHOICES = [
+    { value: 2, label: "1v1" },
+    { value: 3, label: "3 players" },
+    { value: 4, label: "4 players" },
+];
+
+interface SelectPlayersProps{
+    value: number;
+    onChange: (value: number) => void;
+    disabled?: boolean;
+}
+
+export function SelectPlayers({ value, onChange, disabled }: SelectPlayersProps){
+    return(
+        <ToggleGroup
+            aria-label="Number of players"
+            value={[String(value)]}
+            disabled={disabled}
+            onValueChange={next => next[0] && onChange(Number(next[0]))}
+        >
+            {CHOICES.map(choice => (
+                <ToggleGroupItem key={choice.value} value={String(choice.value)}>{choice.label}</ToggleGroupItem>
+            ))}
         </ToggleGroup>
     );
 }

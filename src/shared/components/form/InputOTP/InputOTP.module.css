@@ -1,0 +1,28 @@
+.container {
+    position: relative;
+    display: flex;
+    width: fit-content;
+}
+
+.slots {
+    display: flex;
+}
+
+.slot {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    aspect-ratio: 1 / 1;
+    border: var(--thickness) solid var(--surface-raised);
+    text-transform: capitalize;
+    font-size: 1.2rem;
+}
+.slot[data-active="true"] {
+    border-color: var(--primary);
+}
+.slot:first-of-type{
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+.slot:last-of-type{
+    border-radius: 0 var(--radius) var(--radius) 0;
+}

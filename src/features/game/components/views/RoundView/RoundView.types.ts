@@ -1,5 +1,5 @@
-import type { GameMode } from "@features/game/types";
+import type { RoundSession } from "@features/game/types";
 
 export interface RoundViewProps{
-    mode: GameMode;
+    session: RoundSession;
 }

@@ -1,42 +1,67 @@
-import { Button, Field, PageSection } from "@components";
-import { RoomCard } from "@features/room/components/RoomCard/RoomCard";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import { MdPlayArrow, MdRefresh } from "react-icons/md";
+import { Button, Field, PageSection, toast } from "@components";
+import { useOnVisible } from "@hooks";
+import { RoomCard } from "@features/room/components/RoomCard/RoomCard";
+import { useJoinRoom, usePublicRooms } from "@features/room/hooks";
+import { isRoomCode, normalizeCode, roomPath } from "@features/room/utils";
+import { CodeField } from "@features/room/components/CodeField/CodeField";
 
 export function RoomJoinPage(){
-    const publicRooms = [
-        {
-            id: "1234",
-            hostname: "Guest"
+    const navigate = useNavigate();
+    const join = useJoinRoom();
+    const rooms = usePublicRooms();
+    const [code, setCode] = useState("");
+    const more = useOnVisible<HTMLDivElement>(() => void rooms.fetchNextPage(), rooms.hasNextPage && !rooms.isFetchingNextPage);
+
+    const items = rooms.data?.pages.flatMap(page => page.items) ?? [];
+
+    function enter(target: string){
+        join.mutate(target, { onSuccess: state => navigate(roomPath(state.room.code, "lobby")) });
+    }
+
+    function submitCode(){
+        if(!isRoomCode(code)){
+            toast.error("Your room code is invalid!");
+            return;
         }
-    ];
+
+        enter(code);
+    }
+
     return(
         <main id="page-room-join" className="page" >
             <PageSection id="section-code" title="Enter room code">
-                <Field
-                    id="room-code"
-                    name="room"
-                    placeholder="YZAR"
-                    variant="code"
-                    max={4}
-                />
-                <Button
-                    variant="primary"
-                    shape="play"
-                    icon={MdPlayArrow}
+                <CodeField
+                    onChange={value => setCode(normalizeCode(value))}
+                    onClick={submitCode}
+                    onComplete={submitCode}
                 />
             </PageSection>
-            <PageSection id="section-public" title="Public rooms" action={{
-                icon: MdRefresh,
-                onClick() {
-                    // Spin this.icon (not whole button) and refresh public rooms
-                    // goes in a different function (not here)
-                },
-            }}>
-                {
-                    publicRooms.length === 0 ? "No rooms available.." : (
-                        <RoomCard />
-                    )
-                }
+            <PageSection
+                id="section-public"
+                title="Public rooms"
+                action={{
+                    icon: MdRefresh,
+                    title: "Refresh public rooms",
+                    spinning: rooms.isRefetching,
+                    onClick: () => void rooms.refetch(),
+                }}
+            >
+                {rooms.isPending ? (
+                    <p className="text-summary" aria-busy="true">Loading…</p>
+                ) : rooms.isError ? (
+                    <p className="text-summary" role="alert">Could not load rooms.</p>
+                ) : items.length === 0 ? (
+                    <p className="text-summary">No rooms available..</p>
+                ) : (
+                    <>
+                    {items.map(room => <RoomCard key={room.code} room={room} joining={join.isPending} onJoin={enter} />)}
+                    <div ref={more} aria-hidden="true" />
+                    {rooms.isFetchingNextPage && <p className="text-summary" aria-busy="true">Loading…</p>}
+                    </>
+                )}
             </PageSection>
         </main>
     );

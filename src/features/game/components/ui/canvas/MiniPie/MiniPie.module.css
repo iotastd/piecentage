@@ -6,8 +6,12 @@
 }
 .pie{
     display: block;
+
     width: 96px;
     height: 96px;
+
+    background: var(--surface-raised);
+    border-radius: 50%;
 }
 .caption{
     color: var(--summary);

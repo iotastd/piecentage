@@ -1,29 +1,54 @@
 import { useEffect } from "react";
-import type { MouseEvent } from "react";
+import { useParams } from "react-router";
 import { useRouteName } from "@hooks";
 import { ResultView, RoundView } from "@features/game/components";
+import { useGameSession } from "@features/game/hooks";
 import { useGameStore } from "@features/game/stores";
-import type { GameMode } from "@features/game/types";
+import { useOnlineSession } from "@features/room/hooks";
+import type { GameMode, RoundSession } from "@features/game/types";
 
 interface GamePageProps{
     mode: GameMode;
 }
 
+// Shows the round, or the results once the game is over, whichever mode is feeding it
+function Screen({ session }: { session: RoundSession }){
+    const setPhase = useGameStore(state => state.setPhase);
+
+    useEffect(() => {
+        setPhase(session.phase, session.game?.history);
+    }, [session.phase, session.game, setPhase]);
+
+    if(session.phase === "loading"){
+        return <p className="text-summary" aria-busy="true">{session.error ?? "Loading…"}</p>;
+    }
+
+    if(session.phase === "over" && session.game){
+        return <ResultView mode={session.mode} game={session.game} />;
+    }
+
+    return <RoundView key={session.index} session={session} />;
+}
+
+function PlayDailyOrSolo({ mode }: { mode: "daily" | "solo" }){
+    return <Screen session={useGameSession(mode)} />;
+}
+
+function PlayOnline(){
+    const { roomId = "" } = useParams();
+    return <Screen session={useOnlineSession(roomId)} />;
+}
+
 export function GamePage({ mode }: GamePageProps){
     const routeName = useRouteName();
-    const game = useGameStore(state => state.games[mode]);
     const lockMode = useGameStore(state => state.lockMode);
-    const open = useGameStore(state => state.open);
     const setLockMode = useGameStore(state => state.setLockMode);
 
     useEffect(() => {
         document.title = "Piecentage - " + routeName;
     }, [routeName]);
 
-    useEffect(() => {
-        open(mode);
-    }, [mode, open]);
-
+    // Lock view ends with Escape, or a tap anywhere except a slice or the lock button
     useEffect(() => {
         if(!lockMode){
             return;
@@ -36,24 +61,24 @@ export function GamePage({ mode }: GamePageProps){
             }
         };
 
+        const onClick = (e: MouseEvent) => {
+            if(!(e.target as Element).closest("[data-lock], #button-lock")){
+                setLockMode(false);
+            }
+        };
+
         window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
+        document.addEventListener("click", onClick);
+
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("click", onClick);
+        };
     }, [lockMode, setLockMode]);
 
-    // A tap anywhere except a slice (or the lock button) leaves lock view
-    function leaveLockMode(e: MouseEvent){
-        if(lockMode && !(e.target as Element).closest("[data-lock]")){
-            setLockMode(false);
-        }
-    }
-
     return(
-        <main id="page-game" className="page" onClick={leaveLockMode}>
-            {game.over ? (
-                <ResultView mode={mode} game={game} />
-            ) : (
-                <RoundView key={game.round} mode={mode} />
-            )}
+        <main id="page-game" className="page">
+            {mode === "online" ? <PlayOnline /> : <PlayDailyOrSolo key={mode} mode={mode} />}
         </main>
     );
 }

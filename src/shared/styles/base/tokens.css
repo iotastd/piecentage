@@ -11,8 +11,8 @@
     --primary-hue: 60;
     --primary-saturation: 25%;
 
-    --primary: hsl(var(--primary-hue), var(--primary-saturation), 40%);
-    --primary-raised: hsl(var(--primary-hue), var(--primary-saturation), 50%);
+    --primary: hsl(var(--primary-hue), var(--primary-saturation), 35%);
+    --primary-raised: hsl(var(--primary-hue), var(--primary-saturation), 40%);
 
     --accent: hsl(var(--primary-hue), var(--primary-saturation), 30%);
     --accent-sunken: hsl(var(--primary-hue), var(--primary-saturation), 12%);

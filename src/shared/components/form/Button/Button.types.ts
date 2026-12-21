@@ -1,12 +1,13 @@
 import type { IconType } from "react-icons";
-
+export type ButtonVariants = "primary" | "solid" | "solid-raised";
+export type ButtonShape = "round" | "circle" | "play";
 export interface ButtonProps{
     id?: string;
     label?: string;
     icon?: IconType;
-    variant?: "primary" | "solid" | "solid-raised";
+    variant?: ButtonVariants;
     active?: boolean;
-    shape?: "round" | "circle" | "play";
+    shape?: ButtonShape;
     disabled?: boolean;
     ariaLabel?: string;
     className?: string;

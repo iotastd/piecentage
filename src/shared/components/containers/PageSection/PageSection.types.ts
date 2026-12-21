@@ -7,6 +7,8 @@ export interface PageSectionProps{
     children?: React.ReactNode;
     action?: {
         icon?: IconType;
+        title: string;
+        spinning?: boolean;
         onClick?: () => void;
     }
 }

@@ -37,6 +37,7 @@
       "@components": ["./src/shared/components/index.ts"],
       "@styles": ["./src/shared/styles/index.ts"],
       "@stores": ["./src/shared/stores/index.ts"],
+      "@services": ["./src/shared/services/index.ts"],
       // Shared folders
       "@features/*": ["./src/features/*"],
     }

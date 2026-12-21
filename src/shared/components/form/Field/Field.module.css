@@ -1,3 +1,17 @@
+.wrapper{
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.3em;
+    width: 100%;
+}
+.caption{
+    color: var(--summary);
+    font-size: 0.85rem;
+}
+.error{
+    color: var(--error-raised);
+    font-size: 0.85rem;
+}
 .field{
     display: flex;
     width: 100%;
@@ -15,6 +29,9 @@
 .input:hover{
     border-color: var(--accent-sunken);
 }
+.input[aria-invalid="true"]{
+    border-color: var(--error);
+}
 .input:focus{
     border-color: var(--primary);
 }
@@ -23,7 +40,7 @@
 .field.code{
     .input{
         text-align: center;
-        font-size: 2em;
+        font-size: 1.2em;
         letter-spacing: 1ch;
     }
 }

@@ -1,0 +1,42 @@
+.stack{
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.8em;
+    width: 100%;
+}
+.swatches{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+.swatch{
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+.swatch[aria-checked="true"]{
+    border-color: var(--label);
+}
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.8em;
+}
+.muted{
+    color: var(--summary);
+    font-size: 0.9rem;
+}
+.session{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.8em;
+    overflow-wrap: anywhere;
+}
+.error{
+    color: var(--error-raised);
+    font-size: 0.9rem;
+}

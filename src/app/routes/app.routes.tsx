@@ -1,6 +1,7 @@
-import { redirect, type RouteObject } from "react-router";
+import type { RouteObject } from "react-router";
 
 import { AppProvider } from "@providers";
+
 import {
     GamePage,
     RoomJoinPage,
@@ -8,14 +9,16 @@ import {
     LandingPage,
     InboxPage,
     UserProfilePage,
+    UserEditPage,
     UserProfileLayout,
     RoomLayout,
     RoomHostPage,
     RoomLobbyPage,
     LobbyLayout,
     RoomLobbySettingsPage,
-    RoomLobbyResultPage
+    RoomLobbyResultPage,
 } from "@features";
+
 import { AppLayout } from "@layouts";
 
 import { authRoutes } from "./auth.routes";
@@ -24,92 +27,106 @@ export const appRoutes: RouteObject[] = [
     {
         path: "/",
         element: <AppProvider />,
+
         children: [
             {
                 path: "/",
                 element: <AppLayout />,
+
                 children: [
                     {
                         index: true,
-                        element: <LandingPage />
+                        element: <LandingPage />,
                     },
+
                     {
                         path: "/inbox",
-                        element: <InboxPage />
+                        element: <InboxPage />,
                     },
                 ],
             },
+
             {
                 path: "/room",
                 element: <RoomLayout />,
+
                 children: [
                     {
                         path: "/room/join",
-                        element: <RoomJoinPage />
+                        element: <RoomJoinPage />,
                     },
+
                     {
                         path: "/room/host",
-                        element: <RoomHostPage />
+                        element: <RoomHostPage />,
                     },
-                ]
+                ],
             },
+
             {
-                path: "/room/:roomId",
                 element: <LobbyLayout />,
+
                 children: [
                     {
                         path: "/room/:roomId/lobby",
-                        element: <RoomLobbyPage />
+                        element: <RoomLobbyPage />,
                     },
+
                     {
                         path: "/room/:roomId/result",
-                        element: <RoomLobbyResultPage />
+                        element: <RoomLobbyResultPage />,
                     },
+
                     {
                         path: "/room/:roomId/settings",
-                        element: <RoomLobbySettingsPage />
+                        element: <RoomLobbySettingsPage />,
                     },
-                ]
+                ],
             },
-            {
-                element: <GameLayout />,
+
+            {                element: <GameLayout />,
+
                 children: [
                     {
                         path: "/daily",
-                        element: <GamePage mode="daily" />
+                        element: <GamePage mode="daily" />,
                     },
+
                     {
                         path: "/solo",
-                        element: <GamePage mode="solo" />
+                        element: <GamePage mode="solo" />,
                     },
+
                     {
                         path: "/room/:roomId",
-                        element: <GamePage mode="online" />
+                        element: <GamePage mode="online" />,
                     },
-                ]
+                ],
             },
-            {
-                path: ":username",
-                loader: ({ params }) => {
-                    if (!params.username?.startsWith("@")) {
-                        return redirect("/");
-                    }
 
-                    return params.username.slice(1);
-                },
+            {
+                path: "/user/:userId",
                 element: <UserProfileLayout />,
+
                 children: [
                     {
                         index: true,
-                        element: <UserProfilePage />
+                        element: <UserProfilePage />,
                     },
-                ]
+
+                    {
+                        path: "edit",
+                        element: <UserEditPage />,
+                    },
+                ],
             },
+
             authRoutes,
-        ]
+        ],
     },
+
     {
         path: "*",
-        element: "Error404Page"
-    }
+        element: "Error404Page",
+    },
 ];
