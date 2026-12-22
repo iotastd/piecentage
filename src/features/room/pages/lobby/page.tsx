@@ -64,7 +64,7 @@ export function RoomLobbyPage(){
         <main id="page-room-lobby" className="page" >
             <PageHeader title="Players" subtitle={`Room code is ${state.room.code} · ${state.room.playerCount}/${state.room.settings.maxPlayers}`} align="left" />
             <PlayerList players={players} meId={me.userId} canManage={me.isHost} onKick={userId => kick.mutate(userId)} />
-            <div className="container-x">
+            <div className="container-x center">
                 <Button icon={MdContentCopy} title="Copy invite link" onClick={() => void copyLink()} />
                 <Button
                     id="button-room-start"

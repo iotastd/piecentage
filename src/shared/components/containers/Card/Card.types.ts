@@ -4,4 +4,5 @@ export interface CardProps{
     title?: string;
     caption?: string;
     children?: ReactNode;
+    className?: string;
 }

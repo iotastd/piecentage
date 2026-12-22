@@ -2,7 +2,6 @@
 
 @keyframes page-load-in {
     from {
-        translate: 0 10px;
         opacity: 0;
     }
     to {
@@ -15,7 +14,6 @@
         opacity: 1;
     }
     to {
-        translate: 0 10px;
         opacity: 0;
     }
 }
@@ -67,8 +65,15 @@
     padding-inline: 1em;
     gap: 0.5em;
 }
+#page-room-result{
+    
+}
 #page-room-join{
     max-width: 800px;
+    margin-inline: auto;
+}
+#page-room-lobby{
+    max-width: 500px;
     margin-inline: auto;
 }
 

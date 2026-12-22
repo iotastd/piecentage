@@ -1,0 +1,15 @@
+[33mfcb038e[m[33m ([m[1;36mHEAD[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m HEAD@{0}: pull --rebase (start): checkout fcb038ebe6e412e52f09f56413f52c48941192c2
+[33mff2b2eb[m[33m ([m[1;32mmain[m[33m)[m HEAD@{1}: commit: fixed ui for join game
+[33mf262220[m HEAD@{2}: commit: integarted apis and schemas for multiplayer support and user auth
+[33ma3ef507[m HEAD@{3}: commit: added online tabs for hosting, joining and qeueues
+[33ma4f057d[m HEAD@{4}: commit: added party page [hidden]
+[33m94bf767[m HEAD@{5}: commit: fixed bug where the handle would turn into a ring
+[33m2276a8e[m HEAD@{6}: commit: added back button and layout to profile page
+[33ma2a108e[m HEAD@{7}: commit: fixed commit mis-match
+[33m9334348[m HEAD@{8}: commit: fixed errors regarding dropdown and added brand icon
+[33m50958cc[m HEAD@{9}: commit: added dropdown in profile navigator
+[33m4069f08[m HEAD@{10}: commit: added better questions
+[33md3ef274[m HEAD@{11}: commit: Updated questions
+[33m03efa9c[m HEAD@{12}: commit: added 200 questionss
+[33m0e257e0[m HEAD@{13}: commit: fixed error in RoundView component
+[33mf63c628[m HEAD@{14}: commit: moved compare button to navbar and added new navigation variant: 'toggle' and 'default'; applied toggle to lock button

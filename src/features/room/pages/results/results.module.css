@@ -1,20 +1,52 @@
+.scroll, .ranking, .score{
+    display: flex;
+    flex-direction: column;
+}
+
 .scroll{
     flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.5em;
-
+    align-items: center;
+    gap: 0.5em;
     width: 100%;
-    max-width: var(--media-sm);
-    padding-bottom: 1em;
+    min-height: 0;
+    padding: 1em;
+    overflow-y: auto;
+}
+
+.container{
+    margin-bottom: 1em;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+
+    h2{
+        width: 100%;
+        font-size: 2em;
+        text-align: left;
+    }
+    .ranking{
+        gap: 0;
+    }
+    .row{
+        padding: 0.6em 1em;
+        background: var(--surface-sunken);
+    }
+    .row:nth-child(odd){
+        background: var(--surface);
+    }
+    .row:first-of-type{
+        border: var(--thickness) solid var(--primary);
+        border-radius: var(--radius) var(--radius) 0 0;
+        background: var(--accent-sunken);
+    }
+    .row:last-of-type{
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+}
+.card{
+    max-width: 400px;
 }
 .ranking{
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.6em;
     width: 100%;
     list-style: none;
 }
@@ -24,9 +56,11 @@
     column-gap: 0.7em;
     text-align: left;
 }
+.rank, .score small{
+    color: var(--summary);
+}
 .rank{
     width: 1.4em;
-    color: var(--summary);
     font-weight: 700;
 }
 .avatar{
@@ -41,12 +75,9 @@
     white-space: nowrap;
 }
 .score{
-    display: flex;
-    flex-direction: column;
     align-items: flex-end;
 }
 .score small{
-    color: var(--summary);
     font-size: 0.75rem;
 }
 .pies{

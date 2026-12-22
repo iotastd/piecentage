@@ -1,9 +1,9 @@
 import type { CardProps } from "./Card.types";
 import styles from "./Card.module.css";
 
-export function Card({ title, caption, children }: CardProps){
+export function Card({ title, caption, children, className = "" }: CardProps){
     return(
-        <section className={styles.card}>
+        <section className={`${styles.card} ${className}`}>
             {caption && (
                 <small className={styles.caption}>
                     {caption}

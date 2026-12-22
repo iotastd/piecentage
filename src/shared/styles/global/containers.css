@@ -24,3 +24,6 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
+.center{
+    margin-inline: auto;
+}
