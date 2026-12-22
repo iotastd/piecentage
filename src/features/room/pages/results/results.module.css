@@ -61,7 +61,6 @@
 }
 .rank{
     width: 1.4em;
-    font-weight: 700;
 }
 .avatar{
     width: 2rem;
@@ -69,10 +68,28 @@
 }
 .name{
     flex: 1;
+    display: flex;
+    gap: 0.6em;
+    align-items: center;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+.badge{
+    font-size: 0.8rem;
+    padding: 0.1em 0.6em;
+    background: var(--accent);
+    border-radius: var(--radius);
+}
+.badge:has(.icon){
+    background: transparent;
+    padding: 0;
+    
+    > .icon{
+        font-size: 1.2rem;
+        fill: var(--primary-raised);
+    }
 }
 .score{
     align-items: flex-end;

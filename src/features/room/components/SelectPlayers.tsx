@@ -1,9 +1,10 @@
 import { ToggleGroup, ToggleGroupItem } from "@components";
 
 const CHOICES = [
-    { value: 2, label: "1v1" },
+    { value: 2, label: "2 players" },
     { value: 3, label: "3 players" },
     { value: 4, label: "4 players" },
+    { value: 5, label: "5 players" },
 ];
 
 interface SelectPlayersProps{

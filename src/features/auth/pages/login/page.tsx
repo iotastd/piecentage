@@ -4,11 +4,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field } from "@components";
 import { ApiClientError } from "@services";
-import { AuthForm } from "../../components";
-import { useLogin } from "../../hooks";
-import { loginSchema } from "../../schemas";
-import type { LoginForm } from "../../schemas";
-import { safeNext } from "../../utils";
+import { AuthForm } from "@features/auth/components";
+import { useLogin } from "@features/auth/hooks";
+import { loginSchema, type LoginForm } from "@features/auth/schemas";
+import { safeNext } from "@features/auth/utils";
 
 export function AuthLoginPage(){
     const navigate = useNavigate();
@@ -17,17 +16,17 @@ export function AuthLoginPage(){
     const { register, handleSubmit, formState: { errors } } = useForm<LoginForm>({ resolver: zodResolver(loginSchema) });
 
     useEffect(() => {
-        document.title = "Piecentage - Sign in";
+        document.title = "Piecentage - Login";
     }, []);
 
     const message = login.error instanceof ApiClientError
         ? (login.error.status === 429 ? "Too many attempts. Try again in a little while." : login.error.message)
         : login.error ? "Could not reach the server" : null;
-
     return(
         <main id="page-auth-login" className="page">
             <AuthForm
-                title="Sign in"
+                title="Login"
+                subtitle="Piecentage"
                 submitLabel="Sign in"
                 pending={login.isPending}
                 error={message}
@@ -39,8 +38,23 @@ export function AuthLoginPage(){
                     </>
                 )}
             >
-                <Field label="Username or email" autoComplete="username" autoCapitalize="off" max={254} error={errors.identifier?.message} {...register("identifier")} />
-                <Field label="Password" type="password" autoComplete="current-password" max={128} error={errors.password?.message} {...register("password")} />
+                <Field
+                    label="Username or email"
+                    autoComplete="username"
+                    autoCapitalize="off"
+                    max={254}
+                    error={errors.identifier?.message}
+                    {...register("identifier")}
+                    placeholder="example@mail.com"
+                />
+                <Field
+                    label="Password"
+                    type="password"
+                    autoComplete="current-password"
+                    max={128}
+                    error={errors.password?.message}
+                    {...register("password")}
+                    placeholder={"*".repeat(12)} />
             </AuthForm>
         </main>
     );

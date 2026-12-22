@@ -50,7 +50,8 @@ export function PieChart({
     onChange,
     onToggleLock,
 }: PieChartProps){
-    const shown = useMorph(values, animate);
+    const morphed = useMorph(values, animate);
+    const shown = morphed.length === values.length ? morphed : values;
     const live = useRef(values);
     const drag = useRef<DragState | null>(null);
     const [activeHandle, setActiveHandle] = useState<number | null>(null);

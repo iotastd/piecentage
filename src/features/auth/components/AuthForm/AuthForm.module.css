@@ -1,7 +1,7 @@
 .form{
     display: flex;
     flex-direction: column;
-    row-gap: 0.9em;
+    row-gap: 1em;
 
     width: 100%;
     max-width: var(--media-sm);
@@ -12,12 +12,13 @@
     font-size: 0.9rem;
 }
 .submit{
+    margin-top: 0.6em;
     cursor: pointer;
-    padding: 0.8em 2em;
+    padding: 0.5em 2em;
     border-radius: var(--radius);
     background: var(--primary);
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: 1.08rem;
+
     transition: var(--transition-delay) all;
 }
 .submit:hover:not(:disabled){
@@ -31,12 +32,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    row-gap: 0.4em;
+    justify-content: space-between;
+    row-gap: 1em;
+    height: 100%;
     margin-top: 1em;
     color: var(--summary);
+    padding-bottom: 2em;
     font-size: 0.9rem;
 }
+.footer :is(a, span){
+    font-size: 0.84rem;
+}
 .footer a{
-    color: var(--label);
+    color: var(--primary);
     text-decoration: underline;
+}
+.footer span{
+    color: var(--icon);
 }

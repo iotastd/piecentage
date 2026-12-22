@@ -1,6 +1,4 @@
 import { Toaster as Sonner } from "sonner";
-
-// Short messages that fade away on their own ("Time's up", "Copied"). Announced to screen readers automatically.
 export function Toaster(){
     return(
         <Sonner

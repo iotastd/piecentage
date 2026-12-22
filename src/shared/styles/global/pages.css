@@ -59,14 +59,10 @@
         font-size: 1.2rem;
     }
 }
-
 #page-room-join, #page-room-host, #page-room-lobby, #page-user-profile{
     align-items: flex-start;
     padding-inline: 1em;
     gap: 0.5em;
-}
-#page-room-result{
-    
 }
 #page-room-join{
     max-width: 800px;
@@ -86,6 +82,7 @@
     display: flex;
     flex-direction: column;
 
+    padding-top: 1em;
     gap: 1em;
 
     > h1{

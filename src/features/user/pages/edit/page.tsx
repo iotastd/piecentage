@@ -18,7 +18,7 @@ export function UserEditPage(){
     }
 
     return(
-        <main id="page-user-edit" className="page" >
+        <main id="page-user-profile-edit" className="page" >
             <PageHeader align="left" title="Edit profile" subtitle={user.isGuest ? "Guest account" : `@${user.username}`} />
             <PageSection id="section-profile" title="Profile">
                 <ProfileForm user={user} />

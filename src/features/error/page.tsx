@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router";
+
 import { Button, PageHeader } from "@components";
 import type { ErrorPageProps } from "./types";
 
@@ -6,21 +8,30 @@ export function ErrorPage({
     message,
     action,
 }: ErrorPageProps){
+    const navigate = useNavigate();
+
+    function handleClick(){
+        action?.onClick?.();
+
+        if(action?.path){
+            navigate(action.path, { replace: true });
+        }
+    }
+
     return(
-        <main id="page-error" className="page" >
+        <main id="page-error" className="page">
             <PageHeader
                 title={code.toString()}
                 subtitle={message}
             />
-            {
-                action &&
+            {action && (
                 <Button
-                    icon={action?.icon}
-                    label={action?.label}
-                    variant={action?.variant ?? "solid"}
-                    onClick={() => action?.onClick && action?.onClick()}
+                    icon={action.icon}
+                    label={action.label}
+                    variant={action.variant ?? "solid"}
+                    onClick={handleClick}
                 />
-            }
+            )}
         </main>
     );
 }

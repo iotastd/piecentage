@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useParams } from "react-router";
 import { useRouteName } from "@hooks";
-import { ResultView, RoundView } from "@features/game/components";
+import { LoadingView, ResultView, RoundView } from "@features/game/components";
 import { useGameSession } from "@features/game/hooks";
 import { useGameStore } from "@features/game/stores";
 import { useOnlineSession } from "@features/room/hooks";
@@ -20,7 +20,9 @@ function Screen({ session }: { session: RoundSession }){
     }, [session.phase, session.game, setPhase]);
 
     if(session.phase === "loading"){
-        return <p className="text-summary" aria-busy="true">{session.error ?? "Loading…"}</p>;
+        return (
+            <LoadingView error={session?.error} />
+        );
     }
 
     if(session.phase === "over" && session.game){

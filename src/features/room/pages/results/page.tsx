@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Card, PageHeader, UserAvatar } from "@components";
+import { Card, UserAvatar } from "@components";
 import { MiniPie, Legend } from "@features/game/components";
 import { tierFor } from "@features/game/utils";
 import { roomApi } from "@features/room/api";
@@ -8,6 +8,7 @@ import { useRoomState } from "@features/room/hooks";
 import { isRoomCode, normalizeCode } from "@features/room/utils";
 import styles from "./results.module.css";
 import { cx } from "@utils";
+import { FaCrown } from "react-icons/fa";
 
 export function RoomLobbyResultPage() {
   const { roomId = "" } = useParams();
@@ -47,25 +48,26 @@ export function RoomLobbyResultPage() {
           <ol className={styles.ranking}>
             {ranking.map((entry) => (
               <li key={entry.player.id} className={styles.row}>
+                {entry.player.id === winnerId ? (
+                  <span className={cx(styles.badge)}>
+                    <FaCrown className={styles.icon} />
+                  </span>
+                ) : (
                 <span
                   className={styles.rank}
                   aria-label={`Place ${entry.rank}`}
                 >
-                  {entry.rank}
+                  #{entry.rank}
                 </span>
+                )}
                 <UserAvatar
                   className={styles.avatar}
                   color={entry.player.avatarColor}
                   name={entry.player.displayName}
                 />
-                {entry.player.id === winnerId && (
-                    <span className={cx(styles.badge)}>
-                      Winner
-                    </span>
-                )}
                 <span className={styles.name}>
                   {entry.player.displayName}
-                  {entry.player.id === meId ? " (you)" : ""}
+                  {entry.player.id === meId ? <span className={styles.badge}>you</span> : ""}
                 </span>
                 <span className={styles.score}>
                   <strong>{entry.totalScore}</strong>

@@ -1,10 +1,11 @@
 import type { ButtonVariants } from "@components";
 import type { IconType } from "react-icons";
 export interface Action{
-        icon?: IconType;
-        label?: string;
-        onClick?: () => void;
-        variant?: ButtonVariants;
+    icon?: IconType;
+    label?: string;
+    path?: string;
+    onClick?: () => void;
+    variant?: ButtonVariants;
 }
 export interface ErrorPageProps {
     code: number;

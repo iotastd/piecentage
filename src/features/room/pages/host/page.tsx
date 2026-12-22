@@ -16,7 +16,9 @@ export function RoomHostPage(){
     return(
         <main id="page-room-host" className="page">
             <section id="section-host-options" aria-label="Options">
-                <h2>Options</h2>
+                <h2>
+                    Options
+                </h2>
                 <div className="body">
                     <RoomOptions value={options} onChange={setOptions} disabled={create.isPending} />
                 </div>
