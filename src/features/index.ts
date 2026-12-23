@@ -14,8 +14,8 @@ export * from "./room/pages/host/page";
 export * from "./room/layouts/RoomLayout/RoomLayout";
 
 
-export * from "./user/pages/profile/page";
-export * from "./user/pages/edit/page";
+export * from "./user/pages/profile/pages/view/page";
+export * from "./user/pages/profile/pages/edit/page";
 
 
 export * from "./room/layouts/LobbyLayout/LobbyLayout";

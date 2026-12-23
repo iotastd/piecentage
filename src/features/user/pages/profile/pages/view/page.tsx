@@ -5,11 +5,12 @@ import { useAuth, useTitle } from "@hooks";
 import { useProfile } from "@features/user/hooks";
 import { ErrorPage } from "@features/error/page";
 
-import { UserProfileHeaderSection } from "./sections/UserProfileHeaderSection";
-import { UserProfileActionsSection } from "./sections/UserProfileActionsSection";
-import { UserProfileStatsSection } from "./sections/UserProfileStatsSection";
+import { UserProfileHeaderSection } from "../../sections/UserProfileHeaderSection";
+import { UserProfileActionsSection } from "../../sections/UserProfileActionsSection";
+import { UserProfileStatsSection } from "../../sections/UserProfileStatsSection";
+import type { UserProfileData } from "@types";
 
-export function UserProfilePage(){
+export function UserProfileViewPage(){
     const { userId = "" } = useParams();
     const { user } = useAuth(); 
     const profile = useProfile(userId);
@@ -25,7 +26,7 @@ export function UserProfilePage(){
             action={{ icon: MdArrowBack, label: "Return to homepage", path: "/" }}
         />
     ) : (
-        <main id="page-user-profile" className="page" >
+        <main id="page-user-profile-view" className="page" >
             <UserProfileHeaderSection
                 avatarColor={data?.avatarColor}
                 displayName={data?.displayName}
@@ -33,7 +34,7 @@ export function UserProfilePage(){
                 bio={data?.bio}
             />
             <UserProfileActionsSection ownProfile={ownProfile} />
-            <UserProfileStatsSection />
+            {data && (data.stats || ownProfile) && <UserProfileStatsSection data={(data as UserProfileData)} />}
         </main>
     );
 }
