@@ -21,7 +21,9 @@ export function ResultView({ mode, game }: ResultsProps) {
   // Both buttons start a new solo game from the daily results so i guess that also means going to solo?
 
   function handleAction() {
-    startSolo.mutate(undefined, {onSuccess: () => mode !== "solo" && navigate("/solo")});
+    startSolo.mutate(undefined, {
+      onSuccess: () => mode !== "solo" && navigate("/solo"),
+    });
   }
 
   return (

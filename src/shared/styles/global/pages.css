@@ -59,10 +59,13 @@
         font-size: 1.2rem;
     }
 }
-#page-room-join, #page-room-host, #page-room-lobby, #page-user-profile{
+#page-room-join, #page-room-host, #page-room-lobby, #page-user-profile-view{
     align-items: flex-start;
     padding-inline: 1em;
     gap: 0.5em;
+}
+#page-user-profile-view{
+    padding: 0;
 }
 #page-room-join{
     max-width: 800px;

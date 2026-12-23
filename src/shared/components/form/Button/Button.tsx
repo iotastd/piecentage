@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { cx } from "@utils";
 import type { ButtonProps } from "./Button.types";
 import styles from "./Button.module.css";
@@ -14,24 +15,35 @@ export function Button({
     shape = "round",
     className = "",
     onClick,
-}: ButtonProps){
-    return(
+    path,
+    ...props
+}: ButtonProps) {
+    const navigate = useNavigate();
+
+    return (
         <button
+            {...props}
             id={id}
             type="button"
-            className={cx(styles.button, styles[variant], active && styles.active, styles[shape], className)}
+            className={cx(
+                styles.button,
+                styles[variant],
+                active && styles.active,
+                styles[shape],
+                className
+            )}
             aria-label={ariaLabel}
             aria-pressed={active}
             title={title ?? ariaLabel ?? label}
             disabled={disabled}
-            onClick={onClick}
+            onClick={(event) => {
+                onClick?.(event);
+
+                if (path) navigate(path);
+            }}
         >
             {Icon && <Icon className={styles.icon} aria-hidden="true" />}
-            {label && (
-                <strong className={styles.label}>
-                    {label}
-                </strong>
-            )}
+            {label && <strong className={styles.label}>{label}</strong>}
         </button>
     );
 }
