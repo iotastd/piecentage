@@ -3,4 +3,5 @@ export interface PageHeaderProps{
     subtitle?: string;
     align?: "left" | "center" | "right";
     variant?: "default" | "fill";
+    className?: string;
 }

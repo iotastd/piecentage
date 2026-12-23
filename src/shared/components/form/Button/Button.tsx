@@ -19,7 +19,7 @@ export function Button({
         <button
             id={id}
             type="button"
-            className={cx(styles.button, styles[variant], active && styles.active, styles[shape], styles[className])}
+            className={cx(styles.button, styles[variant], active && styles.active, styles[shape], className)}
             aria-label={ariaLabel}
             aria-pressed={active}
             title={title ?? ariaLabel ?? label}

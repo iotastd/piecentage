@@ -18,6 +18,7 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   server: {
+    allowedHosts: ['localhost', '.trycloudflare.com'],
     proxy: {
       '/api': {
         target: process.env.VITE_API_TARGET ?? 'http://localhost:8000',

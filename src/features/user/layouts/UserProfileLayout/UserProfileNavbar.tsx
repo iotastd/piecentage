@@ -1,16 +1,17 @@
 import { MdNavigateBefore, MdWarning } from "react-icons/md";
 import { Navbar, Navigator } from "@components";
-import { useMatch } from "react-router";
+import { useMatch, useParams } from "react-router";
 
 export function UserProfileNavbar(){
     const match = useMatch("/user/:userId/edit");
+    const { userId } = useParams(); 
     return(
         <Navbar>
             <Navigator
-                to="/"
+                to={match ? `/user/${userId}` : "/"}
                 label="Back"
                 title="Homepage"
-                icons={[MdNavigateBefore]}
+                icons={[MdNavigateBefore, MdNavigateBefore]}
                 lead
             />
             {match && (

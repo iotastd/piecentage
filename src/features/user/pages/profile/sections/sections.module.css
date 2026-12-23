@@ -1,0 +1,36 @@
+.header{
+    display: grid;
+    grid-template-columns: 4em 1fr;
+    grid-template-rows: repeat(auto, 2);
+    grid-template-areas: "avatar container" "bio bio";
+
+    > .avatar{
+        grid-area: avatar;
+        align-self: center;
+        flex-shrink: 0;
+        height: 4em;
+    }
+    > .container{
+        grid-area: container;
+        width: 100%;
+        gap: 0;
+    }
+    > .bio{
+        grid-area: bio;
+    }
+}
+.actions{
+    display: flex;
+    width: 100%;
+    gap: 0.5em;
+    
+    > .add{
+        width: 100%;
+    }
+}
+.stats{
+    width: 100%;
+}
+.statsHeader{
+    border-radius: var(--radius);
+}

@@ -123,21 +123,20 @@ export const appRoutes: RouteObject[] = [
           },
         ],
       },
-        {
-            path: "/premium",
-            element: (
-                <ErrorPage
-                    code={401}
-                    message="Premium is not implemented yet. lol im lazy"
-                    action={{
-                        path: "/",
-                        icon: MdArrowBack,
-                        label: "Return to homepage"
-                    }}
-                />
-            ),
-        },
-
+      {
+        path: "/premium",
+        element: (
+          <ErrorPage
+            code={401}
+            message="Premium is not implemented yet. lol im lazy"
+            action={{
+              path: "/",
+              icon: MdArrowBack,
+              label: "Return to homepage",
+            }}
+          />
+        ),
+      },
       authRoutes,
     ],
   },
@@ -145,15 +144,15 @@ export const appRoutes: RouteObject[] = [
   {
     path: "*",
     element: (
-        <ErrorPage
-            code={404}
-            message="Page not found"
-            action={{
-                path: "/",
-                icon: MdArrowBack,
-                label: "Return to homepage"
-            }}
-        />
+      <ErrorPage
+        code={404}
+        message="Page not found"
+        action={{
+          path: "/",
+          icon: MdArrowBack,
+          label: "Return to homepage",
+        }}
+      />
     ),
   },
 ];
