@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { MdPlayArrow, MdRefresh } from "react-icons/md";
-import { Button, Field, PageSection, toast } from "@components";
+import { MdRefresh } from "react-icons/md";
+import { PageSection, toast } from "@components";
 import { useOnVisible } from "@hooks";
 import { RoomCard } from "@features/room/components/RoomCard/RoomCard";
 import { useJoinRoom, usePublicRooms } from "@features/room/hooks";

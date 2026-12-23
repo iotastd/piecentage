@@ -8,7 +8,7 @@ import {
   GameLayout,
   LandingPage,
   InboxPage,
-  UserProfilePage,
+  UserProfileViewPage,
   UserEditPage,
   UserProfileLayout,
   RoomLayout,
@@ -114,7 +114,7 @@ export const appRoutes: RouteObject[] = [
         children: [
           {
             index: true,
-            element: <UserProfilePage />,
+            element: <UserProfileViewPage />,
           },
 
           {
