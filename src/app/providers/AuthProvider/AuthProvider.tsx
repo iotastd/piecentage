@@ -14,87 +14,82 @@ import type { Action } from "@features/error/types";
 
 import { bootstrap } from "./AuthProvider.utils";
 
-export function AuthProvider({ children }: DefaultProviderProps){
-    const client = useQueryClient();
-    const navigate = useNavigate();
-    const [ended, setEnded] = useState(false);
+export function AuthProvider({ children }: DefaultProviderProps) {
+  const client = useQueryClient();
+  const navigate = useNavigate();
+  const [ended, setEnded] = useState(false);
 
-    const me = useQuery({
-        queryKey: meKey,
-        queryFn: bootstrap,
-        staleTime: Infinity,
-        gcTime: Infinity,
-        retry: false,
-    });
+  const me = useQuery({
+    queryKey: meKey,
+    queryFn: bootstrap,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  });
 
-    useEffect(() => void setSessionLostHandler(() => isMember() && setEnded(true)), []);
-    useEffect(() => me.data && setMember(!me.data.isGuest), [me.data]);
+  useEffect(() => void setSessionLostHandler(() => isMember() && setEnded(true)), []);
+  useEffect(() => me.data && setMember(!me.data.isGuest), [me.data]);
 
-    const user = me.data;
-    const value = useMemo(
-        () => user ? {
+  const user = me.data;
+  const value = useMemo(
+    () =>
+      user
+        ? {
             user,
             isGuest: user.isGuest,
             refresh: () => client.invalidateQueries({ queryKey: meKey }),
-        } : null,
-        [user, client]
+          }
+        : null,
+    [user, client],
+  );
+
+  function leaveSession(signIn: boolean) {
+    setEnded(false);
+    setMember(false);
+    client.clear();
+
+    signIn && navigate("/login");
+  }
+
+  const sessionDialog = (
+    <ConfirmDialog
+      open={ended || (me.isError && isMember())}
+      onOpenChange={(open) => {
+        if (!open) {
+          leaveSession(false);
+        }
+      }}
+      title="Your session ended"
+      description="Please sign in again to keep going, or carry on as a guest."
+      confirmLabel="Sign in"
+      cancelLabel="Play as guest"
+      onConfirm={() => leaveSession(true)}
+    />
+  );
+
+  if (me.isPending) {
+    return <div className="page" aria-busy="true" aria-label="Loading" />;
+  }
+
+  const refreshAction: Action = {
+    icon: MdRefresh,
+    label: "Try again",
+    variant: "primary",
+    onClick: () => void me.refetch(),
+  };
+
+  if (!value) {
+    return isMember() ? (
+      <ErrorPage code={401} message={"Your session has expired."} action={refreshAction} />
+    ) : (
+      <ErrorPage code={503} message={"Server unavailable at the moment."} action={refreshAction} />
     );
+  }
 
-    function leaveSession(signIn: boolean){
-        setEnded(false);
-        setMember(false);
-        client.clear();
-
-        signIn && navigate("/login");
-    }
-
-    const sessionDialog = (
-        <ConfirmDialog
-            open={ended || (me.isError && isMember())}
-            onOpenChange={open => {
-                if(!open){
-                    leaveSession(false);
-                }
-            }}
-            title="Your session ended"
-            description="Please sign in again to keep going, or carry on as a guest."
-            confirmLabel="Sign in"
-            cancelLabel="Play as guest"
-            onConfirm={() => leaveSession(true)}
-        />
-    );
-
-    if(me.isPending){
-        return <div className="page" aria-busy="true" aria-label="Loading" />;
-    }
-
-    const refreshAction: Action = {
-        icon: MdRefresh,
-        label: "Try again",
-        variant: "primary",
-        onClick: () => void me.refetch(),
-    };
-
-    if(!value){
-        return isMember() ? (
-            <ErrorPage
-                code={401}
-                message={"Your session has expired."}
-                action={refreshAction}
-            />
-        ): (
-            <ErrorPage
-                code={503}
-                message={"Server unavailable at the moment."}
-                action={refreshAction}
-            />
-        );
-    }
-
-    return (
-        <AuthContext.Provider value={value}>
-            {children}
-            {sessionDialog}
-        </AuthContext.Provider>
-    );
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+      {sessionDialog}
+    </AuthContext.Provider>
+  );
 }

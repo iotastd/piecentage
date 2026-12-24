@@ -1,23 +1,23 @@
-.section{
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
 
-    width: 100%;
-    padding: 1em;
-    background-color: var(--surface);
-    border-radius: var(--radius);
+  width: 100%;
+  padding: 1em;
+  background-color: var(--surface);
+  border-radius: var(--radius);
 }
-.header{
-    display: flex;
+.header {
+  display: flex;
 }
-.header > .title{
-    width: 100%;
-    color: var(--summary);
-    font-size: 1.4rem;
+.header > .title {
+  width: 100%;
+  color: var(--summary);
+  font-size: 1.4rem;
 }
-.body{
-    display: flex;
-    gap: 0.5em;
-    color: var(--icon);
+.body {
+  display: flex;
+  gap: 0.5em;
+  color: var(--icon);
 }

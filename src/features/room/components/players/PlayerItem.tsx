@@ -24,23 +24,14 @@ interface PlayerItemProps {
   onKick: (userId: string) => void;
 }
 
-export function PlayerItem({
-  entry,
-  isMe,
-  canManage,
-  onKick,
-}: PlayerItemProps) {
+export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) {
   const [asking, setAsking] = useState(false);
 
   const { player } = entry;
 
   return (
     <li className={styles.item}>
-      <UserAvatar
-        className={styles.avatar}
-        color={player.avatarColor}
-        name={player.displayName}
-      />
+      <UserAvatar className={styles.avatar} color={player.avatarColor} name={player.displayName} />
 
       <h2 className={styles.header}>
         <span className={styles.label}>{player.displayName}</span>
@@ -49,7 +40,7 @@ export function PlayerItem({
 
         {entry.isHost && <span className={styles.summary}>Host</span>}
       </h2>
-        <span className={styles.summary}>@{player.id}</span>
+      <span className={styles.summary}>@{player.id}</span>
 
       {!isMe && (
         <Dropdown>
@@ -66,11 +57,7 @@ export function PlayerItem({
           />
 
           <DropdownContent>
-            <DropdownItem
-              onClick={() =>
-                window.open(`/user/${player.id}`, "_blank", "noopener")
-              }
-            >
+            <DropdownItem onClick={() => window.open(`/user/${player.id}`, "_blank", "noopener")}>
               View profile
             </DropdownItem>
 
@@ -78,9 +65,7 @@ export function PlayerItem({
               <>
                 <DropdownSeparator />
 
-                <DropdownDangerItem onClick={() => setAsking(true)}>
-                  Kick
-                </DropdownDangerItem>
+                <DropdownDangerItem onClick={() => setAsking(true)}>Kick</DropdownDangerItem>
               </>
             )}
           </DropdownContent>

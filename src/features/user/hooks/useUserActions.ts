@@ -16,13 +16,9 @@ export const useProfile = (id: string) =>
     queryFn: () => userApi.profile(id),
     staleTime: 60_000,
   });
-export const useMyStats = () =>
-  useQuery({ queryKey: ["stats"], queryFn: userApi.stats });
+export const useMyStats = () => useQuery({ queryKey: ["stats"], queryFn: userApi.stats });
 
-function useAccountMutation<Input>(
-  run: (input: Input) => Promise<ApiUser>,
-  success: string
-) {
+function useAccountMutation<Input>(run: (input: Input) => Promise<ApiUser>, success: string) {
   const client = useQueryClient();
 
   return useMutation({
@@ -35,8 +31,7 @@ function useAccountMutation<Input>(
   });
 }
 
-export const useUpdateProfile = () =>
-  useAccountMutation(userApi.updateProfile, "Profile saved");
+export const useUpdateProfile = () => useAccountMutation(userApi.updateProfile, "Profile saved");
 export const useUpdatePreferences = () =>
   useAccountMutation(userApi.updatePreferences, "Preferences saved");
 export const useChangeEmail = () =>

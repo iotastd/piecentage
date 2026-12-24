@@ -4,13 +4,13 @@ import { Toaster } from "@components";
 import { queryClient } from "@services";
 import { AuthProvider } from "@providers";
 
-export function AppProvider(){
-    return(
-        <QueryClientProvider client={queryClient}>
-            <AuthProvider>
-                <Outlet />
-            </AuthProvider>
-            <Toaster />
-        </QueryClientProvider>
-    );
+export function AppProvider() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <Outlet />
+      </AuthProvider>
+      <Toaster />
+    </QueryClientProvider>
+  );
 }

@@ -1,76 +1,78 @@
-.backdrop{
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: rgb(0 0 0 / 60%);
-    transition: opacity 150ms ease;
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgb(0 0 0 / 60%);
+  transition: opacity 150ms ease;
 }
 .backdrop[data-starting-style],
-.backdrop[data-ending-style]{
-    opacity: 0;
+.backdrop[data-ending-style] {
+  opacity: 0;
 }
 
-.popup{
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 201;
-    translate: -50% -50%;
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 201;
+  translate: -50% -50%;
 
-    display: flex;
-    flex-direction: column;
-    row-gap: 0.8em;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.8em;
 
-    width: min(92vw, 26rem);
-    max-height: 90dvh;
-    overflow-y: auto;
-    padding: 1.2em;
-    border: var(--thickness) solid var(--surface-overlay);
-    border-radius: var(--radius);
-    background: var(--surface-raised);
-    color: var(--label);
-    box-shadow: 0 12px 40px rgb(0 0 0 / 40%);
-    outline: none;
-    transition: opacity 150ms ease, scale 150ms ease;
+  width: min(92vw, 26rem);
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: 1.2em;
+  border: var(--thickness) solid var(--surface-overlay);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--label);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 40%);
+  outline: none;
+  transition:
+    opacity 150ms ease,
+    scale 150ms ease;
 }
 .popup[data-starting-style],
-.popup[data-ending-style]{
-    opacity: 0;
-    scale: 0.96;
+.popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.96;
 }
 
-.title{
-    font-size: 1.15rem;
-    font-weight: 700;
+.title {
+  font-size: 1.15rem;
+  font-weight: 700;
 }
-.description{
-    color: var(--summary);
-    font-size: 0.95rem;
+.description {
+  color: var(--summary);
+  font-size: 0.95rem;
 }
-.footer{
-    display: flex;
-    justify-content: flex-end;
-    column-gap: 0.5em;
-    margin-top: 0.4em;
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  column-gap: 0.5em;
+  margin-top: 0.4em;
 }
 
-.action{
-    cursor: pointer;
-    padding: 0.6em 1.1em;
-    border-radius: var(--radius);
-    font-weight: 600;
-    transition: var(--transition-delay) all;
+.action {
+  cursor: pointer;
+  padding: 0.6em 1.1em;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: var(--transition-delay) all;
 }
-.action:disabled{
-    cursor: not-allowed;
-    opacity: 0.6;
+.action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
-.cancel{
-    background: var(--surface-overlay);
+.cancel {
+  background: var(--surface-overlay);
 }
-.confirm{
-    background: var(--primary);
+.confirm {
+  background: var(--primary);
 }
-.danger{
-    background: var(--error);
+.danger {
+  background: var(--error);
 }

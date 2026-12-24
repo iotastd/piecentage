@@ -84,9 +84,7 @@ export const statsSchema = z.object({
 
 // ---- solo and daily games ----
 
-export const answerSchema = z.array(
-  z.object({ label: z.string(), weight: z.number() })
-);
+export const answerSchema = z.array(z.object({ label: z.string(), weight: z.number() }));
 
 export const roundResultSchema = z.object({
   index: z.number(),
@@ -176,7 +174,7 @@ export const roomStateSchema = z.object({
       status: z.enum(["joined", "left", "kicked"]),
       score: z.number(),
       answered: z.boolean(),
-    })
+    }),
   ),
   me: z.object({
     userId: z.string(),
@@ -208,7 +206,7 @@ export const roomPageSchema = z.object({
       settings: roomSettings,
       playerCount: z.number(),
       players: z.array(playerSchema),
-    })
+    }),
   ),
   nextCursor: z.string().nullable(),
 });
@@ -224,14 +222,12 @@ export const roomResultSchema = z.object({
       totalTimeMs: z.number(),
       scores: z.array(z.number()),
       stayedToEnd: z.boolean(),
-    })
+    }),
   ),
   rounds: z.array(closedRoundSchema),
 });
 
-export const myRoomSchema = z
-  .object({ code: z.string(), status: z.string() })
-  .nullable();
+export const myRoomSchema = z.object({ code: z.string(), status: z.string() }).nullable();
 
 export type Preferences = z.infer<typeof preferencesSchema>;
 export type ApiUser = z.infer<typeof userSchema>;
@@ -253,7 +249,7 @@ export interface UserProfileStats {
   bestDailyScore: number;
   streak: number;
   bestStreak: number;
-};
+}
 export interface UserProfileData {
   id: string;
   username: string | null;

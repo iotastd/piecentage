@@ -11,5 +11,5 @@ const root = createRoot(container!);
 root.render(
   <StrictMode>
     <RouterProvider router={routes} />
-  </StrictMode>
+  </StrictMode>,
 );

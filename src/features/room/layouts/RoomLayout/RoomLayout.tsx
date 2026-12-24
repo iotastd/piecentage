@@ -7,40 +7,36 @@ import { roomApi } from "@features/room/api";
 import { roomPath } from "@features/room/utils";
 import { RoomNavbar } from "./RoomNavbar";
 
-export function RoomLayout(){
-    const { user } = useAuth();
-    const navigate = useNavigate();
-    const mine = useQuery({ queryKey: ["rooms", "mine"], queryFn: roomApi.mine, staleTime: 0 });
+export function RoomLayout() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const mine = useQuery({ queryKey: ["rooms", "mine"], queryFn: roomApi.mine, staleTime: 0 });
 
-    // Someone already in a room goes straight back to it instead of starting another
-    useEffect(() => {
-        if(mine.data){
-            navigate(roomPath(mine.data.code, mine.data.status === "playing" ? "play" : "lobby"), { replace: true });
-        }
-    }, [mine.data, navigate]);
+  // Someone already in a room goes straight back to it instead of starting another
+  useEffect(() => {
+    if (mine.data) {
+      navigate(roomPath(mine.data.code, mine.data.status === "playing" ? "play" : "lobby"), {
+        replace: true,
+      });
+    }
+  }, [mine.data, navigate]);
 
-    return(
-        <>
-        <RoomNavbar />
-        <PageHeader
-            title="Room"
-            subtitle={`Playing as ${user.isGuest ? user.displayName : `@${user.username}`}`}
-            align="left"
-            variant="fill"
-        />
-        <Navbar ariaLabel="Room options" centered>
-            <Navigator
-                to="/room/join"
-                label="Join a game"
-            />
-            <Navigator
-                to="/room/host"
-                label="Host a game"
-            />
-        </Navbar>
-        <ViewTransition update="page-transition">
-            <Outlet />
-        </ViewTransition>
-        </>
-    );
+  return (
+    <>
+      <RoomNavbar />
+      <PageHeader
+        title="Room"
+        subtitle={`Playing as ${user.isGuest ? user.displayName : `@${user.username}`}`}
+        align="left"
+        variant="fill"
+      />
+      <Navbar ariaLabel="Room options" centered>
+        <Navigator to="/room/join" label="Join a game" />
+        <Navigator to="/room/host" label="Host a game" />
+      </Navbar>
+      <ViewTransition update="page-transition">
+        <Outlet />
+      </ViewTransition>
+    </>
+  );
 }

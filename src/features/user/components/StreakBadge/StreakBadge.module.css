@@ -1,23 +1,25 @@
-.badge{
-    position: absolute;
-    top: 3.5em;
-    right: 3.5em;
+.badge {
+  position: absolute;
+  top: 3.5em;
+  right: 3.5em;
 }
-.icon, .count{
-    position: absolute;
-    top: 50%; left: 50%;
-    translate: -50% -50%;
+.icon,
+.count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
 }
-.icon{
-    fill: var(--accent);
-    font-size: 2.6rem;
+.icon {
+  fill: var(--accent);
+  font-size: 2.6rem;
 }
-.icon.dead{
-    fill: var(--background);
+.icon.dead {
+  fill: var(--background);
 }
-.count{
-    text-align: center;
-    font-size: 1.6rem;
-    font-weight: bold;
-    text-shadow: 2px 2px var(--blur) black;
+.count {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-shadow: 2px 2px var(--blur) black;
 }

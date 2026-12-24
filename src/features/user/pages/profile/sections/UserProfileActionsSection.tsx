@@ -16,9 +16,7 @@ interface UserProfileActionsSectionProps {
   ownProfile: boolean;
 }
 
-export function UserProfileActionsSection({
-  ownProfile,
-}: UserProfileActionsSectionProps) {
+export function UserProfileActionsSection({ ownProfile }: UserProfileActionsSectionProps) {
   const { userId } = useParams();
 
   return (
@@ -31,11 +29,7 @@ export function UserProfileActionsSection({
         />
       ) : (
         <>
-          <Button
-            label="Add friend"
-            variant="primary"
-            className={cx(styles.action, styles.add)}
-          />
+          <Button label="Add friend" variant="primary" className={cx(styles.action, styles.add)} />
           <MoreButton />
         </>
       )}
@@ -47,27 +41,14 @@ function MoreButton() {
   return (
     <Dropdown>
       <DropdownTrigger
-        render={
-          <Button
-            icon={MdMoreVert}
-            className={cx(styles.action, styles.more)}
-          />
-        }
+        render={<Button icon={MdMoreVert} className={cx(styles.action, styles.more)} />}
       />
       <DropdownContent>
-        <DropdownItem>
-            Accept friend
-        </DropdownItem>
-        <DropdownItem>
-            Remove friend
-        </DropdownItem>
+        <DropdownItem>Accept friend</DropdownItem>
+        <DropdownItem>Remove friend</DropdownItem>
         <DropdownSeparator />
-        <DropdownDangerItem>
-            Report user
-        </DropdownDangerItem>
-        <DropdownDangerItem>
-            Block user
-        </DropdownDangerItem>
+        <DropdownDangerItem>Report user</DropdownDangerItem>
+        <DropdownDangerItem>Block user</DropdownDangerItem>
       </DropdownContent>
     </Dropdown>
   );

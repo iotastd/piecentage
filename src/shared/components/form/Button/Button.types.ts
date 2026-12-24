@@ -5,11 +5,11 @@ export type ButtonVariants = "primary" | "solid" | "solid-raised";
 export type ButtonShape = "round" | "circle" | "play";
 
 export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
-    label?: string;
-    icon?: IconType;
-    variant?: ButtonVariants;
-    active?: boolean;
-    shape?: ButtonShape;
-    ariaLabel?: string;
-    path?: string;
+  label?: string;
+  icon?: IconType;
+  variant?: ButtonVariants;
+  active?: boolean;
+  shape?: ButtonShape;
+  ariaLabel?: string;
+  path?: string;
 }

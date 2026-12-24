@@ -1,12 +1,12 @@
 import { useLocation } from "react-router";
 import type { GameMode } from "../types";
 
-export function useGameMode(): GameMode{
-    const { pathname } = useLocation();
+export function useGameMode(): GameMode {
+  const { pathname } = useLocation();
 
-    if(pathname.startsWith("/room/")){
-        return "online";
-    }
+  if (pathname.startsWith("/room/")) {
+    return "online";
+  }
 
-    return pathname.startsWith("/solo") ? "solo" : "daily";
+  return pathname.startsWith("/solo") ? "solo" : "daily";
 }

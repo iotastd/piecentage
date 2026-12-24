@@ -37,9 +37,7 @@ export function RoomLobbyResultPage() {
   }
 
   const { ranking, rounds, winnerId } = result.data;
-  const names = new Map(
-    ranking.map((entry) => [entry.player.id, entry.player.displayName])
-  );
+  const names = new Map(ranking.map((entry) => [entry.player.id, entry.player.displayName]));
 
   return (
     <main id="page-room-lobby-result" className="page">
@@ -53,12 +51,9 @@ export function RoomLobbyResultPage() {
                     <FaCrown className={styles.icon} />
                   </span>
                 ) : (
-                <span
-                  className={styles.rank}
-                  aria-label={`Place ${entry.rank}`}
-                >
-                  #{entry.rank}
-                </span>
+                  <span className={styles.rank} aria-label={`Place ${entry.rank}`}>
+                    #{entry.rank}
+                  </span>
                 )}
                 <UserAvatar
                   className={styles.avatar}
@@ -72,13 +67,7 @@ export function RoomLobbyResultPage() {
                 <span className={styles.score}>
                   <strong>{entry.totalScore}</strong>
                   <small>
-                    {
-                      tierFor(
-                        Math.round(
-                          entry.totalScore / Math.max(1, entry.scores.length)
-                        )
-                      ).label
-                    }
+                    {tierFor(Math.round(entry.totalScore / Math.max(1, entry.scores.length))).label}
                   </small>
                 </span>
               </li>
@@ -101,9 +90,7 @@ export function RoomLobbyResultPage() {
               {round.entries.map((entry) => (
                 <MiniPie
                   key={entry.userId}
-                  values={
-                    entry.guess.length ? entry.guess : round.answer.map(() => 0)
-                  }
+                  values={entry.guess.length ? entry.guess : round.answer.map(() => 0)}
                   label={`${names.get(entry.userId) ?? "Player"}, ${entry.score} points`}
                   caption={`${names.get(entry.userId) ?? "Player"} · ${entry.score}`}
                 />

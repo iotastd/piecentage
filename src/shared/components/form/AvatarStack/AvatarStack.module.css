@@ -1,28 +1,28 @@
 .stack {
-    display: inline-flex;
-    align-items: center;
+  display: inline-flex;
+  align-items: center;
 }
 
 .stack .item {
-    width: var(--size);
-    height: var(--size);
-    flex-shrink: 0;
-    padding: 0;
-    border: 2px solid var(--background);
-    box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  padding: 0;
+  border: 2px solid var(--background);
+  box-sizing: border-box;
 }
 
 .stack .item + .item {
-    margin-inline-start: calc(var(--size) * -0.3);
+  margin-inline-start: calc(var(--size) * -0.3);
 }
 
 .more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--surface-overlay);
-    color: var(--label);
-    font-size: 0.75rem;
-    font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface-overlay);
+  color: var(--label);
+  font-size: 0.75rem;
+  font-weight: 500;
 }

@@ -1,4 +1,4 @@
-export interface ProgressDotsProps{
-    total: number;
-    current: number;
+export interface ProgressDotsProps {
+  total: number;
+  current: number;
 }

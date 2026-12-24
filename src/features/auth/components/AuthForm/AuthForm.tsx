@@ -36,12 +36,7 @@ export function AuthForm({
 
 function SubmitButton({ label, pending }: { label: string; pending: boolean }) {
   return (
-    <button
-      type="submit"
-      className={styles.submit}
-      disabled={pending}
-      aria-busy={pending}
-    >
+    <button type="submit" className={styles.submit} disabled={pending} aria-busy={pending}>
       {label}
     </button>
   );

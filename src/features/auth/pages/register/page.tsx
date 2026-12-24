@@ -25,10 +25,8 @@ export function AuthRegisterPage() {
   }, []);
 
   // Server-side field problems (name taken, password too weak) are shown under the matching field
-  const server =
-    register.error instanceof ApiClientError ? register.error : null;
-  const fieldError = (name: string) =>
-    server?.errors.find((error) => error.path === name)?.message;
+  const server = register.error instanceof ApiClientError ? register.error : null;
+  const fieldError = (name: string) => server?.errors.find((error) => error.path === name)?.message;
   const message = server
     ? server.errors.length
       ? null
@@ -48,7 +46,7 @@ export function AuthRegisterPage() {
         onSubmit={handleSubmit((values) =>
           register.mutate(values, {
             onSuccess: () => navigate("/", { replace: true }),
-          })
+          }),
         )}
         footer={
           <span>

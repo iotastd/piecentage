@@ -1,3 +1,3 @@
 export interface StreakBadgeProps {
-    streakCount?: number;
+  streakCount?: number;
 }

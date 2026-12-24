@@ -1,79 +1,80 @@
-section{
-    padding-inline: 1em;
-    width: 100%;
-    max-width: 500px;
-    margin-inline: auto;
+section {
+  padding-inline: 1em;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
 }
-.header{
-    display: grid;
-    grid-template-columns: 4em 1fr;
-    grid-template-rows: repeat(auto, 2);
-    grid-template-areas: "avatar container" "bio bio";
+.header {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  grid-template-rows: repeat(auto, 2);
+  grid-template-areas: "avatar container" "bio bio";
 
-    > .avatar{
-        grid-area: avatar;
-        align-self: center;
-        flex-shrink: 0;
-        height: 4em;
-    }
-    > .container{
-        grid-area: container;
-        width: 100%;
-        gap: 0;
-    }
-    > .bio{
-        grid-area: bio;
-    }
-}
-.actions{
-    display: flex;
+  > .avatar {
+    grid-area: avatar;
+    align-self: center;
+    flex-shrink: 0;
+    height: 4em;
+  }
+  > .container {
+    grid-area: container;
     width: 100%;
-    gap: 0.5em;
-    margin-bottom: 0.4em;
-    
-    > .add{
-        width: 100%;
-    }
-}
-.stats{
-    position: relative;
-
-    width: 100%;
-    height: 100%;
-
-    background: var(--surface);
-    border-radius: var(--radius) var(--radius) 0 0;
-    
-    padding-bottom: 1em;
-}
-.statsHeader{
-    border-radius: var(--radius);
-    
     gap: 0;
-    padding: 1em 0;
+  }
+  > .bio {
+    grid-area: bio;
+  }
 }
-.scoreBox{
-    display: flex;
-    justify-content: space-evenly;
-    
-    gap: 1em;
-    padding-top: 2em;
+.actions {
+  display: flex;
+  width: 100%;
+  gap: 0.5em;
+  margin-bottom: 0.4em;
 
-    border-top: var(--thickness) solid var(--surface-overlay);
+  > .add {
+    width: 100%;
+  }
+}
+.stats {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+
+  padding-bottom: 1em;
+}
+.statsHeader {
+  border-radius: var(--radius);
+
+  gap: 0;
+  padding: 1em 0;
+}
+.scoreBox {
+  display: flex;
+  justify-content: space-evenly;
+
+  gap: 1em;
+  padding-top: 2em;
+
+  border-top: var(--thickness) solid var(--surface-overlay);
 }
 
-.statsChips{
-    display: flex;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: 1em;
+.statsChips {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1em;
 
-    margin-top: 1em;
-    padding: 1em;
+  margin-top: 1em;
+  padding: 1em;
 }
 
 @media (min-width: 500px) {
-    .header, .actions{
-        padding-inline: 0;
-    }
+  .header,
+  .actions {
+    padding-inline: 0;
+  }
 }

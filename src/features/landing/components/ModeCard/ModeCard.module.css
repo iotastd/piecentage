@@ -1,69 +1,69 @@
 /* Base */
-.card{
-    cursor: pointer;
+.card {
+  cursor: pointer;
 
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
-    grid-template-areas:
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
     "label icon"
     "summary icon";
 
-    width: 100%;
-    text-align: left;
-    text-decoration: none;
-    border: var(--thickness) dashed transparent;
-    border-radius: var(--radius);
-    background: var(--surface);
-    outline: none;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  border: var(--thickness) dashed transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  outline: none;
 
-    padding: 1em;
-    transition: var(--delay-all) all;
+  padding: 1em;
+  transition: var(--delay-all) all;
 }
 /* Variants */
-.card.primary{
-    border-color: var(--accent);
+.card.primary {
+  border-color: var(--accent);
 }
 
 /* Children */
-.label{
-    grid-area: label;
+.label {
+  grid-area: label;
 
-    font-weight: bolder;
-    letter-spacing: 0.11ch;
+  font-weight: bolder;
+  letter-spacing: 0.11ch;
 }
-.summary{
-    grid-area: summary;
-    color: var(--summary);
+.summary {
+  grid-area: summary;
+  color: var(--summary);
 }
-.icon{
-    grid-area: icon;
-    align-self: center;
-    justify-self: center;
-    fill: var(--icon);
-    font-size: 1.4rem;
-    margin: 0.5em;
+.icon {
+  grid-area: icon;
+  align-self: center;
+  justify-self: center;
+  fill: var(--icon);
+  font-size: 1.4rem;
+  margin: 0.5em;
 }
 
 /* States */
 .card.disabled,
-.card:disabled{
-    cursor: not-allowed;
-    opacity: 0.6;
+.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
-.card:focus-visible{
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+.card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 @media (min-width: 400px) {
-    .card:not(.disabled, :disabled):is(:hover, :focus-visible){
-        scale: 1.02;
+  .card:not(.disabled, :disabled):is(:hover, :focus-visible) {
+    scale: 1.02;
 
-        &.solid{
-            background: var(--surface-raised);
-        }
-        &.primary{
-            background: var(--accent);
-        }
+    &.solid {
+      background: var(--surface-raised);
     }
+    &.primary {
+      background: var(--accent);
+    }
+  }
 }

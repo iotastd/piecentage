@@ -39,7 +39,7 @@
       "@stores": ["./src/shared/stores/index.ts"],
       "@services": ["./src/shared/services/index.ts"],
       // Shared folders
-      "@features/*": ["./src/features/*"],
+      "@features/*": ["./src/features/*"]
     }
   },
   "include": ["src"]

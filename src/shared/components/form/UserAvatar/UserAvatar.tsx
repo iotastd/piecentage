@@ -8,20 +8,9 @@ import type { UserAvatarProps } from "./UserAvatar.types";
 
 import { cx } from "@utils";
 
-export function UserAvatar({
-  avatarUrl,
-  color,
-  name,
-  className = "",
-}: UserAvatarProps) {
+export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvatarProps) {
   if (avatarUrl) {
-    return (
-      <img
-        className={cx(styles.avatar, className)}
-        src={avatarUrl}
-        alt={name ?? ""}
-      />
-    );
+    return <img className={cx(styles.avatar, className)} src={avatarUrl} alt={name ?? ""} />;
   }
 
   return (

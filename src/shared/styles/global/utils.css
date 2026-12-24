@@ -1,14 +1,14 @@
-.brand-logo{
-    --icon-brand: 0.8rem;
+.brand-logo {
+  --icon-brand: 0.8rem;
 
-    margin-inline: 0.3em;
+  margin-inline: 0.3em;
 
-    width: var(--icon-brand);
-    height: var(--icon-brand);
+  width: var(--icon-brand);
+  height: var(--icon-brand);
 
-    color: var(--icon);
-    fill: var(--icon);
+  color: var(--icon);
+  fill: var(--icon);
 }
-.text-summary{
-    color: var(--summary);
+.text-summary {
+  color: var(--summary);
 }

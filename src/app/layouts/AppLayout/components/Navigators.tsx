@@ -71,9 +71,7 @@ export function AccountPageNavigator() {
         {user.isGuest ? (
           <DropdownLink to="/login">Sign in</DropdownLink>
         ) : (
-          <DropdownDangerItem onClick={() => setAsking(true)}>
-            Log out
-          </DropdownDangerItem>
+          <DropdownDangerItem onClick={() => setAsking(true)}>Log out</DropdownDangerItem>
         )}
       </DropdownContent>
 
@@ -84,9 +82,7 @@ export function AccountPageNavigator() {
         description="You can sign back in any time."
         confirmLabel="Log out"
         pending={logout.isPending}
-        onConfirm={() =>
-          logout.mutate(undefined, { onSettled: () => setAsking(false) })
-        }
+        onConfirm={() => logout.mutate(undefined, { onSettled: () => setAsking(false) })}
       />
     </Dropdown>
   );
@@ -108,13 +104,5 @@ export function LandingPageNavigator() {
 
   const MainIcon = pathname === "/" ? BrandLogo : MdNavigateBefore;
 
-  return (
-    <Navigator
-      to="/"
-      label="Piecentage"
-      title="Go to homepage"
-      icons={[MainIcon]}
-      lead
-    />
-  );
+  return <Navigator to="/" label="Piecentage" title="Go to homepage" icons={[MainIcon]} lead />;
 }

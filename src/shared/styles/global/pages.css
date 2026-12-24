@@ -1,142 +1,146 @@
 /* Page Animations */
 
 @keyframes page-load-in {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes page-load-out {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 ::view-transition-old(.page-transition) {
-    animation: page-load-out var(--delay-page) ease both;
+  animation: page-load-out var(--delay-page) ease both;
 }
 
 ::view-transition-new(.page-transition) {
-    animation: page-load-in var(--delay-page) ease both;
+  animation: page-load-in var(--delay-page) ease both;
 }
 
 /* All pages */
-.page{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-    width: 100%;
-    flex: 1;
-    min-height: 0;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
 
-    overflow: auto;
+  overflow: auto;
 }
 
 /* Specific pages */
-#page-landing, #page-inbox{
-    justify-content: center;
+#page-landing,
+#page-inbox {
+  justify-content: center;
 
-    row-gap: 1em;
-    padding-inline: 1em;
-}
-
-#page-game{
-    justify-content: space-between;
-    padding-inline: 1em;
-}
-#button-action{
-    padding: 0.8em 2em;
-    margin-bottom: max(1.5em, env(safe-area-inset-bottom));
-
-    > *{
-        font-size: 1.2rem;
-    }
-}
-#page-room-join, #page-room-host, #page-room-lobby, #page-user-profile-view{
-    align-items: flex-start;
-    padding-inline: 1em;
-    gap: 0.5em;
-}
-#page-user-profile-view{
-    padding: 0;
-}
-#page-room-join{
-    max-width: 800px;
-    margin-inline: auto;
-}
-#page-room-lobby{
-    max-width: 500px;
-    margin-inline: auto;
+  row-gap: 1em;
+  padding-inline: 1em;
 }
 
-#section-host-options{
-    width: 100%;
-    max-width: 600px;
-    margin-inline: auto;
-    height: 100%;
-    border-top: var(--thickness) solid var(--surface-overlay);
-    display: flex;
-    flex-direction: column;
+#page-game {
+  justify-content: space-between;
+  padding-inline: 1em;
+}
+#button-action {
+  padding: 0.8em 2em;
+  margin-bottom: max(1.5em, env(safe-area-inset-bottom));
 
+  > * {
+    font-size: 1.2rem;
+  }
+}
+#page-room-join,
+#page-room-host,
+#page-room-lobby,
+#page-user-profile-view {
+  align-items: flex-start;
+  padding-inline: 1em;
+  gap: 0.5em;
+}
+#page-user-profile-view {
+  padding: 0;
+}
+#page-room-join {
+  max-width: 800px;
+  margin-inline: auto;
+}
+#page-room-lobby {
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+#section-host-options {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  height: 100%;
+  border-top: var(--thickness) solid var(--surface-overlay);
+  display: flex;
+  flex-direction: column;
+
+  padding-top: 1em;
+  gap: 1em;
+
+  > h1 {
     padding-top: 1em;
-    gap: 1em;
-
-    > h1{
-        padding-top: 1em;
-        font-size: 1.4em;
-    }
-    > .body{
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        gap: 1em;
-    }
-    > .action{
-        padding-block: 1em;
-        > button{
-            width: 100%;
-            margin-inline: auto;
-            max-width: 400px;
-            > *{
-                font-size: 1.4em;
-            }
-        }
-    }
-}
-#button-room-start{
-    width: 100%;
-    max-width: 400px;
-    margin-inline: auto;
-}
-#page-room-lobby{
-    padding-bottom: 1em;
-}
-#page-room-lobby-result{
-    justify-content: center;
-    align-items: center;
-}
-#page-room-lobby-settings{
+    font-size: 1.4em;
+  }
+  > .body {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    height: 100%;
     gap: 1em;
-    padding-inline: 1em;
+  }
+  > .action {
+    padding-block: 1em;
+    > button {
+      width: 100%;
+      margin-inline: auto;
+      max-width: 400px;
+      > * {
+        font-size: 1.4em;
+      }
+    }
+  }
 }
-#page-error{
-    justify-content: center;
+#button-room-start {
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+}
+#page-room-lobby {
+  padding-bottom: 1em;
+}
+#page-room-lobby-result {
+  justify-content: center;
+  align-items: center;
+}
+#page-room-lobby-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1em;
+  padding-inline: 1em;
+}
+#page-error {
+  justify-content: center;
 
-    gap: 1em;
+  gap: 1em;
 }
 
 @media (min-width: 600px) {
-    #page-room-join{
-        flex-direction: row;
-    }
+  #page-room-join {
+    flex-direction: row;
+  }
 }

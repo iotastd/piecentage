@@ -1,29 +1,30 @@
 *::before,
 *::after,
-*{
-    color: var(--label);
-    font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
+* {
+  color: var(--label);
+  font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
 
-    border: none;
-    background: transparent;
+  border: none;
+  background: transparent;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 
-    padding: 0;
-    margin: 0;
+  padding: 0;
+  margin: 0;
 
-    -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: transparent;
 }
-body, #root{
-    display: flex;
-    flex-direction: column;
+body,
+#root {
+  display: flex;
+  flex-direction: column;
 
-    width: 100%;
-    height: 100dvh;
+  width: 100%;
+  height: 100dvh;
 
-    background-color: var(--background);
+  background-color: var(--background);
 }
-body{
-    align-items: center;
-    justify-content: center;
+body {
+  align-items: center;
+  justify-content: center;
 }

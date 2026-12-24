@@ -1,4 +1,4 @@
-export interface LegendProps{
-    labels: string[];
-    colors?: string[];
+export interface LegendProps {
+  labels: string[];
+  colors?: string[];
 }

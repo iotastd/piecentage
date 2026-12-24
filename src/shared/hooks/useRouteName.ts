@@ -1,11 +1,13 @@
 import { useLocation } from "react-router";
 
-export function useRouteName(){
-    const { pathname } = useLocation();
+export function useRouteName() {
+  const { pathname } = useLocation();
 
-    return pathname
-        .split("/")
-        .filter(Boolean)
-        .at(-1)
-        ?.replace(/^\w/, char => char.toUpperCase()) ?? "Home";
+  return (
+    pathname
+      .split("/")
+      .filter(Boolean)
+      .at(-1)
+      ?.replace(/^\w/, (char) => char.toUpperCase()) ?? "Home"
+  );
 }

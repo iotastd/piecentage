@@ -1,32 +1,32 @@
-.dots{
-    display: flex;
-    column-gap: 0.4em;
-    padding: 0.15em 0;
+.dots {
+  display: flex;
+  column-gap: 0.4em;
+  padding: 0.15em 0;
 }
-.dot{
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--surface-raised);
-    outline: none;
-    scale: 0.8;
-    transition: var(--delay-all) all;
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  outline: none;
+  scale: 0.8;
+  transition: var(--delay-all) all;
 }
-.dot.checked{
-    scale: 1;
-    background: var(--accent);
+.dot.checked {
+  scale: 1;
+  background: var(--accent);
 }
-.dot.active{
-    scale: 1.1;
-    background: var(--primary);
+.dot.active {
+  scale: 1.1;
+  background: var(--primary);
 }
-.dot.checked:hover{
-    cursor: pointer;
-    scale: 1.5;
+.dot.checked:hover {
+  cursor: pointer;
+  scale: 1.5;
 }
-.dot.checked:active{
-    scale: 1;
+.dot.checked:active {
+  scale: 1;
 }
-.dot:not(.checked){
-    cursor: not-allowed;
+.dot:not(.checked) {
+  cursor: not-allowed;
 }

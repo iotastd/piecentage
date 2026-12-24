@@ -121,6 +121,20 @@ export const appRoutes: RouteObject[] = [
             path: "edit",
             element: <UserEditPage />,
           },
+          {
+            path: "friends",
+            element: (
+              <ErrorPage
+                code={401}
+                message="Premium is not implemented yet. lol im lazy"
+                action={{
+                  path: "/",
+                  icon: MdArrowBack,
+                  label: "Return to homepage",
+                }}
+              />
+            ),
+          },
         ],
       },
       {

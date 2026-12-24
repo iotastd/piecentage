@@ -1,21 +1,21 @@
-.avatar{
-    grid-area: avatar;
-    display: flex;
+.avatar {
+  grid-area: avatar;
+  display: flex;
 
-    align-items: center;
-    justify-content: center;
-    
-    height: 100%;
-    aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
 
-    padding: 0.5em;
-    border-radius: 50%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
 
-    background: var(--surface-raised);
-    overflow: hidden;
+  padding: 0.5em;
+  border-radius: 50%;
 
-    > .icon{
-        fill: var(--avatar-icon, var(--icon));
-        font-size: 1.5em;
-    }
+  background: var(--surface-raised);
+  overflow: hidden;
+
+  > .icon {
+    fill: var(--avatar-icon, var(--icon));
+    font-size: 1.5em;
+  }
 }

@@ -1,3 +1,3 @@
-export interface QueryHeaderProps{
-    query?: string;
+export interface QueryHeaderProps {
+  query?: string;
 }
