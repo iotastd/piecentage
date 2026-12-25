@@ -49,7 +49,7 @@ export function RoundTimer({ deadline, limitMs, onExpire }: RoundTimerProps) {
       title={`${seconds} seconds left`}
       aria-label={`${seconds} seconds left`}
       style={{
-        background: `conic-gradient(var(--${low ? "error" : "primary"}) ${fraction}turn, var(--surface-overlay) 0)`,
+        background: `conic-gradient(var(--${low ? "error" : "primary"}) ${fraction}turn, var(--color-surface-overlay) 0)`,
       }}
     >
       <strong className={styles.number} aria-hidden="true">

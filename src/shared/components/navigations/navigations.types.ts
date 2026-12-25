@@ -19,6 +19,7 @@ export interface NavigatorProps extends Omit<
   title?: string;
   onClick?: React.MouseEventHandler;
   className?: string;
+  forceInactive?: boolean;
 }
 
 export interface NavbarProps {

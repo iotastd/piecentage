@@ -17,7 +17,7 @@
   border: 3px solid transparent;
 }
 .swatch[aria-checked="true"] {
-  border-color: var(--label);
+  border-color: var(--color-text-label);
 }
 .row {
   display: flex;
@@ -26,7 +26,7 @@
   column-gap: 0.8em;
 }
 .muted {
-  color: var(--summary);
+  color: var(--color-text-summary);
   font-size: 0.9rem;
 }
 .session {
@@ -37,6 +37,6 @@
   overflow-wrap: anywhere;
 }
 .error {
-  color: var(--error-raised);
+  color: var(--color-error-raised);
   font-size: 0.9rem;
 }

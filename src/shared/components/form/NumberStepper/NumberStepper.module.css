@@ -8,15 +8,15 @@
 
 .label {
   font-size: 1.2rem;
-  color: var(--summary);
+  color: var(--color-text-summary);
 }
 
 .group {
   display: inline-flex;
   align-items: stretch;
-  border: var(--thickness) solid var(--surface-overlay);
-  border-radius: var(--radius);
-  background-color: var(--surface);
+  border: var(--size-border-thickness) solid var(--color-surface-overlay);
+  border-radius: var(--size-border-radius);
+  background-color: var(--color-surface);
   overflow: hidden;
 }
 
@@ -29,14 +29,14 @@
   background: transparent;
   font-size: 1.125rem;
   cursor: pointer;
-  transition: background-color var(--delay-all);
+  transition: background-color var(--time-delay-all);
   > * {
-    fill: var(--summary);
+    fill: var(--color-text-summary);
   }
 }
 
 .button:hover {
-  background-color: var(--surface-raised);
+  background-color: var(--color-surface-raised);
 }
 
 .button[data-disabled] {
@@ -48,9 +48,9 @@
   width: 3.5rem;
   padding: 0.5rem 0;
   border: none;
-  border-inline: var(--thickness) solid var(--surface-overlay);
+  border-inline: var(--size-border-thickness) solid var(--color-surface-overlay);
   background: transparent;
-  color: var(--label);
+  color: var(--color-text-label);
   font: inherit;
   font-size: 0.875rem;
   text-align: center;
@@ -58,5 +58,5 @@
 }
 
 .input:focus-visible {
-  background-color: var(--surface-raised);
+  background-color: var(--color-surface-raised);
 }

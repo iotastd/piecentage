@@ -16,20 +16,26 @@ export function Navigator({
   role,
   ariaLabel,
   title,
+  forceInactive,
   variant = "default",
   ...buttonProps
 }: NavigatorProps) {
   const [IconInactive, IconActive] = icons;
   const tooltip = title ?? ariaLabel ?? label;
 
-  const classes = (isActive: boolean) =>
-    cx(
+  const classes = (isActive: boolean) => {
+    if (forceInactive) {
+      isActive = false;
+    }
+
+    return cx(
       styles.navigator,
-      isActive && styles.active,
+      isActive ? styles.active : styles.inactive,
       lead && styles.lead,
       className && styles[className],
       styles[variant],
     );
+  };
 
   const body = (
     <span className={styles.body}>

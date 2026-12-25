@@ -31,18 +31,18 @@
   }
   .row {
     padding: 0.6em 1em;
-    background: var(--surface-sunken);
+    background: var(--color-surface-reduced);
   }
   .row:nth-child(odd) {
-    background: var(--surface);
+    background: var(--color-surface);
   }
   .row:first-of-type {
-    border: var(--thickness) solid var(--primary);
-    border-radius: var(--radius) var(--radius) 0 0;
-    background: var(--accent-sunken);
+    border: var(--size-border-thickness) solid var(--color-primary);
+    border-radius: var(--size-border-radius) var(--size-border-radius) 0 0;
+    background: var(--color-accent-reduced);
   }
   .row:last-of-type {
-    border-radius: 0 0 var(--radius) var(--radius);
+    border-radius: 0 0 var(--size-border-radius) var(--size-border-radius);
   }
 }
 .card {
@@ -60,7 +60,7 @@
 }
 .rank,
 .score small {
-  color: var(--summary);
+  color: var(--color-text-summary);
 }
 .rank {
   width: 1.4em;
@@ -82,8 +82,8 @@
 .badge {
   font-size: 0.8rem;
   padding: 0.1em 0.6em;
-  background: var(--accent);
-  border-radius: var(--radius);
+  background: var(--color-accent);
+  border-radius: var(--size-border-radius);
 }
 .badge:has(.icon) {
   background: transparent;
@@ -91,7 +91,7 @@
 
   > .icon {
     font-size: 1.2rem;
-    fill: var(--primary-raised);
+    fill: var(--color-primary-raised);
   }
 }
 .score {

@@ -15,7 +15,7 @@
   font-size: 2rem;
 }
 .subtitle {
-  color: var(--summary);
+  color: var(--color-text-summary);
 }
 /* Variants */
 .left {
@@ -28,5 +28,5 @@
   align-items: flex-end;
 }
 .header.fill {
-  background: var(--surface);
+  background: var(--color-surface);
 }

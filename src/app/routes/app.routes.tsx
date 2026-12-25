@@ -18,6 +18,8 @@ import {
   RoomLobbySettingsPage,
   RoomLobbyResultPage,
   ErrorPage,
+  UserSettingsLayout,
+  UserSettingsAccountPage,
 } from "@features";
 
 import { AppLayout } from "@layouts";
@@ -126,14 +128,24 @@ export const appRoutes: RouteObject[] = [
             element: (
               <ErrorPage
                 code={401}
-                message="Premium is not implemented yet. lol im lazy"
+                message="Uh, so friends don't work."
                 action={{
-                  path: "/",
+                  path: "../",
                   icon: MdArrowBack,
                   label: "Return to homepage",
                 }}
               />
             ),
+          },
+        ],
+      },
+      {
+        path: "/user/:userId/settings",
+        element: <UserSettingsLayout />,
+        children: [
+          {
+            index: true,
+            element: <UserSettingsAccountPage />,
           },
         ],
       },

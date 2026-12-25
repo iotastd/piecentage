@@ -6,8 +6,8 @@
   height: fit-content;
 
   column-gap: 0.4em;
-  background: var(--surface);
-  border-radius: var(--radius);
+  background: var(--color-surface);
+  border-radius: var(--size-border-radius);
   padding: 0.5em 1em;
 
   > .label {
@@ -15,35 +15,35 @@
     font-weight: normal;
   }
   > .icon {
-    fill: var(--icon);
+    fill: var(--color-text-icon);
     font-size: 1.4rem;
 
-    transition: var(--delay-all) fill;
+    transition: var(--time-delay-all) fill;
   }
 
-  transition: var(--delay-all) all;
+  transition: var(--time-delay-all) all;
 }
 .button:active {
   scale: 0.98;
 }
 .button.primary {
-  background: var(--primary);
+  background: var(--color-primary);
 
   > .label {
     font-weight: bold;
   }
   > .icon {
-    fill: var(--label);
+    fill: var(--color-text-label);
   }
 }
 .button.solid-raised {
-  background: var(--surface-overlay);
+  background: var(--color-surface-overlay);
 }
 .button.active {
-  background: var(--label);
+  background: var(--color-text-label);
 
   > .icon {
-    fill: var(--background);
+    fill: var(--color-background);
   }
 }
 .button:disabled {
@@ -51,7 +51,7 @@
   opacity: 0.6;
 }
 .button:focus-visible {
-  outline: 2px solid var(--label);
+  outline: 2px solid var(--color-text-label);
   outline-offset: 2px;
 }
 .button.circle,
@@ -69,10 +69,10 @@
 
 @media (min-width: 400px) {
   .button.primary:is(:hover, :focus-visible) {
-    background: var(--primary-raised);
+    background: var(--color-primary-raised);
   }
   .button:not(.primary, .active, :disabled):is(:hover, :focus-visible) {
-    background: var(--surface-raised);
+    background: var(--color-surface-raised);
   }
 }
 

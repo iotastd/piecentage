@@ -1,8 +1,11 @@
 .navbar {
+  position: relative;
+
   display: flex;
   width: 100%;
 
   padding-inline: 0.4em;
+  overflow-x: auto;
 }
 .navbar.centered {
   justify-content: center;
@@ -25,14 +28,14 @@
     background: transparent;
     gap: 0.5em;
     padding: 0.5em 0.7em;
-    border-radius: var(--radius);
+    border-radius: var(--size-border-radius);
 
     > .label {
-      color: var(--summary);
+      color: var(--color-text-summary);
       font-weight: normal;
     }
     > .icon {
-      fill: var(--icon);
+      fill: var(--color-text-icon);
       font-size: 1.4rem;
     }
     > .icon.inactive {
@@ -45,10 +48,10 @@
 }
 .navigator.active {
   > .body {
-    background: var(--surface-raised);
+    background: var(--color-surface-raised);
 
     > .label {
-      color: var(--label);
+      color: var(--color-text-label);
     }
     > .icon.inactive {
       display: none;
@@ -62,17 +65,24 @@
   cursor: pointer;
 }
 .navigator:focus-visible > .body {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 .navigator.lead {
+  position: sticky;
+  left: 0;
+
   margin-right: auto;
+
+  > .body {
+    background: var(--color-background-reduced);
+  }
 }
 .navigator.toggle.active {
   > .body {
-    background: var(--icon);
+    background: var(--color-text-icon);
     > .icon {
-      fill: var(--background);
+      fill: var(--color-background);
     }
   }
 }
@@ -81,6 +91,6 @@
 
 @media (min-width: 400px) {
   .navigator:not(.active):hover > .body {
-    background: var(--surface);
+    background: var(--color-surface);
   }
 }

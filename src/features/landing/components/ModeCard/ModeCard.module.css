@@ -12,17 +12,17 @@
   width: 100%;
   text-align: left;
   text-decoration: none;
-  border: var(--thickness) dashed transparent;
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: var(--size-border-thickness) dashed transparent;
+  border-radius: var(--size-border-radius);
+  background: var(--color-surface);
   outline: none;
 
   padding: 1em;
-  transition: var(--delay-all) all;
+  transition: var(--time-delay-all) all;
 }
 /* Variants */
 .card.primary {
-  border-color: var(--accent);
+  border-color: var(--color-accent);
 }
 
 /* Children */
@@ -34,13 +34,13 @@
 }
 .summary {
   grid-area: summary;
-  color: var(--summary);
+  color: var(--color-text-summary);
 }
 .icon {
   grid-area: icon;
   align-self: center;
   justify-self: center;
-  fill: var(--icon);
+  fill: var(--color-text-icon);
   font-size: 1.4rem;
   margin: 0.5em;
 }
@@ -52,7 +52,7 @@
   opacity: 0.6;
 }
 .card:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 @media (min-width: 400px) {
@@ -60,10 +60,10 @@
     scale: 1.02;
 
     &.solid {
-      background: var(--surface-raised);
+      background: var(--color-surface-raised);
     }
     &.primary {
-      background: var(--accent);
+      background: var(--color-accent);
     }
   }
 }

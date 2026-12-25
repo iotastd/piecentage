@@ -5,11 +5,11 @@
   width: 100%;
 }
 .caption {
-  color: var(--summary);
+  color: var(--color-text-summary);
   font-size: 0.85rem;
 }
 .error {
-  color: var(--error-raised);
+  color: var(--color-error-raised);
   font-size: 0.85rem;
 }
 .field {
@@ -20,20 +20,20 @@
   width: 100%;
   padding: 0.5rem;
   padding-inline: 1em;
-  border: var(--surface-overlay) solid var(--thickness);
-  border-radius: var(--radius);
+  border: var(--color-surface-overlay) solid var(--size-border-thickness);
+  border-radius: var(--size-border-radius);
   outline: none;
 
-  transition: var(--delay-all) all;
+  transition: var(--time-delay-all) all;
 }
 .input:hover {
-  border-color: var(--accent-sunken);
+  border-color: var(--color-accent-reduced);
 }
 .input[aria-invalid="true"] {
-  border-color: var(--error);
+  border-color: var(--color-error);
 }
 .input:focus {
-  border-color: var(--primary);
+  border-color: var(--color-primary);
 }
 
 /* Variants */

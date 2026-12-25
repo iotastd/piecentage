@@ -7,10 +7,10 @@ export function Toaster() {
       duration={3500}
       toastOptions={{
         style: {
-          background: "var(--surface-raised)",
-          color: "var(--label)",
-          border: "var(--thickness) solid var(--surface-overlay)",
-          borderRadius: "var(--radius)",
+          background: "var(--color-surface-raised)",
+          color: "var(--color-text-label)",
+          border: "var(--size-border-thickness) solid var(--color-surface-overlay)",
+          borderRadius: "var(--size-border-radius)",
         },
       }}
     />

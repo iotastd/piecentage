@@ -25,3 +25,10 @@ export * from "./auth/pages/reset-password/page";
 export * from "./auth/pages/verify-email/page";
 
 export * from "./error/page";
+export * from "./user/layouts/UserSettingsLayout/UserSettingsLayout";
+export * from "./user/pages/settings/pages/UserSettingsAccessibilityPage";
+export * from "./user/pages/settings/pages/UserSettingsAccountPage";
+export * from "./user/pages/settings/pages/UserSettingsPrefrencesPage";
+export * from "./user/pages/settings/pages/UserSettingsPrivacyPage";
+export * from "./user/pages/settings/pages/UserSettingsSafteyPage";
+export * from "./user/pages/settings/pages/UserSettingsSecurityPage";

@@ -35,13 +35,13 @@
 .number,
 .caption {
   cursor: default;
-  transition: var(--delay-all) font-size;
+  transition: var(--time-delay-all) font-size;
 }
 .caption {
   font-size: 0.8rem;
-  background: var(--accent-sunken);
-  color: var(--primary-raised);
-  border-radius: var(--radius);
+  background: var(--color-accent-reduced);
+  color: var(--color-primary-raised);
+  border-radius: var(--size-border-radius);
 
   width: fit-content;
   padding: 0.2em 0.6em;
@@ -50,7 +50,7 @@
   font-size: 0em;
   background: transparent;
   text-align: center;
-  color: var(--label);
+  color: var(--color-text-label);
   font-weight: bold;
 }
 .sm:is(:hover, :focus-visible, :active) {

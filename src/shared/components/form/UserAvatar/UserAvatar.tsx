@@ -27,7 +27,7 @@ export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvata
         color
           ? ({
               background: `var(--slice-${((color - 1) % 8) + 1})`,
-              "--avatar-icon": "var(--background)",
+              "--avatar-icon": "var(--color-background)",
             } as CSSProperties)
           : undefined
       }

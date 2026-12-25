@@ -65,7 +65,7 @@ export function AccountPageNavigator() {
         <DropdownLink to={`/user/${user.id}`}>Profile</DropdownLink>
         <DropdownLink to={`/user/${user.id}/friends`}>Friends</DropdownLink>
         <DropdownLink to="/premium">Premium</DropdownLink>
-        <DropdownLink to={`/user/${user.id}/edit`}>Settings</DropdownLink>
+        <DropdownLink to={`/user/${user.id}/settings`}>Settings</DropdownLink>
         <DropdownSeparator />
 
         {user.isGuest ? (

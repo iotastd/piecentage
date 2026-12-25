@@ -3,7 +3,7 @@
   flex-direction: column;
 
   width: 100%;
-  max-width: var(--media-sm);
+  max-width: var(--size-media-sm);
   row-gap: 0.5em;
 }
 .container-x {
@@ -13,7 +13,7 @@
   justify-content: center;
 
   width: 100%;
-  max-width: var(--media-sm);
+  max-width: var(--size-media-sm);
   column-gap: 0.5em;
 }
 .sr-only {

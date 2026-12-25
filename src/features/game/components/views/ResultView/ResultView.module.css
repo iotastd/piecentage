@@ -11,7 +11,7 @@
   width: 100%;
   row-gap: 0.5em;
   margin-block: 0.5em 1em;
-  border-radius: var(--radius);
+  border-radius: var(--size-border-radius);
 
   > * {
     flex: none;
@@ -26,6 +26,6 @@
   column-gap: 1.5em;
 }
 .summary {
-  color: var(--icon);
+  color: var(--color-text-icon);
   font-size: 0.6rem;
 }

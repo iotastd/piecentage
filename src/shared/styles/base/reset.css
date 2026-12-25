@@ -1,7 +1,7 @@
 *::before,
 *::after,
 * {
-  color: var(--label);
+  color: var(--color-text-label);
   font-family: "Bricolage Grotesque", Arial, Helvetica, sans-serif;
 
   border: none;
@@ -22,7 +22,7 @@ body,
   width: 100%;
   height: 100dvh;
 
-  background-color: var(--background);
+  background-color: var(--color-background);
 }
 body {
   align-items: center;

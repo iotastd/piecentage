@@ -2,29 +2,30 @@
   /* Colors */
   color-scheme: dark;
 
-  --background: hsl(0, 0%, 6%);
+  --color-background: hsl(0, 0%, 6%);
+  --color-background-reduced: hsl(0, 0%, 6%, 0.5);
 
-  --surface: hsl(0, 0%, 8%);
-  --surface-sunken: hsl(0, 0%, 10%);
-  --surface-raised: hsl(0, 0%, 12%);
-  --surface-overlay: hsl(0, 0%, 18%);
+  --color-surface: hsl(0, 0%, 10%);
+  --color-surface-reduced: hsl(0, 0%, 8%);
+  --color-surface-raised: hsl(0, 0%, 12%);
+  --color-surface-overlay: hsl(0, 0%, 18%);
 
-  --primary-hue: 60;
-  --primary-saturation: 25%;
+  --color-primary-hue: 60;
+  --color-primary-saturation: 25%;
 
-  --primary: hsl(var(--primary-hue), var(--primary-saturation), 35%);
-  --primary-raised: hsl(var(--primary-hue), var(--primary-saturation), 40%);
+  --color-primary: hsl(var(--color-primary-hue), var(--color-primary-saturation), 35%);
+  --color-primary-raised: hsl(var(--color-primary-hue), var(--color-primary-saturation), 40%);
 
-  --accent: hsl(var(--primary-hue), var(--primary-saturation), 30%);
-  --accent-sunken: hsl(var(--primary-hue), var(--primary-saturation), 12%);
+  --color-accent: hsl(var(--color-primary-hue), var(--color-primary-saturation), 30%);
+  --color-accent-reduced: hsl(var(--color-primary-hue), var(--color-primary-saturation), 12%);
 
-  --error: hsl(0, 64%, 47%);
-  --error-sunken: hsl(0, 64%, 47%, 0.1);
-  --error-raised: hsl(0, 64%, 62%);
+  --color-error: hsl(0, 64%, 47%);
+  --color-error-reduced: hsl(0, 64%, 47%, 0.1);
+  --color-error-raised: hsl(0, 64%, 62%);
 
-  --label: hsl(0, 0%, 100%);
-  --summary: hsl(0, 0%, 80%);
-  --icon: hsl(0, 0%, 60%);
+  --color-text-label: hsl(0, 0%, 100%);
+  --color-text-summary: hsl(0, 0%, 80%);
+  --color-text-icon: hsl(0, 0%, 60%);
 
   --slice-1: hsl(16, 63%, 60%);
   --slice-2: hsl(210, 49%, 61%);
@@ -36,14 +37,12 @@
   --slice-8: hsl(49, 7%, 67%);
 
   /* Sizings */
-  --radius: 12px;
-  --thickness: 1px;
-
-  --media-sm: 400px;
+  --size-border-radius: 12px;
+  --size-border-thickness: 1px;
+  --size-blur-sm: 6px;
+  --size-media-sm: 400px;
 
   /* Timings */
-  --delay-all: 100ms;
-  --delay-page: 100ms;
-
-  --blur-sm: 6px;
+  --time-delay-all: 100ms;
+  --time-delay-page: 100ms;
 }

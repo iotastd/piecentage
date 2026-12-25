@@ -6,7 +6,7 @@
   margin-block: 1em;
 
   > .head {
-    color: var(--summary);
+    color: var(--color-text-summary);
   }
   > * {
     display: flex;
@@ -24,7 +24,7 @@
       font-size: 2rem;
     }
     > .icon {
-      fill: var(--summary);
+      fill: var(--color-text-summary);
       font-size: 1.6rem;
     }
   }

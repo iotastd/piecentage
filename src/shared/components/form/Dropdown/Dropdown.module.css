@@ -5,10 +5,10 @@
 .content {
   min-width: 180px;
   padding: 4px;
-  border: var(--thickness) solid var(--surface-overlay);
-  border-radius: var(--radius);
-  background: var(--surface-raised);
-  color: var(--label);
+  border: var(--size-border-thickness) solid var(--color-surface-overlay);
+  border-radius: var(--size-border-radius);
+  background: var(--color-surface-raised);
+  color: var(--color-text-label);
   box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
   outline: none;
   transform-origin: var(--transform-origin);
@@ -29,24 +29,24 @@
   gap: 10px;
   padding: 9px 10px;
   border-radius: 8px;
-  color: var(--summary);
+  color: var(--color-text-summary);
   font-size: 14px;
   cursor: pointer;
   outline: none;
   user-select: none;
 }
 .item.danger {
-  color: var(--error);
+  color: var(--color-error);
 }
 
 /* States */
 .item[data-highlighted] {
-  background: var(--surface-overlay);
-  color: var(--label);
+  background: var(--color-surface-overlay);
+  color: var(--color-text-label);
 }
 .item.danger[data-highlighted] {
-  background: var(--error-sunken);
-  color: var(--error-raised);
+  background: var(--color-error-reduced);
+  color: var(--color-error-raised);
 }
 
 .item[data-disabled] {
@@ -57,5 +57,5 @@
 .separator {
   height: 1px;
   margin: 4px 6px;
-  background: var(--surface-overlay);
+  background: var(--color-surface-overlay);
 }

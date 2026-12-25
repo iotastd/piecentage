@@ -5,19 +5,19 @@
 
   width: 100%;
   padding: 1em;
-  background-color: var(--surface);
-  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  border-radius: var(--size-border-radius);
 }
 .header {
   display: flex;
 }
 .header > .title {
   width: 100%;
-  color: var(--summary);
+  color: var(--color-text-summary);
   font-size: 1.4rem;
 }
 .body {
   display: flex;
   gap: 0.5em;
-  color: var(--icon);
+  color: var(--color-text-icon);
 }

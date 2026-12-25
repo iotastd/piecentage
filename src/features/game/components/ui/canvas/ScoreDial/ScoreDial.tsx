@@ -14,7 +14,7 @@ export function ScoreDial({ score, size = "sm", numbered = false, caption }: Sco
         aria-label={description}
         title={description}
         style={{
-          background: `conic-gradient(var(--primary) ${fill}turn, var(--surface-overlay) 0)`,
+          background: `conic-gradient(var(--color-primary) ${fill}turn, var(--color-surface-overlay) 0)`,
         }}
       >
         {numbered && <strong className={styles.number}>{score}</strong>}

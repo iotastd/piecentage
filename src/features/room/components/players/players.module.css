@@ -10,7 +10,7 @@
 .list {
   flex-direction: column;
   row-gap: 1em;
-  border-top: var(--thickness) solid var(--surface-overlay);
+  border-top: var(--size-border-thickness) solid var(--color-surface-overlay);
   padding-top: 1em;
   height: 100%;
   overflow: auto;
@@ -38,13 +38,13 @@
   > .summary {
     font-size: 0.7em;
     padding: 0.2em 0.6em;
-    background: var(--accent-sunken);
-    border-radius: var(--radius);
+    background: var(--color-accent-reduced);
+    border-radius: var(--size-border-radius);
   }
 }
 .summary {
   font-size: 0.8rem;
-  color: var(--summary);
+  color: var(--color-text-summary);
 }
 .item > .summary {
   grid-area: username;
@@ -62,11 +62,11 @@
 
   > .icon {
     font-size: 1.1em;
-    fill: var(--summary);
+    fill: var(--color-text-summary);
   }
 
-  transition: var(--delay-all) all;
+  transition: var(--time-delay-all) all;
 }
 .actionList:is(:hover, :focus-visible) {
-  background: var(--surface-raised);
+  background: var(--color-surface-raised);
 }

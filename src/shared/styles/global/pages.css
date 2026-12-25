@@ -19,11 +19,11 @@
 }
 
 ::view-transition-old(.page-transition) {
-  animation: page-load-out var(--delay-page) ease both;
+  animation: page-load-out var(--time-delay-page) ease both;
 }
 
 ::view-transition-new(.page-transition) {
-  animation: page-load-in var(--delay-page) ease both;
+  animation: page-load-in var(--time-delay-page) ease both;
 }
 
 /* All pages */
@@ -85,7 +85,7 @@
   max-width: 600px;
   margin-inline: auto;
   height: 100%;
-  border-top: var(--thickness) solid var(--surface-overlay);
+  border-top: var(--size-border-thickness) solid var(--color-surface-overlay);
   display: flex;
   flex-direction: column;
 

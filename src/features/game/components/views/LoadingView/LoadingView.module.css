@@ -14,6 +14,6 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   max-width: 300px;
-  background: var(--surface-raised);
+  background: var(--color-surface-raised);
   border-radius: 50%;
 }

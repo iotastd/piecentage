@@ -8,7 +8,7 @@ export function Switch({ label, className, ...props }: SwitchProps) {
     <label className="flex items-center justify-between gap-4 text-sm font-medium cursor-pointer w-full">
       <span
         style={{
-          color: "var(--summary)",
+          color: "var(--color-text-summary)",
           fontSize: "1.2rem",
         }}
       >
@@ -27,8 +27,8 @@ export function Switch({ label, className, ...props }: SwitchProps) {
           width: "2.5rem",
           height: "1.5rem",
           padding: "2px",
-          backgroundColor: state.checked ? "var(--accent)" : "var(--surface-raised)",
-          borderColor: state.checked ? "var(--accent)" : "var(--surface-overlay)",
+          backgroundColor: state.checked ? "var(--color-accent)" : "var(--color-surface-raised)",
+          borderColor: state.checked ? "var(--color-accent)" : "var(--color-surface-overlay)",
         })}
       >
         <SwitchPrimitive.Thumb
@@ -36,7 +36,7 @@ export function Switch({ label, className, ...props }: SwitchProps) {
           style={(state) => ({
             width: "1.125rem",
             height: "1.125rem",
-            backgroundColor: "var(--label)",
+            backgroundColor: "var(--color-text-label)",
             transform: state.checked ? "translateX(1rem)" : "translateX(0)",
           })}
         />
