@@ -10,8 +10,16 @@ function Duo({ round }: { round: Round }) {
   return (
     <>
       <div className={styles.duo}>
-        <MiniPie values={round.guess} label="Your guess" caption="You" />
-        <MiniPie values={round.question.answer} label="Actual split" caption="Actual" />
+        <MiniPie
+          values={round.guess}
+          label="Your guess"
+          caption="You"
+        />
+        <MiniPie
+          values={round.question.answer}
+          label="Actual split"
+          caption="Actual"
+        />
       </div>
       <Legend labels={round.question.labels} />
     </>
@@ -32,7 +40,12 @@ export function SummaryTab({ mode, game }: ResultViewProps) {
   return (
     <>
       <Card>
-        <ScoreDial score={average} size="lg" numbered caption={tierFor(average).label} />
+        <ScoreDial
+          score={average}
+          size="lg"
+          numbered
+          caption={tierFor(average).label}
+        />
         <small className={styles.summary}>The fuller the pie, the closer you were</small>
       </Card>
       {history.length > 1 && (
@@ -48,10 +61,16 @@ export function SummaryTab({ mode, game }: ResultViewProps) {
               colors={TIERS.map((tier) => tier.color)}
             />
           </Card>
-          <Card caption="Your best round" title={ranked[0].question.prompt}>
+          <Card
+            caption="Your best round"
+            title={ranked[0].question.prompt}
+          >
             <Duo round={ranked[0]} />
           </Card>
-          <Card caption="Your trickiest round" title={ranked[ranked.length - 1].question.prompt}>
+          <Card
+            caption="Your trickiest round"
+            title={ranked[ranked.length - 1].question.prompt}
+          >
             <Duo round={ranked[ranked.length - 1]} />
           </Card>
         </>
@@ -67,8 +86,14 @@ export function SummaryTab({ mode, game }: ResultViewProps) {
       {mode === "solo" && (
         <Card title={total > game.previousBest ? "A new personal best" : "Against your best"}>
           <div className={styles.duo}>
-            <ScoreDial score={average} caption="This game" />
-            <ScoreDial score={bestAverage} caption="Best" />
+            <ScoreDial
+              score={average}
+              caption="This game"
+            />
+            <ScoreDial
+              score={bestAverage}
+              caption="Best"
+            />
           </div>
         </Card>
       )}

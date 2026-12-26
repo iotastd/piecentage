@@ -25,6 +25,7 @@
 
   --color-text-label: hsl(0, 0%, 100%);
   --color-text-summary: hsl(0, 0%, 80%);
+  --color-text-primary: hsl(0, 0%, 100%);
   --color-text-icon: hsl(0, 0%, 60%);
 
   --slice-1: hsl(16, 63%, 60%);

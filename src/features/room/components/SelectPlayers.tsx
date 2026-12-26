@@ -22,7 +22,10 @@ export function SelectPlayers({ value, onChange, disabled }: SelectPlayersProps)
       onValueChange={(next) => next[0] && onChange(Number(next[0]))}
     >
       {CHOICES.map((choice) => (
-        <ToggleGroupItem key={choice.value} value={String(choice.value)}>
+        <ToggleGroupItem
+          key={choice.value}
+          value={String(choice.value)}
+        >
           {choice.label}
         </ToggleGroupItem>
       ))}

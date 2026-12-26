@@ -12,7 +12,10 @@ export function UserProfileStatsSection({ data }: UserProfileStatsSectionProps) 
   const lastPlayed = String(new Date().getHours()) + "hrs";
 
   return (
-    <section id="section-user-profile-stats" className={styles.stats}>
+    <section
+      id="section-user-profile-stats"
+      className={styles.stats}
+    >
       <PageHeader
         title="Stats"
         subtitle={`Last played ${lastPlayed} ago`}
@@ -27,10 +30,19 @@ export function UserProfileStatsSection({ data }: UserProfileStatsSectionProps) 
           caption="Best Daily"
           numbered
         />
-        <ScoreDial size="lg" score={data.stats?.bestSoloScore || 0} caption="Best Solo" numbered />
+        <ScoreDial
+          size="lg"
+          score={data.stats?.bestSoloScore || 0}
+          caption="Best Solo"
+          numbered
+        />
       </div>
       <div className={styles.statsChips}>
-        <StatsChip IconElement={MdFlag} label="Finished games" value={data.stats?.gamesCompleted} />
+        <StatsChip
+          IconElement={MdFlag}
+          label="Finished games"
+          value={data.stats?.gamesCompleted}
+        />
         <StatsChip
           label="Best streak"
           IconElement={MdLocalFireDepartment}

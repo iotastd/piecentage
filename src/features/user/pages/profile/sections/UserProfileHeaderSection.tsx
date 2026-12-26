@@ -13,8 +13,15 @@ export function UserProfileHeaderSection({
   username = "@guest",
 }: UserProfileActionsSectionProps) {
   return (
-    <section id="section-user-profile-header" className={styles.header}>
-      <UserAvatar color={avatarColor} name={displayName} className={styles.avatar} />
+    <section
+      id="section-user-profile-header"
+      className={styles.header}
+    >
+      <UserAvatar
+        color={avatarColor}
+        name={displayName}
+        className={styles.avatar}
+      />
       <PageHeader
         align="left"
         title={displayName}

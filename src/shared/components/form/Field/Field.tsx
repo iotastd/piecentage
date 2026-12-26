@@ -28,11 +28,17 @@ export function Field({
   return (
     <div className={styles.wrapper}>
       {label && (
-        <label className={styles.caption} htmlFor={inputId}>
+        <label
+          className={styles.caption}
+          htmlFor={inputId}
+        >
           {label}
         </label>
       )}
-      <label className={`${styles.field} ${styles[variant]}`} htmlFor={inputId}>
+      <label
+        className={`${styles.field} ${styles[variant]}`}
+        htmlFor={inputId}
+      >
         <input
           id={inputId}
           ref={ref}
@@ -54,7 +60,11 @@ export function Field({
         />
       </label>
       {error && (
-        <p id={errorId} className={styles.error} role="alert">
+        <p
+          id={errorId}
+          className={styles.error}
+          role="alert"
+        >
           {error}
         </p>
       )}

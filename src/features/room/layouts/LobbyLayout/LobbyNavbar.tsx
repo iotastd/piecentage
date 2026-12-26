@@ -30,7 +30,11 @@ export function LobbyNavbar() {
         onClick={() => navigate("/room/join")}
         lead
       />
-      <Navigator to={currentRoom + "/lobby"} title="Players" icons={[MdOutlineGroup, MdGroup]} />
+      <Navigator
+        to={currentRoom + "/lobby"}
+        title="Players"
+        icons={[MdOutlineGroup, MdGroup]}
+      />
       <Navigator
         to={currentRoom + "/result"}
         title="Results"

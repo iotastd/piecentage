@@ -23,11 +23,22 @@ export function UserProfileNavbar() {
       />
       {match && (
         <>
-          <Navigator lead label="This page is under construction!" />
-          <Navigator icons={[MdWarning]} title="Expect bugs and improper UI" />
+          <Navigator
+            lead
+            label="This page is under construction!"
+          />
+          <Navigator
+            icons={[MdWarning]}
+            title="Expect bugs and improper UI"
+          />
         </>
       )}
-      {!match && ownProfile && <Navigator to="settings" icons={[MdOutlineSettings, MdSettings]} />}
+      {!match && ownProfile && (
+        <Navigator
+          to="settings"
+          icons={[MdOutlineSettings, MdSettings]}
+        />
+      )}
     </Navbar>
   );
 }

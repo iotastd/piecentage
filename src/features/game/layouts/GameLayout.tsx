@@ -104,7 +104,10 @@ function CopyResultButton({ mode, history }: { mode: GameMode; history: Round[] 
         onClick={handleCopy}
       />
 
-      <span className="sr-only" aria-live="polite">
+      <span
+        className="sr-only"
+        aria-live="polite"
+      >
         {copied ? "Result copied to clipboard" : ""}
       </span>
     </>
@@ -154,7 +157,10 @@ export function GameNavbar() {
         />
       )}
 
-      <Navigator label={routeName} lead />
+      <Navigator
+        label={routeName}
+        lead
+      />
 
       {phase === "answering" && (
         <Navigator
@@ -176,7 +182,13 @@ export function GameNavbar() {
         />
       )}
 
-      {phase === "over" && !online && <CopyResultButton key={mode} mode={mode} history={history} />}
+      {phase === "over" && !online && (
+        <CopyResultButton
+          key={mode}
+          mode={mode}
+          history={history}
+        />
+      )}
 
       {phase === "reviewing" && <CompareButton key={mode} />}
 

@@ -20,6 +20,11 @@ import {
   ErrorPage,
   UserSettingsLayout,
   UserSettingsAccountPage,
+  UserSettingsPrivacyPage,
+  UserSettingsSecurityPage,
+  UserSettingsPrefrencesPage,
+  UserSettingsSafteyPage,
+  UserSettingsAccessibilityPage,
 } from "@features";
 
 import { AppLayout } from "@layouts";
@@ -146,6 +151,26 @@ export const appRoutes: RouteObject[] = [
           {
             index: true,
             element: <UserSettingsAccountPage />,
+          },
+          {
+            path: "privacy",
+            element: <UserSettingsPrivacyPage />,
+          },
+          {
+            path: "security",
+            element: <UserSettingsSecurityPage />,
+          },
+          {
+            path: "prefrences",
+            element: <UserSettingsPrefrencesPage />,
+          },
+          {
+            path: "saftey",
+            element: <UserSettingsSafteyPage />,
+          },
+          {
+            path: "accessibility",
+            element: <UserSettingsAccessibilityPage />,
           },
         ],
       },

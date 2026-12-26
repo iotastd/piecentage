@@ -4,13 +4,21 @@ import { NumberField } from "@base-ui/react/number-field";
 import styles from "./NumberStepper.module.css";
 import type { NumberStepperProps } from "./NumberStepper.types";
 import { MdAdd, MdRemove } from "react-icons/md";
+import { cx } from "@utils";
 
-export function NumberStepper({ label, ...props }: NumberStepperProps) {
+export function NumberStepper({ label, size = "large", ...props }: NumberStepperProps) {
   const id = useId();
 
   return (
-    <NumberField.Root {...props} id={id} className={styles.root}>
-      <label htmlFor={id} className={styles.label}>
+    <NumberField.Root
+      {...props}
+      id={id}
+      className={cx(styles.root, styles[size])}
+    >
+      <label
+        htmlFor={id}
+        className={styles.label}
+      >
         {label}
       </label>
       <NumberField.Group className={styles.group}>

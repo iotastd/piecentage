@@ -68,7 +68,13 @@ export function AuthProvider({ children }: DefaultProviderProps) {
   );
 
   if (me.isPending) {
-    return <div className="page" aria-busy="true" aria-label="Loading" />;
+    return (
+      <div
+        className="page"
+        aria-busy="true"
+        aria-label="Loading"
+      />
+    );
   }
 
   const refreshAction: Action = {
@@ -80,9 +86,17 @@ export function AuthProvider({ children }: DefaultProviderProps) {
 
   if (!value) {
     return isMember() ? (
-      <ErrorPage code={401} message={"Your session has expired."} action={refreshAction} />
+      <ErrorPage
+        code={401}
+        message={"Your session has expired."}
+        action={refreshAction}
+      />
     ) : (
-      <ErrorPage code={503} message={"Server unavailable at the moment."} action={refreshAction} />
+      <ErrorPage
+        code={503}
+        message={"Server unavailable at the moment."}
+        action={refreshAction}
+      />
     );
   }
 

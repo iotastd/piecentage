@@ -42,7 +42,12 @@ export function Button({
         if (path) navigate(path);
       }}
     >
-      {Icon && <Icon className={styles.icon} aria-hidden="true" />}
+      {Icon && (
+        <Icon
+          className={styles.icon}
+          aria-hidden="true"
+        />
+      )}
       {label && <strong className={styles.label}>{label}</strong>}
     </button>
   );

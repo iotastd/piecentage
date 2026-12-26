@@ -76,7 +76,10 @@ export function SecurityForms({ user }: { user: ApiUser }) {
           {...emailForm.register("password")}
         />
         {changeEmail.error && (
-          <p className={styles.error} role="alert">
+          <p
+            className={styles.error}
+            role="alert"
+          >
             {messageOf(changeEmail.error)}
           </p>
         )}
@@ -112,7 +115,10 @@ export function SecurityForms({ user }: { user: ApiUser }) {
           {...passwordForm.register("newPassword")}
         />
         {changePassword.error && (
-          <p className={styles.error} role="alert">
+          <p
+            className={styles.error}
+            role="alert"
+          >
             {messageOf(changePassword.error)}
           </p>
         )}

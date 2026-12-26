@@ -5,7 +5,10 @@ import styles from "./Modal.module.css";
 // A general purpose dialog: focus is trapped inside, Escape closes it, and the page behind can't be reached
 export function Modal({ open, onOpenChange, title, description, children, footer }: ModalProps) {
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={onOpenChange}
+    >
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
         <Dialog.Popup className={styles.popup}>

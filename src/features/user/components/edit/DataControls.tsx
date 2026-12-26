@@ -48,7 +48,10 @@ export function DataControls({ user }: { user: ApiUser }) {
         disabled={download.isPending}
         onClick={() => download.mutate()}
       />
-      <Button label="Delete my account" onClick={() => setAsking(true)} />
+      <Button
+        label="Delete my account"
+        onClick={() => setAsking(true)}
+      />
       {user.isGuest ? (
         <ConfirmDialog
           open={asking}
@@ -68,7 +71,10 @@ export function DataControls({ user }: { user: ApiUser }) {
           description="Your profile, games and stats will be erased for good. Enter your password to confirm."
           footer={
             <>
-              <Button label="Cancel" onClick={() => setAsking(false)} />
+              <Button
+                label="Cancel"
+                onClick={() => setAsking(false)}
+              />
               <Button
                 label="Delete"
                 variant="primary"

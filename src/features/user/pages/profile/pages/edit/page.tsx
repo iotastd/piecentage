@@ -14,28 +14,48 @@ export function UserEditPage() {
 
   // Only the owner can edit a profile
   if (userId !== user.id) {
-    return <Navigate to={`/user/${userId}`} replace />;
+    return (
+      <Navigate
+        to={`/user/${userId}`}
+        replace
+      />
+    );
   }
 
   return (
-    <main id="page-user-profile-view-edit" className="page">
+    <main
+      id="page-user-profile-view-edit"
+      className="page"
+    >
       <PageHeader
         align="left"
         title="Edit profile"
         subtitle={user.isGuest ? "Guest account" : `@${user.username}`}
       />
-      <PageSection id="section-profile" title="Profile">
+      <PageSection
+        id="section-profile"
+        title="Profile"
+      >
         <ProfileForm user={user} />
       </PageSection>
       {!user.isGuest && (
-        <PageSection id="section-security" title="Email and password">
+        <PageSection
+          id="section-security"
+          title="Email and password"
+        >
           <SecurityForms user={user} />
         </PageSection>
       )}
-      <PageSection id="section-sessions" title="Devices">
+      <PageSection
+        id="section-sessions"
+        title="Devices"
+      >
         <SessionsList />
       </PageSection>
-      <PageSection id="section-data" title="Your data">
+      <PageSection
+        id="section-data"
+        title="Your data"
+      >
         <DataControls user={user} />
       </PageSection>
     </main>

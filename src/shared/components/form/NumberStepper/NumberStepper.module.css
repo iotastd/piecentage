@@ -60,3 +60,7 @@
 .input:focus-visible {
   background-color: var(--color-surface-raised);
 }
+
+.root.medium * {
+  font-size: 1rem;
+}

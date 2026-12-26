@@ -31,7 +31,11 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
 
   return (
     <li className={styles.item}>
-      <UserAvatar className={styles.avatar} color={player.avatarColor} name={player.displayName} />
+      <UserAvatar
+        className={styles.avatar}
+        color={player.avatarColor}
+        name={player.displayName}
+      />
 
       <h2 className={styles.header}>
         <span className={styles.label}>{player.displayName}</span>
@@ -51,7 +55,10 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
                 title={`Actions for ${player.displayName}`}
                 aria-label={`Actions for ${player.displayName}`}
               >
-                <MdMoreVert className={styles.icon} aria-hidden="true" />
+                <MdMoreVert
+                  className={styles.icon}
+                  aria-hidden="true"
+                />
               </button>
             }
           />

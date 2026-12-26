@@ -12,3 +12,6 @@
 .text-summary {
   color: var(--color-text-summary);
 }
+.padded {
+  padding-inline: 1em;
+}

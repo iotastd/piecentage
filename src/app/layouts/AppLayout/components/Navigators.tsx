@@ -48,7 +48,10 @@ export function AccountPageNavigator() {
   const logout = useLogout();
 
   return (
-    <Dropdown open={open} onOpenChange={setOpen}>
+    <Dropdown
+      open={open}
+      onOpenChange={setOpen}
+    >
       <DropdownTrigger
         render={
           <Navigator
@@ -104,5 +107,13 @@ export function LandingPageNavigator() {
 
   const MainIcon = pathname === "/" ? BrandLogo : MdNavigateBefore;
 
-  return <Navigator to="/" label="Piecentage" title="Go to homepage" icons={[MainIcon]} lead />;
+  return (
+    <Navigator
+      to="/"
+      lead
+      label="Piecentage"
+      title="Go to homepage"
+      icons={[MainIcon]}
+    />
+  );
 }

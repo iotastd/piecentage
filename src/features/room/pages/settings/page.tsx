@@ -25,14 +25,27 @@ export function RoomLobbySettingsPage() {
   }, [state, allowed, roomId, navigate]);
 
   if (!state || !allowed) {
-    return <main id="page-room-lobby-settings" className="page" aria-busy="true" />;
+    return (
+      <main
+        id="page-room-lobby-settings"
+        className="page"
+        aria-busy="true"
+      />
+    );
   }
 
   const value = draft ?? { ...state.room.settings, visibility: state.room.visibility };
 
   return (
-    <main id="page-room-lobby-settings" className="page">
-      <RoomOptions value={value} onChange={setDraft} disabled={save.isPending} />
+    <main
+      id="page-room-lobby-settings"
+      className="page"
+    >
+      <RoomOptions
+        value={value}
+        onChange={setDraft}
+        disabled={save.isPending}
+      />
       <Button
         label="Save"
         variant="primary"

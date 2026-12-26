@@ -34,8 +34,14 @@ export function RoomJoinPage() {
   }
 
   return (
-    <main id="page-room-join" className="page">
-      <PageSection id="section-code" title="Enter room code">
+    <main
+      id="page-room-join"
+      className="page"
+    >
+      <PageSection
+        id="section-code"
+        title="Enter room code"
+      >
         <CodeField
           onChange={(value) => setCode(normalizeCode(value))}
           onClick={submitCode}
@@ -53,11 +59,17 @@ export function RoomJoinPage() {
         }}
       >
         {rooms.isPending ? (
-          <p className="text-summary" aria-busy="true">
+          <p
+            className="text-summary"
+            aria-busy="true"
+          >
             Loading…
           </p>
         ) : rooms.isError ? (
-          <p className="text-summary" role="alert">
+          <p
+            className="text-summary"
+            role="alert"
+          >
             Could not load rooms.
           </p>
         ) : items.length === 0 ? (
@@ -65,11 +77,22 @@ export function RoomJoinPage() {
         ) : (
           <>
             {items.map((room) => (
-              <RoomCard key={room.code} room={room} joining={join.isPending} onJoin={enter} />
+              <RoomCard
+                key={room.code}
+                room={room}
+                joining={join.isPending}
+                onJoin={enter}
+              />
             ))}
-            <div ref={more} aria-hidden="true" />
+            <div
+              ref={more}
+              aria-hidden="true"
+            />
             {rooms.isFetchingNextPage && (
-              <p className="text-summary" aria-busy="true">
+              <p
+                className="text-summary"
+                aria-busy="true"
+              >
                 Loading…
               </p>
             )}

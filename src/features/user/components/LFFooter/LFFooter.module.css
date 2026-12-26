@@ -1,0 +1,51 @@
+.footer,
+.opt {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: end;
+}
+
+.footer {
+  width: 100%;
+  height: 100%;
+
+  padding-bottom: 2em;
+}
+.title {
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.options {
+  padding-block: 0.6em;
+
+  > .opt {
+    padding: 0.2em 1em;
+    border-radius: var(--size-border-radius);
+
+    > .link {
+      text-decoration: underline;
+      color: var(--color-text-summary);
+      outline: none;
+    }
+  }
+  > .opt:has(.link:focus) {
+    background: var(--color-accent-reduced);
+
+    > .link {
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+  }
+}
+
+@media (min-width: 400px) {
+  .link {
+    text-decoration: none !important;
+  }
+  .link:hover {
+    color: var(--color-primary) !important;
+    text-decoration: underline !important;
+  }
+}

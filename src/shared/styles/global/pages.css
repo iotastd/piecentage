@@ -68,9 +68,6 @@
   padding-inline: 1em;
   gap: 0.5em;
 }
-#page-user-profile-view {
-  padding: 0;
-}
 #page-room-join {
   max-width: 800px;
   margin-inline: auto;
@@ -138,9 +135,24 @@
 
   gap: 1em;
 }
+.page-user-settings > .container {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.26em;
+  padding: 0.4em 1em;
+}
+.page-user-settings {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
 
 @media (min-width: 600px) {
   #page-room-join {
     flex-direction: row;
+  }
+  #page-user-profile-view {
+    padding: 0;
   }
 }

@@ -16,7 +16,10 @@ export function ConfirmDialog({
   onConfirm,
 }: ConfirmDialogProps) {
   return (
-    <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
+    <AlertDialog.Root
+      open={open}
+      onOpenChange={onOpenChange}
+    >
       <AlertDialog.Portal>
         <AlertDialog.Backdrop className={styles.backdrop} />
         <AlertDialog.Popup className={styles.popup}>
@@ -27,7 +30,10 @@ export function ConfirmDialog({
             </AlertDialog.Description>
           )}
           <div className={styles.footer}>
-            <AlertDialog.Close className={cx(styles.action, styles.cancel)} disabled={pending}>
+            <AlertDialog.Close
+              className={cx(styles.action, styles.cancel)}
+              disabled={pending}
+            >
               {cancelLabel}
             </AlertDialog.Close>
             <button

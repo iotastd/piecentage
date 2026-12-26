@@ -15,8 +15,14 @@ export function ErrorPage({ code, message, action }: ErrorPageProps) {
   }
 
   return (
-    <main id="page-error" className="page">
-      <PageHeader title={code.toString()} subtitle={message} />
+    <main
+      id="page-error"
+      className="page"
+    >
+      <PageHeader
+        title={code.toString()}
+        subtitle={message}
+      />
       {action && (
         <Button
           icon={action.icon}

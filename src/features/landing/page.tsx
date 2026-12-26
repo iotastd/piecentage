@@ -8,9 +8,19 @@ export function LandingPage() {
   }, []);
 
   return (
-    <main id="page-landing" className="page">
-      <PageHeader title="Pick your pie." subtitle="(Answers are based on real surveys)" />
-      <section id="modes" className="container-y" aria-label="Game modes">
+    <main
+      id="page-landing"
+      className="page"
+    >
+      <PageHeader
+        title="Pick your pie."
+        subtitle="(Answers are based on real surveys)"
+      />
+      <section
+        id="modes"
+        className="container-y"
+        aria-label="Game modes"
+      >
         <ModeCard
           variant="primary"
           path="/daily"

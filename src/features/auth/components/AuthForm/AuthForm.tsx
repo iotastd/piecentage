@@ -14,17 +14,30 @@ export function AuthForm({
 }: AuthFormProps) {
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} />
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <PageHeader
+        title={title}
+        subtitle={subtitle}
+      />
+      <form
+        className={styles.form}
+        onSubmit={onSubmit}
+        noValidate
+      >
         {children}
 
         {error && (
-          <p className={styles.error} role="alert">
+          <p
+            className={styles.error}
+            role="alert"
+          >
             {error}
           </p>
         )}
 
-        <SubmitButton label={submitLabel} pending={pending} />
+        <SubmitButton
+          label={submitLabel}
+          pending={pending}
+        />
       </form>
 
       {footer && <div className={styles.footer}>{footer}</div>}
@@ -36,7 +49,12 @@ export function AuthForm({
 
 function SubmitButton({ label, pending }: { label: string; pending: boolean }) {
   return (
-    <button type="submit" className={styles.submit} disabled={pending} aria-busy={pending}>
+    <button
+      type="submit"
+      className={styles.submit}
+      disabled={pending}
+      aria-busy={pending}
+    >
       {label}
     </button>
   );

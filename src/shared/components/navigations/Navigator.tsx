@@ -40,9 +40,17 @@ export function Navigator({
   const body = (
     <span className={styles.body}>
       {IconInactive && (
-        <IconInactive className={cx(styles.icon, styles.inactive)} aria-hidden="true" />
+        <IconInactive
+          className={cx(styles.icon, styles.inactive)}
+          aria-hidden="true"
+        />
       )}
-      {IconActive && <IconActive className={cx(styles.icon, styles.active)} aria-hidden="true" />}
+      {IconActive && (
+        <IconActive
+          className={cx(styles.icon, styles.active)}
+          aria-hidden="true"
+        />
+      )}
       {label && <strong className={styles.label}>{label}</strong>}
     </span>
   );
@@ -56,6 +64,7 @@ export function Navigator({
         aria-label={ariaLabel}
         title={tooltip}
         className={(e) => classes(e.isActive || active)}
+        end
       >
         {body}
       </NavLink>
@@ -82,7 +91,11 @@ export function Navigator({
   }
 
   return (
-    <span id={id} title={tooltip} className={classes(active)}>
+    <span
+      id={id}
+      title={tooltip}
+      className={classes(active)}
+    >
       {body}
     </span>
   );

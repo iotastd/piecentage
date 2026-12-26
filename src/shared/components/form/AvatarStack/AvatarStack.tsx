@@ -9,7 +9,10 @@ export function AvatarStack({ users, max = 4, size = "2.5rem", className = "" }:
   const extra = users.length - visible.length;
 
   return (
-    <div className={cx(styles.stack, className)} style={{ "--size": size } as React.CSSProperties}>
+    <div
+      className={cx(styles.stack, className)}
+      style={{ "--size": size } as React.CSSProperties}
+    >
       {visible.map((user) => (
         <UserAvatar
           key={user.id}

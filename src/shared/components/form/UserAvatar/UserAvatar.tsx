@@ -10,7 +10,13 @@ import { cx } from "@utils";
 
 export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvatarProps) {
   if (avatarUrl) {
-    return <img className={cx(styles.avatar, className)} src={avatarUrl} alt={name ?? ""} />;
+    return (
+      <img
+        className={cx(styles.avatar, className)}
+        src={avatarUrl}
+        alt={name ?? ""}
+      />
+    );
   }
 
   return (
@@ -32,7 +38,10 @@ export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvata
           : undefined
       }
     >
-      <MdPerson className={styles.icon} aria-hidden="true" />
+      <MdPerson
+        className={styles.icon}
+        aria-hidden="true"
+      />
     </div>
   );
 }

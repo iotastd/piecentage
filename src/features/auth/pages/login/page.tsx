@@ -32,7 +32,10 @@ export function AuthLoginPage() {
         ? "Could not reach the server"
         : null;
   return (
-    <main id="page-auth-login" className="page">
+    <main
+      id="page-auth-login"
+      className="page"
+    >
       <AuthForm
         title="Login"
         subtitle="Piecentage"

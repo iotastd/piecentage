@@ -32,15 +32,24 @@ export function AuthResetPasswordPage() {
 
   if (!token) {
     return (
-      <main id="page-auth-reset" className="page">
-        <PageHeader title="Link not valid" subtitle="Ask for a new reset link." />
+      <main
+        id="page-auth-reset"
+        className="page"
+      >
+        <PageHeader
+          title="Link not valid"
+          subtitle="Ask for a new reset link."
+        />
         <Link to="/forgot-password">Send a new link</Link>
       </main>
     );
   }
 
   return (
-    <main id="page-auth-reset" className="page">
+    <main
+      id="page-auth-reset"
+      className="page"
+    >
       <AuthForm
         title="Choose a new password"
         submitLabel="Change password"

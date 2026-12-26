@@ -32,7 +32,11 @@ export function ResultView({ mode, game }: ResultsProps) {
         {mode === "daily" ? "Daily results" : mode === "solo" ? "Solo results" : "Online results"}
       </h1>
 
-      <Navbar centered role="tablist" ariaLabel="Results view">
+      <Navbar
+        centered
+        role="tablist"
+        ariaLabel="Results view"
+      >
         <Navigator
           label="Summary"
           role="tab"
@@ -57,9 +61,15 @@ export function ResultView({ mode, game }: ResultsProps) {
         className={styles.scroll}
       >
         {tab === "summary" ? (
-          <SummaryTab mode={mode} game={game} />
+          <SummaryTab
+            mode={mode}
+            game={game}
+          />
         ) : (
-          <CompareTab mode={mode} game={game} />
+          <CompareTab
+            mode={mode}
+            game={game}
+          />
         )}
       </section>
 

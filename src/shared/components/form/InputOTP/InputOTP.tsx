@@ -10,7 +10,11 @@ export function InputOTP(props: InputOTPProps) {
       render={({ slots }) => (
         <div className={styles.slots}>
           {slots.map((slot, index) => (
-            <div key={index} className={styles.slot} data-active={slot.isActive}>
+            <div
+              key={index}
+              className={styles.slot}
+              data-active={slot.isActive}
+            >
               {slot.char}
             </div>
           ))}

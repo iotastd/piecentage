@@ -26,7 +26,11 @@ export function RoomLobbyResultPage() {
 
   if (!finished || !result.data) {
     return (
-      <main id="page-room-lobby-result" className="page" aria-busy={finished}>
+      <main
+        id="page-room-lobby-result"
+        className="page"
+        aria-busy={finished}
+      >
         <p className="text-summary">
           {room.data?.room.status === "playing"
             ? "The match is still going.."
@@ -40,18 +44,33 @@ export function RoomLobbyResultPage() {
   const names = new Map(ranking.map((entry) => [entry.player.id, entry.player.displayName]));
 
   return (
-    <main id="page-room-lobby-result" className="page">
-      <section className={styles.scroll} aria-label="Results">
-        <Card title="Ranking" className={cx(styles.card, styles.container)}>
+    <main
+      id="page-room-lobby-result"
+      className="page"
+    >
+      <section
+        className={styles.scroll}
+        aria-label="Results"
+      >
+        <Card
+          title="Ranking"
+          className={cx(styles.card, styles.container)}
+        >
           <ol className={styles.ranking}>
             {ranking.map((entry) => (
-              <li key={entry.player.id} className={styles.row}>
+              <li
+                key={entry.player.id}
+                className={styles.row}
+              >
                 {entry.player.id === winnerId ? (
                   <span className={cx(styles.badge)}>
                     <FaCrown className={styles.icon} />
                   </span>
                 ) : (
-                  <span className={styles.rank} aria-label={`Place ${entry.rank}`}>
+                  <span
+                    className={styles.rank}
+                    aria-label={`Place ${entry.rank}`}
+                  >
                     #{entry.rank}
                   </span>
                 )}

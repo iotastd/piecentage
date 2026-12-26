@@ -46,21 +46,6 @@
     }
   }
 }
-.navigator.active {
-  > .body {
-    background: var(--color-surface-raised);
-
-    > .label {
-      color: var(--color-text-label);
-    }
-    > .icon.inactive {
-      display: none;
-    }
-    > .icon.active {
-      display: flex;
-    }
-  }
-}
 .navigator:is(a, button) {
   cursor: pointer;
 }
@@ -88,6 +73,49 @@
 }
 
 /* States */
+
+.navigator.active {
+  user-select: none;
+  pointer-events: none;
+
+  > .body {
+    background: var(--color-accent-reduced);
+
+    > .label {
+      color: var(--color-primary-raised);
+    }
+    > :is(.icon, svg) {
+      fill: var(--color-primary-raised);
+      color: var(--color-primary-raised);
+    }
+    > .icon.inactive {
+      display: none;
+    }
+    > .icon.active {
+      display: flex;
+    }
+  }
+}
+
+/* Tablist */
+
+.navbar.tablist {
+  .navigator {
+    padding-block: 0.8em;
+
+    .body {
+      padding-block: 0.2em;
+      border-bottom: calc(var(--size-border-thickness) * 2) solid transparent;
+    }
+  }
+  .navigator.active > .body {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-color: var(--color-primary);
+
+    background: transparent;
+  }
+}
 
 @media (min-width: 400px) {
   .navigator:not(.active):hover > .body {

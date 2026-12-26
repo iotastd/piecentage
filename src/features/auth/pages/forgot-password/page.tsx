@@ -23,7 +23,10 @@ export function AuthForgotPasswordPage() {
 
   if (sent) {
     return (
-      <main id="page-auth-forgot" className="page">
+      <main
+        id="page-auth-forgot"
+        className="page"
+      >
         <PageHeader
           title="Check your email"
           subtitle="If that address has an account, a reset link is on its way."
@@ -34,7 +37,10 @@ export function AuthForgotPasswordPage() {
   }
 
   return (
-    <main id="page-auth-forgot" className="page">
+    <main
+      id="page-auth-forgot"
+      className="page"
+    >
       <AuthForm
         title="Reset password"
         submitLabel="Send link"

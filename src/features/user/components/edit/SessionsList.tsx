@@ -23,12 +23,18 @@ export function SessionsList() {
   return (
     <div className={styles.stack}>
       {sessions.isPending && (
-        <p className={styles.muted} aria-busy="true">
+        <p
+          className={styles.muted}
+          aria-busy="true"
+        >
           Loading…
         </p>
       )}
       {sessions.data?.map((session) => (
-        <div key={session.id} className={styles.session}>
+        <div
+          key={session.id}
+          className={styles.session}
+        >
           <span>
             {session.userAgent}
             <br />
@@ -47,7 +53,10 @@ export function SessionsList() {
           )}
         </div>
       ))}
-      <Button label="Sign out everywhere" onClick={() => setAsking(true)} />
+      <Button
+        label="Sign out everywhere"
+        onClick={() => setAsking(true)}
+      />
       <ConfirmDialog
         open={asking}
         onOpenChange={setAsking}

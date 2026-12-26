@@ -30,9 +30,18 @@ export function RoomLayout() {
         align="left"
         variant="fill"
       />
-      <Navbar ariaLabel="Room options" centered>
-        <Navigator to="/room/join" label="Join a game" />
-        <Navigator to="/room/host" label="Host a game" />
+      <Navbar
+        ariaLabel="Room options"
+        centered
+      >
+        <Navigator
+          to="/room/join"
+          label="Join a game"
+        />
+        <Navigator
+          to="/room/host"
+          label="Host a game"
+        />
       </Navbar>
       <ViewTransition update="page-transition">
         <Outlet />

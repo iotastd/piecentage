@@ -20,7 +20,10 @@ export function UserProfileActionsSection({ ownProfile }: UserProfileActionsSect
   const { userId } = useParams();
 
   return (
-    <section id="section-user-profile-actions" className={styles.actions}>
+    <section
+      id="section-user-profile-actions"
+      className={styles.actions}
+    >
       {ownProfile ? (
         <Button
           path={`/user/${userId}/edit`}
@@ -29,7 +32,11 @@ export function UserProfileActionsSection({ ownProfile }: UserProfileActionsSect
         />
       ) : (
         <>
-          <Button label="Add friend" variant="primary" className={cx(styles.action, styles.add)} />
+          <Button
+            label="Add friend"
+            variant="primary"
+            className={cx(styles.action, styles.add)}
+          />
           <MoreButton />
         </>
       )}
@@ -41,7 +48,12 @@ function MoreButton() {
   return (
     <Dropdown>
       <DropdownTrigger
-        render={<Button icon={MdMoreVert} className={cx(styles.action, styles.more)} />}
+        render={
+          <Button
+            icon={MdMoreVert}
+            className={cx(styles.action, styles.more)}
+          />
+        }
       />
       <DropdownContent>
         <DropdownItem>Accept friend</DropdownItem>

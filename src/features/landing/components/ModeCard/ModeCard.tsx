@@ -22,11 +22,20 @@ export function ModeCard({
       <strong className={styles.label}>{label}</strong>
       <small className={styles.summary}>{summary}</small>
       {premiumOnly ? (
-        <FaCrown className={styles.icon} aria-hidden="true" />
+        <FaCrown
+          className={styles.icon}
+          aria-hidden="true"
+        />
       ) : isLocked ? (
-        <MdLock className={styles.icon} aria-hidden="true" />
+        <MdLock
+          className={styles.icon}
+          aria-hidden="true"
+        />
       ) : (
-        <MdNavigateNext className={styles.icon} aria-hidden="true" />
+        <MdNavigateNext
+          className={styles.icon}
+          aria-hidden="true"
+        />
       )}
     </>
   );
@@ -51,7 +60,11 @@ export function ModeCard({
   }
 
   return (
-    <Link to={path} className={cx(styles.card, styles[variant])} title={`Play ${label}`}>
+    <Link
+      to={path}
+      className={cx(styles.card, styles[variant])}
+      title={`Play ${label}`}
+    >
       {content}
     </Link>
   );

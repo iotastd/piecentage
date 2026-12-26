@@ -1,0 +1,101 @@
+.list {
+  display: flex;
+  flex-direction: column;
+
+  overflow: auto;
+  width: 100%;
+}
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: repeat(auto, 2);
+  grid-template-areas:
+    "icon name button"
+    "icon timestamps button";
+  padding: 0.8em 0.4em;
+  column-gap: 0.8em;
+  justify-content: center;
+}
+.item .icon {
+  grid-area: icon;
+  font-size: 2rem;
+
+  align-self: center;
+
+  svg {
+    fill: var(--color-text-icon);
+  }
+}
+.name {
+  grid-area: name;
+
+  display: flex;
+  gap: 0.5em;
+}
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1em 0.8em;
+  border-radius: var(--size-border-radius);
+  width: fit-content;
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  grid-area: badge;
+  color: var(--color-text-summary);
+}
+.timestamps {
+  grid-area: timestamps;
+}
+.createdAt,
+.lastUsedAt {
+  color: var(--color-text-icon);
+  font-size: 0.7rem;
+}
+.button {
+  cursor: pointer;
+  grid-area: button;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-surface);
+  height: fit-content;
+  padding: 0.2em 0.6em;
+  border-radius: var(--size-border-radius);
+
+  outline: none;
+
+  .icon {
+    fill: var(--color-text-icon);
+    font-size: 1.5rem;
+
+    transition: var(--time-delay-all) all;
+  }
+
+  transition: var(--time-delay-all) all;
+}
+.button.danger {
+  background: var(--color-error-reduced);
+
+  > .icon {
+    fill: var(--color-error);
+  }
+}
+.button.danger:is(:active, :hover, :focus-visible) {
+  background: var(--color-error);
+
+  > .icon {
+    fill: var(--color-text-primary);
+  }
+}
+
+@media (min-width: 500px) {
+  .button {
+    display: none;
+  }
+  .item:hover .button {
+    display: flex;
+  }
+}

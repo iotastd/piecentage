@@ -68,8 +68,17 @@ export function ProfileForm({ user }: { user: ApiUser }) {
             {...register("username")}
           />
         )}
-        <Field label="Bio" max={160} error={errors.bio?.message} {...register("bio")} />
-        <div role="radiogroup" aria-label="Avatar colour" className={styles.swatches}>
+        <Field
+          label="Bio"
+          max={160}
+          error={errors.bio?.message}
+          {...register("bio")}
+        />
+        <div
+          role="radiogroup"
+          aria-label="Avatar colour"
+          className={styles.swatches}
+        >
           {Array.from({ length: 8 }, (_, i) => i + 1).map((n) => (
             <button
               key={n}
@@ -85,7 +94,10 @@ export function ProfileForm({ user }: { user: ApiUser }) {
           ))}
         </div>
         {update.error && (
-          <p className={styles.error} role="alert">
+          <p
+            className={styles.error}
+            role="alert"
+          >
             {messageOf(update.error)}
           </p>
         )}

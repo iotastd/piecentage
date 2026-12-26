@@ -26,7 +26,10 @@ export function UserProfileViewPage() {
       action={{ icon: MdArrowBack, label: "Return to homepage", path: "/" }}
     />
   ) : (
-    <main id="page-user-profile-view" className="page">
+    <main
+      id="page-user-profile-view"
+      className="page"
+    >
       <UserProfileHeaderSection
         avatarColor={data?.avatarColor}
         displayName={data?.displayName}

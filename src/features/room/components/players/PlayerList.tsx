@@ -4,7 +4,11 @@ import type { PlayerListProps } from "./players.types";
 
 export function PlayerList({ players, meId, canManage, onKick }: PlayerListProps) {
   return (
-    <ul id="player-list" className={styles.list} aria-label="Players">
+    <ul
+      id="player-list"
+      className={styles.list}
+      aria-label="Players"
+    >
       {players.map((entry) => (
         <PlayerItem
           key={entry.player.id}

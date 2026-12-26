@@ -4,7 +4,11 @@ import styles from "./PageSection.module.css";
 
 export function PageSection({ id, title, children, action }: PageSectionProps) {
   return (
-    <section id={id} className={styles.section} aria-label={title}>
+    <section
+      id={id}
+      className={styles.section}
+      aria-label={title}
+    >
       <header className={styles.header}>
         <h2 className={styles.title}>{title}</h2>
         {action && (

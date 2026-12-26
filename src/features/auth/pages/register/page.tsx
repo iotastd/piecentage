@@ -36,7 +36,10 @@ export function AuthRegisterPage() {
       : null;
 
   return (
-    <main id="page-auth-register" className="page">
+    <main
+      id="page-auth-register"
+      className="page"
+    >
       <AuthForm
         title="Create account"
         subtitle={isGuest ? "From a guest to a member of Piecentage" : "Piecentage"}

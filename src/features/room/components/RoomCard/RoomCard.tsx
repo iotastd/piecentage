@@ -6,7 +6,10 @@ export function RoomCard({ room, joining, onJoin }: RoomCardProps) {
   const { host, settings, playerCount } = room;
 
   return (
-    <article className={styles.card} aria-label={`${host.displayName}'s room`}>
+    <article
+      className={styles.card}
+      aria-label={`${host.displayName}'s room`}
+    >
       <div className={styles.info}>
         <AvatarStack
           users={room.players.map((player) => ({

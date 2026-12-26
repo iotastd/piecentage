@@ -24,10 +24,20 @@ function Screen({ session }: { session: RoundSession }) {
   }
 
   if (session.phase === "over" && session.game) {
-    return <ResultView mode={session.mode} game={session.game} />;
+    return (
+      <ResultView
+        mode={session.mode}
+        game={session.game}
+      />
+    );
   }
 
-  return <RoundView key={session.index} session={session} />;
+  return (
+    <RoundView
+      key={session.index}
+      session={session}
+    />
+  );
 }
 
 function PlayDailyOrSolo({ mode }: { mode: "daily" | "solo" }) {
@@ -77,8 +87,18 @@ export function GamePage({ mode }: GamePageProps) {
   }, [lockMode, setLockMode]);
 
   return (
-    <main id="page-game" className="page">
-      {mode === "online" ? <PlayOnline /> : <PlayDailyOrSolo key={mode} mode={mode} />}
+    <main
+      id="page-game"
+      className="page"
+    >
+      {mode === "online" ? (
+        <PlayOnline />
+      ) : (
+        <PlayDailyOrSolo
+          key={mode}
+          mode={mode}
+        />
+      )}
     </main>
   );
 }

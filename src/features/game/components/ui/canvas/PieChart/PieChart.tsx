@@ -176,7 +176,10 @@ export function PieChart({
           const Icon = locked ? MdOutlineLock : MdOutlineLockOpen;
 
           return (
-            <g key={label.index} className={label.inside ? styles.inside : styles.outside}>
+            <g
+              key={label.index}
+              className={label.inside ? styles.inside : styles.outside}
+            >
               {label.leader && (
                 <path
                   d={label.leader}
@@ -196,8 +199,18 @@ export function PieChart({
                   onKeyDown={(e) => handleLockKey(e, label.index)}
                 >
                   <title>{`${locked ? "Unlock" : "Lock"} ${labels[label.index]}`}</title>
-                  <circle className={styles.hit} cx={label.chip.cx} cy={label.chip.cy} r={15} />
-                  <circle className={styles.chip} cx={label.chip.cx} cy={label.chip.cy} r={11} />
+                  <circle
+                    className={styles.hit}
+                    cx={label.chip.cx}
+                    cy={label.chip.cy}
+                    r={15}
+                  />
+                  <circle
+                    className={styles.chip}
+                    cx={label.chip.cx}
+                    cy={label.chip.cy}
+                    r={11}
+                  />
                   <Icon
                     className={styles.icon}
                     x={label.chip.cx - 6}

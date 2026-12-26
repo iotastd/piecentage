@@ -1,0 +1,88 @@
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.4em;
+  width: 100%;
+}
+.icon {
+  fill: var(--color-text-icon);
+}
+.placeholder {
+  text-wrap: nowrap;
+  font-size: 0.8rem;
+  color: var(--color-text-icon);
+}
+.field.navigator,
+.field.danger {
+  cursor: pointer;
+
+  > .label {
+    text-align: left;
+    width: 100%;
+  }
+
+  padding: 0.6em 1em;
+}
+.tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.8em;
+  height: 100%;
+
+  > .tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.4em;
+
+    padding: 0.2em 0.8em;
+    border-radius: var(--size-border-radius);
+
+    > .label {
+      text-wrap: nowrap;
+      font-size: 0.8rem;
+      color: var(--color-text-summary);
+    }
+
+    > .icon {
+      font-size: 0.8rem;
+      fill: var(--color-text-icon);
+    }
+  }
+  > .tag.filled {
+    background: var(--color-surface-reduced);
+  }
+  > .tag.outlined {
+    border: var(--size-border-thickness) solid var(--color-surface-raised);
+  }
+}
+.field.danger {
+  .label {
+    color: var(--color-error);
+  }
+  .icon {
+    fill: var(--color-error);
+  }
+}
+.big {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 400px) {
+  .field.navigator:hover {
+    background: var(--color-surface);
+  }
+  .field.danger:hover {
+    background: var(--color-error-reduced);
+  }
+}
+@media (min-width: 600px) {
+  .field {
+    border-radius: var(--size-border-radius);
+  }
+}

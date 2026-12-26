@@ -7,7 +7,12 @@ export function AuthLayout() {
   return (
     <>
       <Navbar ariaLabel="Account navigation">
-        <Navigator to="/" label="Back" title="Homepage" icons={[MdNavigateBefore]} />
+        <Navigator
+          to="/"
+          label="Back"
+          title="Homepage"
+          icons={[MdNavigateBefore]}
+        />
       </Navbar>
       <ViewTransition update="page-transition">
         <Outlet />

@@ -56,10 +56,17 @@ export function RoundView({ session }: RoundViewProps) {
         }
       />
       <div className={styles.controls}>
-        <div className={cx(styles.scoreWrap, styles.active)} aria-live="polite">
+        <div
+          className={cx(styles.scoreWrap, styles.active)}
+          aria-live="polite"
+        >
           <div className={styles.score}>
             {reviewing ? (
-              <ScoreDial score={review.score} numbered caption={tierFor(review.score).label} />
+              <ScoreDial
+                score={review.score}
+                numbered
+                caption={tierFor(review.score).label}
+              />
             ) : session.timer && !waiting ? (
               <RoundTimer
                 deadline={session.timer.deadline}
@@ -69,7 +76,10 @@ export function RoundView({ session }: RoundViewProps) {
             ) : null}
           </div>
         </div>
-        <ProgressDots total={session.total} current={session.index} />
+        <ProgressDots
+          total={session.total}
+          current={session.index}
+        />
         <div className="container-x">
           <Button
             id="button-action"

@@ -35,7 +35,11 @@ export function AuthVerifyEmailPage() {
       : "Confirming…";
 
   return (
-    <main id="page-auth-verify" className="page" aria-busy={check.isPending && !!token}>
+    <main
+      id="page-auth-verify"
+      className="page"
+      aria-busy={check.isPending && !!token}
+    >
       <PageHeader
         title={title}
         subtitle={

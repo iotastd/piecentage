@@ -1,0 +1,66 @@
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.label {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text-summary);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 1.5rem;
+  padding: 2px;
+  border: 1px solid var(--color-surface-overlay);
+  border-radius: 999px;
+  background-color: var(--color-surface-raised);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.root[data-checked] {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.root[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.thumb {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background-color: var(--color-text-label);
+  transition: transform 150ms;
+}
+
+.field.medium > .label {
+  font-size: 1rem;
+}
+.field.medium > .root {
+  width: 2rem;
+  height: 1rem;
+}
+.field.medium > .root > .thumb {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.thumb[data-checked] {
+  transform: translateX(1rem);
+}

@@ -52,7 +52,10 @@ export function RoundTimer({ deadline, limitMs, onExpire }: RoundTimerProps) {
         background: `conic-gradient(var(--${low ? "error" : "primary"}) ${fraction}turn, var(--color-surface-overlay) 0)`,
       }}
     >
-      <strong className={styles.number} aria-hidden="true">
+      <strong
+        className={styles.number}
+        aria-hidden="true"
+      >
         {seconds}
       </strong>
     </div>

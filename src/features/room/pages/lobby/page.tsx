@@ -51,7 +51,11 @@ export function RoomLobbyPage() {
 
   if (!state) {
     return (
-      <main id="page-room-lobby" className="page" aria-busy="true">
+      <main
+        id="page-room-lobby"
+        className="page"
+        aria-busy="true"
+      >
         <p className="text-summary">Joining…</p>
       </main>
     );
@@ -61,7 +65,10 @@ export function RoomLobbyPage() {
   const enough = state.room.playerCount >= 2;
 
   return (
-    <main id="page-room-lobby" className="page">
+    <main
+      id="page-room-lobby"
+      className="page"
+    >
       <PageHeader
         title="Players"
         subtitle={`Room code is ${state.room.code} · ${state.room.playerCount}/${state.room.settings.maxPlayers}`}
@@ -74,7 +81,11 @@ export function RoomLobbyPage() {
         onKick={(userId) => kick.mutate(userId)}
       />
       <div className="container-x center">
-        <Button icon={MdContentCopy} title="Copy invite link" onClick={() => void copyLink()} />
+        <Button
+          icon={MdContentCopy}
+          title="Copy invite link"
+          onClick={() => void copyLink()}
+        />
         <Button
           id="button-room-start"
           label={me.isHost ? "Start" : "Waiting for the host"}
