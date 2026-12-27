@@ -34,7 +34,11 @@ export * from "./form/UserAvatar/UserAvatar.types";
 export * from "./form/AvatarStack/AvatarStack";
 export * from "./form/AvatarStack/AvatarStack.type";
 
-export * from "./notification";
+export * from "./notification/ConfirmDialog/ConfirmDialog";
+export * from "./notification/ConfirmDialog/ConfirmDialog.types";
+export * from "./notification/Modal/Modal";
+export * from "./notification/Modal/Modal.types";
+export * from "./notification/Toaster/Toaster";
 
 export * from "./form/InputOTP/InputOTP";
 export * from "./form/InputOTP/InputOTP.types";

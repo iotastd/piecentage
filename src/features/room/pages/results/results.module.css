@@ -37,9 +37,9 @@
     background: var(--color-surface);
   }
   .row:first-of-type {
-    border: var(--size-border-thickness) solid var(--color-primary);
+    border: var(--size-border-thickness) solid var(--color-brand-primary);
     border-radius: var(--size-border-radius) var(--size-border-radius) 0 0;
-    background: var(--color-accent-reduced);
+    background: var(--color-brand-accent-reduced);
   }
   .row:last-of-type {
     border-radius: 0 0 var(--size-border-radius) var(--size-border-radius);
@@ -82,7 +82,7 @@
 .badge {
   font-size: 0.8rem;
   padding: 0.1em 0.6em;
-  background: var(--color-accent);
+  background: var(--color-brand-accent);
   border-radius: var(--size-border-radius);
 }
 .badge:has(.icon) {
@@ -91,7 +91,7 @@
 
   > .icon {
     font-size: 1.2rem;
-    fill: var(--color-primary-raised);
+    fill: var(--color-brand-primary-raised);
   }
 }
 .score {

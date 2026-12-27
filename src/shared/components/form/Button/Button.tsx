@@ -15,6 +15,7 @@ export function Button({
   shape = "round",
   className = "",
   onClick,
+  iconPosition = "left",
   path,
   ...props
 }: ButtonProps) {
@@ -42,13 +43,19 @@ export function Button({
         if (path) navigate(path);
       }}
     >
-      {Icon && (
+      {Icon && iconPosition === "left" && (
         <Icon
           className={styles.icon}
           aria-hidden="true"
         />
       )}
       {label && <strong className={styles.label}>{label}</strong>}
+      {Icon && iconPosition === "right" && (
+        <Icon
+          className={styles.icon}
+          aria-hidden="true"
+        />
+      )}
     </button>
   );
 }

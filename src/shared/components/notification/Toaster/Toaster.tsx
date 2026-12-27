@@ -3,7 +3,7 @@ export function Toaster() {
   return (
     <Sonner
       theme="dark"
-      position="top-center"
+      position="bottom-right"
       duration={3500}
       toastOptions={{
         style: {
@@ -16,3 +16,4 @@ export function Toaster() {
     />
   );
 }
+export { toast } from "sonner";

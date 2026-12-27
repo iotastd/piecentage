@@ -31,11 +31,11 @@
     }
   }
   > .opt:has(.link:focus) {
-    background: var(--color-accent-reduced);
+    background: var(--color-brand-accent-reduced);
 
     > .link {
       text-decoration: none;
-      color: var(--color-primary);
+      color: var(--color-brand-primary);
     }
   }
 }
@@ -45,7 +45,7 @@
     text-decoration: none !important;
   }
   .link:hover {
-    color: var(--color-primary) !important;
+    color: var(--color-brand-primary) !important;
     text-decoration: underline !important;
   }
 }

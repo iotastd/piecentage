@@ -76,7 +76,7 @@
   fill-opacity: 0.45;
 }
 .lock:focus-visible > .chip {
-  stroke: var(--color-primary);
+  stroke: var(--color-brand-primary);
   stroke-width: 2.5;
 }
 
@@ -93,7 +93,7 @@
   stroke-width: 10;
 }
 .handle:focus-visible {
-  stroke: var(--color-primary);
+  stroke: var(--color-brand-primary);
   stroke-width: 3;
 }
 .handle.active {

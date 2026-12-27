@@ -39,8 +39,8 @@
 }
 .caption {
   font-size: 0.8rem;
-  background: var(--color-accent-reduced);
-  color: var(--color-primary-raised);
+  background: var(--color-brand-accent-reduced);
+  color: var(--color-brand-primary-raised);
   border-radius: var(--size-border-radius);
 
   width: fit-content;

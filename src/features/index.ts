@@ -11,8 +11,8 @@ export * from "./room/pages/lobby/page";
 export * from "./room/pages/host/page";
 export * from "./room/layouts/RoomLayout/RoomLayout";
 
-export * from "./user/pages/profile/pages/view/page";
-export * from "./user/pages/profile/pages/edit/page";
+export * from "./user/pages/profile/view/page";
+export * from "./user/pages/profile/edit/page";
 
 export * from "./room/layouts/LobbyLayout/LobbyLayout";
 export * from "./room/pages/settings/page";
@@ -26,9 +26,9 @@ export * from "./auth/pages/verify-email/page";
 
 export * from "./error/page";
 export * from "./user/layouts/UserSettingsLayout/UserSettingsLayout";
-export * from "./user/pages/settings/pages/UserSettingsAccessibilityPage";
-export * from "./user/pages/settings/pages/UserSettingsAccountPage";
-export * from "./user/pages/settings/pages/UserSettingsPrefrencesPage";
-export * from "./user/pages/settings/pages/UserSettingsPrivacyPage";
-export * from "./user/pages/settings/pages/UserSettingsSafteyPage";
-export * from "./user/pages/settings/pages/UserSettingsSecurityPage";
+export * from "./user/pages/settings/UserSettingsAccessibilityPage";
+export * from "./user/pages/settings/UserSettingsAccountPage";
+export * from "./user/pages/settings/UserSettingsPrefrencesPage";
+export * from "./user/pages/settings/UserSettingsPrivacyPage";
+export * from "./user/pages/settings/UserSettingsSafteyPage";
+export * from "./user/pages/settings/UserSettingsSecurityPage";

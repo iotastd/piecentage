@@ -77,14 +77,14 @@
   transition: var(--time-delay-all) all;
 }
 .button.danger {
-  background: var(--color-error-reduced);
+  background: var(--color-status-error-reduced);
 
   > .icon {
-    fill: var(--color-error);
+    fill: var(--color-status-error);
   }
 }
 .button.danger:is(:active, :hover, :focus-visible) {
-  background: var(--color-error);
+  background: var(--color-status-error);
 
   > .icon {
     fill: var(--color-text-primary);

@@ -4,7 +4,7 @@ import { PageHeader, PageSection } from "@components";
 import { useAuth } from "@hooks";
 import { DataControls, ProfileForm, SecurityForms, SessionsList } from "@features/user/components";
 
-export function UserEditPage() {
+export function UserProfileEditPage() {
   const { userId = "" } = useParams();
   const { user } = useAuth();
 

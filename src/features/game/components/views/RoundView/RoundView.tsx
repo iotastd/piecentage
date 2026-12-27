@@ -13,6 +13,10 @@ import {
 
 import type { RoundViewProps } from "./RoundView.types";
 import styles from "./RoundView.module.css";
+import { MdArrowForward, MdCheck } from "react-icons/md";
+
+export type ButtonStates =
+  "waiting-for-round" | "game-finished" | "round-finished" | "waiting-for-others" | "submit-guess";
 
 // One round: first you size the slices against the clock, then you look at the answer
 export function RoundView({ session }: RoundViewProps) {
@@ -32,11 +36,20 @@ export function RoundView({ session }: RoundViewProps) {
     ? session.countdown !== null
       ? `Next round in ${Math.max(1, Math.ceil(session.countdown / 1000))}`
       : session.last
-        ? "See how you did"
-        : "Next question"
+        ? "View results"
+        : "Continue"
     : waiting
-      ? "Waiting for others"
-      : "Submit guess";
+      ? "Waiting for others.."
+      : "Lock it in";
+  const buttonClassName: ButtonStates = reviewing
+    ? session.countdown !== null
+      ? "waiting-for-round"
+      : session.last
+        ? "game-finished"
+        : "round-finished"
+    : waiting
+      ? "waiting-for-others"
+      : "submit-guess";
 
   const disabled = session.submitting || waiting || (reviewing && session.countdown !== null);
 
@@ -83,9 +96,26 @@ export function RoundView({ session }: RoundViewProps) {
         <div className="container-x">
           <Button
             id="button-action"
-            variant="primary"
+            variant={
+              buttonClassName === "waiting-for-others" || buttonClassName === "waiting-for-round"
+                ? "text"
+                : buttonClassName === "game-finished"
+                  ? "solid"
+                  : buttonClassName === "round-finished"
+                    ? "solid-raised"
+                    : "primary"
+            }
             label={label}
+            icon={
+              buttonClassName === "game-finished" || buttonClassName === "round-finished"
+                ? MdArrowForward
+                : buttonClassName === "submit-guess"
+                  ? MdCheck
+                  : undefined
+            }
+            iconPosition="right"
             disabled={disabled}
+            className={cx(styles[buttonClassName], styles.button)}
             onClick={() => (reviewing ? session.next() : session.submit(values))}
           />
         </div>

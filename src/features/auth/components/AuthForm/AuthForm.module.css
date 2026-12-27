@@ -8,7 +8,7 @@
   padding-inline: 1em;
 }
 .error {
-  color: var(--color-error-raised);
+  color: var(--color-status-error-raised);
   font-size: 0.9rem;
 }
 .submit {
@@ -16,13 +16,13 @@
   cursor: pointer;
   padding: 0.5em 2em;
   border-radius: var(--size-border-radius);
-  background: var(--color-primary);
+  background: var(--color-brand-primary);
   font-size: 1.08rem;
 
   transition: var(--transition-delay) all;
 }
 .submit:hover:not(:disabled) {
-  background: var(--color-primary-raised);
+  background: var(--color-brand-primary-raised);
 }
 .submit:disabled {
   cursor: not-allowed;
@@ -44,7 +44,7 @@
   font-size: 0.84rem;
 }
 .footer a {
-  color: var(--color-primary);
+  color: var(--color-brand-primary);
   text-decoration: underline;
 }
 .footer span {

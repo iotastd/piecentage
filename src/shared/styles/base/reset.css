@@ -13,6 +13,10 @@
   margin: 0;
 
   -webkit-tap-highlight-color: transparent;
+  outline-color: transparent;
+}
+*:focus-visible {
+  outline-color: var(--color-brand-primary);
 }
 body,
 #root {

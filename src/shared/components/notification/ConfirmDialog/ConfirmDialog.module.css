@@ -71,8 +71,8 @@
   background: var(--color-surface-overlay);
 }
 .confirm {
-  background: var(--color-primary);
+  background: var(--color-brand-primary);
 }
 .danger {
-  background: var(--color-error);
+  background: var(--color-status-error);
 }

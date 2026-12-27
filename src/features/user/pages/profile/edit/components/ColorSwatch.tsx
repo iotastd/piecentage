@@ -1,0 +1,28 @@
+import type { CSSProperties } from "react";
+import type { ColorType } from "@types";
+import styles from "./components.module.css";
+import { cx } from "@utils";
+import type React from "react";
+
+interface ColorSwatchProps {
+  color: ColorType;
+  angle: number;
+  delay: number;
+  active: boolean;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+}
+export function ColorSwatch({ color, angle, delay, active, onClick }: ColorSwatchProps) {
+  return (
+    <button
+      className={cx(styles.swatch, active && styles.active)}
+      onClick={onClick}
+      style={
+        {
+          background: color,
+          "--angle": `${angle}deg`,
+          "--delay": `${delay}ms`,
+        } as CSSProperties
+      }
+    />
+  );
+}

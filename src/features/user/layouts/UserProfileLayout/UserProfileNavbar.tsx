@@ -1,4 +1,4 @@
-import { MdNavigateBefore, MdOutlineSettings, MdSettings, MdWarning } from "react-icons/md";
+import { MdNavigateBefore, MdOutlineSettings, MdSettings } from "react-icons/md";
 import { Navbar, Navigator } from "@components";
 import { useMatch, useParams } from "react-router";
 import { useProfile } from "@features/user/hooks";
@@ -21,19 +21,7 @@ export function UserProfileNavbar() {
         icons={[MdNavigateBefore, MdNavigateBefore]}
         lead
       />
-      {match && (
-        <>
-          <Navigator
-            lead
-            label="This page is under construction!"
-          />
-          <Navigator
-            icons={[MdWarning]}
-            title="Expect bugs and improper UI"
-          />
-        </>
-      )}
-      {!match && ownProfile && (
+      {ownProfile && (
         <Navigator
           to="settings"
           icons={[MdOutlineSettings, MdSettings]}

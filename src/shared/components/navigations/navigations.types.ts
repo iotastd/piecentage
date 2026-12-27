@@ -26,5 +26,6 @@ export interface NavbarProps {
   children: React.ReactNode;
   centered?: boolean;
   ariaLabel?: string;
+  className?: string;
   role?: "tablist";
 }

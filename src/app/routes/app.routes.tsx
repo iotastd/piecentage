@@ -9,7 +9,7 @@ import {
   LandingPage,
   InboxPage,
   UserProfileViewPage,
-  UserEditPage,
+  UserProfileEditPage,
   UserProfileLayout,
   RoomLayout,
   RoomHostPage,
@@ -126,7 +126,7 @@ export const appRoutes: RouteObject[] = [
 
           {
             path: "edit",
-            element: <UserEditPage />,
+            element: <UserProfileEditPage />,
           },
           {
             path: "friends",

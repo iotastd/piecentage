@@ -1,0 +1,114 @@
+:root {
+  --size-swatch: 2rem;
+  --size-container: 14rem;
+}
+
+.container {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+
+  width: var(--size-container);
+  height: var(--size-container);
+}
+
+.swatch {
+  --translate-y: -5em;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--size-swatch);
+  height: var(--size-swatch);
+
+  border: var(--size-border-thickness) solid var(--color-surface-reduced);
+  border-radius: 50%;
+  cursor: pointer;
+
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--translate-y));
+
+  scale: 1;
+  transition: all var(--time-delay-all);
+
+  animation: swatch-enter 600ms ease-out backwards;
+  animation-delay: var(--delay);
+
+  > .icon {
+    fill: var(--color-text-icon);
+    font-size: 1.4rem;
+  }
+}
+.icons > .swatch {
+  --translate-y: 10em;
+}
+.swatch:has(.icon) {
+  width: fit-content;
+  height: fit-content;
+  background: var(--color-surface);
+  padding: 0.4em;
+}
+.swatch.active {
+  border-color: var(--color-text-label);
+}
+.swatch:has(.icon).active {
+  background: var(--color-text-label);
+
+  > .icon {
+    fill: var(--color-background);
+  }
+}
+.swatch:hover {
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--translate-y)) scale(1.2);
+}
+
+@keyframes swatch-enter {
+  from {
+    transform: translate(-50%, -50%) rotate(calc(var(--angle) - 180deg)) translateY(0);
+    scale: 0.2;
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--translate-y));
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+/* Field */
+
+.field {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+.input {
+  text-align: center;
+  font-size: 2rem;
+  outline: none;
+  border-bottom: var(--size-border-thickness) solid var(--color-text-icon);
+}
+.input:focus {
+  border-color: var(--color-brand-primary);
+}
+.summary {
+  font-size: 0.8rem;
+  color: var(--color-text-summary);
+}
+
+/* Action button */
+.action {
+  position: absolute;
+  bottom: 2em;
+}

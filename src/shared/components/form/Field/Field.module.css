@@ -9,7 +9,7 @@
   font-size: 0.85rem;
 }
 .error {
-  color: var(--color-error-raised);
+  color: var(--color-status-error-raised);
   font-size: 0.85rem;
 }
 .field {
@@ -27,13 +27,13 @@
   transition: var(--time-delay-all) all;
 }
 .input:hover {
-  border-color: var(--color-accent-reduced);
+  border-color: var(--color-brand-accent-reduced);
 }
 .input[aria-invalid="true"] {
-  border-color: var(--color-error);
+  border-color: var(--color-status-error);
 }
 .input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-brand-primary);
 }
 
 /* Variants */

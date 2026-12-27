@@ -18,7 +18,7 @@
   font-size: 1.2rem;
 }
 .slot[data-active="true"] {
-  border-color: var(--color-primary);
+  border-color: var(--color-brand-primary);
 }
 .slot:first-of-type {
   border-radius: var(--size-border-radius) 0 0 var(--size-border-radius);

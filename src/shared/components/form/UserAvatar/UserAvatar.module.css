@@ -1,9 +1,13 @@
 .avatar {
+  z-index: 1;
+
   grid-area: avatar;
   display: flex;
 
   align-items: center;
   justify-content: center;
+
+  container-type: size;
 
   height: 100%;
   aspect-ratio: 1 / 1;
@@ -16,6 +20,6 @@
 
   > .icon {
     fill: var(--avatar-icon, var(--color-text-icon));
-    font-size: 1.5em;
+    font-size: min(60cqw, 80cqh);
   }
 }

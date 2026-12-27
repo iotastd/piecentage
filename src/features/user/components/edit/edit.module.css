@@ -37,6 +37,6 @@
   overflow-wrap: anywhere;
 }
 .error {
-  color: var(--color-error-raised);
+  color: var(--color-status-error-raised);
   font-size: 0.9rem;
 }

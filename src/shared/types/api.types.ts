@@ -1,3 +1,24 @@
+import type { IconType } from "react-icons";
+import {
+  MdPerson,
+  MdStar,
+  MdPets,
+  MdBugReport,
+  MdFavorite,
+  MdBolt,
+  MdLocalFireDepartment,
+  MdEmojiEmotions,
+  MdRocketLaunch,
+  MdSportsEsports,
+  MdMood,
+  MdDiamond,
+  MdMusicNote,
+  MdFlashOn,
+  MdDarkMode,
+  MdWbSunny,
+  MdFace,
+  MdAutoAwesome,
+} from "react-icons/md";
 import { z } from "zod";
 
 const iso = z.string();
@@ -28,6 +49,7 @@ export const playerSchema = z.object({
   displayName: z.string(),
   avatarColor: z.number(),
   isGuest: z.boolean(),
+  username: z.string(),
 });
 
 export const publicProfileSchema = z.object({
@@ -260,3 +282,72 @@ export interface UserProfileData {
   createdAt: string;
   stats: UserProfileStats | null;
 }
+
+export type HexCode = `#${string}`;
+export type CSSVariable = `--${string}`;
+export type ColorType = HexCode;
+export interface ProfileColorObject {
+  label: string;
+  color: ColorType;
+}
+export interface ProfileIconObject {
+  label: string;
+  Component: IconType;
+}
+export const profileColorOptions: ProfileColorObject[] = [
+  {
+    label: "default",
+    color: "#999999",
+  },
+  {
+    label: "red",
+    color: "#af1c1c",
+  },
+  {
+    label: "blue",
+    color: "#2563eb",
+  },
+  {
+    label: "green",
+    color: "#16a34a",
+  },
+  {
+    label: "yellow",
+    color: "#eab308",
+  },
+  {
+    label: "orange",
+    color: "#ea580c",
+  },
+  {
+    label: "pink",
+    color: "#db2777",
+  },
+  {
+    label: "purple",
+    color: "#6a0dad",
+  },
+];
+export const profileIconOptions: ProfileIconObject[] = [
+  { label: "default", Component: MdPerson },
+  { label: "star", Component: MdStar },
+  { label: "paw", Component: MdPets },
+  { label: "bug", Component: MdBugReport },
+  { label: "heart", Component: MdFavorite },
+  { label: "bolt", Component: MdBolt },
+  { label: "fire", Component: MdLocalFireDepartment },
+  { label: "happy", Component: MdEmojiEmotions },
+  { label: "rocket", Component: MdRocketLaunch },
+  { label: "gaming", Component: MdSportsEsports },
+  { label: "mood", Component: MdMood },
+  { label: "diamond", Component: MdDiamond },
+  { label: "music", Component: MdMusicNote },
+  { label: "flash", Component: MdFlashOn },
+  { label: "moon", Component: MdDarkMode },
+  { label: "sun", Component: MdWbSunny },
+  { label: "face", Component: MdFace },
+  { label: "sparkles", Component: MdAutoAwesome },
+];
+export const getIconFromLabel = (label: string) => {
+  return profileIconOptions.find((option) => option.label === label)?.Component ?? MdPerson;
+};

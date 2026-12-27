@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { PageHeader } from "@components";
-import { ModeCard } from "./components";
+import { ModeCard, SocialFooter } from "./components";
 
 export function LandingPage() {
   useEffect(() => {
@@ -39,6 +39,7 @@ export function LandingPage() {
           premiumOnly
         />
       </section>
+      <SocialFooter />
     </main>
   );
 }

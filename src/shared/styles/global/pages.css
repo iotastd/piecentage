@@ -28,6 +28,8 @@
 
 /* All pages */
 .page {
+  position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,6 +48,10 @@
 
   row-gap: 1em;
   padding-inline: 1em;
+}
+
+#page-landing {
+  padding-bottom: 5em;
 }
 
 #page-game {
@@ -75,6 +81,14 @@
 #page-room-lobby {
   max-width: 500px;
   margin-inline: auto;
+}
+#page-user-profile-edit {
+  justify-content: center;
+  gap: 1em;
+
+  > .avatar {
+    height: 6em;
+  }
 }
 
 #section-host-options {

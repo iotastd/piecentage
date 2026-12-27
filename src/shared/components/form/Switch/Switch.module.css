@@ -31,8 +31,8 @@
 }
 
 .root[data-checked] {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  background-color: var(--color-brand-accent);
+  border-color: var(--color-brand-accent);
 }
 
 .root[data-disabled] {

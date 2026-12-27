@@ -2,17 +2,18 @@ import { cx } from "@utils";
 import styles from "./navigations.module.css";
 import type { NavbarProps } from "./navigations.types";
 
-export function Navbar({ children, centered = false, ariaLabel, role }: NavbarProps) {
-  const className = cx(
+export function Navbar({ children, centered = false, ariaLabel, role, className }: NavbarProps) {
+  const navbarClassName = cx(
     styles.navbar,
     centered && styles.centered,
     role === "tablist" && styles.tablist,
+    className,
   );
 
   if (role === "tablist") {
     return (
       <div
-        className={className}
+        className={navbarClassName}
         role="tablist"
         aria-label={ariaLabel}
       >
@@ -23,7 +24,7 @@ export function Navbar({ children, centered = false, ariaLabel, role }: NavbarPr
 
   return (
     <nav
-      className={className}
+      className={navbarClassName}
       aria-label={ariaLabel}
     >
       {children}

@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import type { IconType } from "react-icons";
 
-export type ButtonVariants = "primary" | "solid" | "solid-raised";
+export type ButtonVariants = "primary" | "solid" | "solid-raised" | "text";
 export type ButtonShape = "round" | "circle" | "play";
 
 export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
@@ -12,4 +12,5 @@ export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   shape?: ButtonShape;
   ariaLabel?: string;
   path?: string;
+  iconPosition?: "left" | "right";
 }

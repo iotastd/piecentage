@@ -102,6 +102,7 @@ export function useOnlineSession(code: string): RoundSession {
           : "over";
   const total = state?.room.totalRounds ?? 0;
   const pending = useRef(false);
+  const expiredRef = useRef<number | null>(null);
 
   return {
     phase,
@@ -127,7 +128,8 @@ export function useOnlineSession(code: string): RoundSession {
     },
     next: () => undefined,
     expire: () => {
-      if (round && phase === "answering") {
+      if (round && phase === "answering" && expiredRef.current !== round.index) {
+        expiredRef.current = round.index;
         toast.info("Time's up! Moving on");
         setExpired(round.index);
       }

@@ -1,7 +1,10 @@
+import type { ColorType } from "@types";
+import type { IconType } from "react-icons";
+
 export interface UserAvatarProps {
   avatarUrl?: string;
-  // 1 to 8: which of the palette colours the person picked
-  color?: number;
+  color?: ColorType;
   name?: string;
   className?: string;
+  IconComponent?: IconType;
 }

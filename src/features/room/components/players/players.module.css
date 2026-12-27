@@ -38,7 +38,7 @@
   > .summary {
     font-size: 0.7em;
     padding: 0.2em 0.6em;
-    background: var(--color-accent-reduced);
+    background: var(--color-brand-accent-reduced);
     border-radius: var(--size-border-radius);
   }
 }

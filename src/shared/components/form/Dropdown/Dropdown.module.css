@@ -36,7 +36,7 @@
   user-select: none;
 }
 .item.danger {
-  color: var(--color-error);
+  color: var(--color-status-error);
 }
 
 /* States */
@@ -45,8 +45,8 @@
   color: var(--color-text-label);
 }
 .item.danger[data-highlighted] {
-  background: var(--color-error-reduced);
-  color: var(--color-error-raised);
+  background: var(--color-status-error-reduced);
+  color: var(--color-status-error-raised);
 }
 
 .item[data-disabled] {

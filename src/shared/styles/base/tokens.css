@@ -10,18 +10,49 @@
   --color-surface-raised: hsl(0, 0%, 12%);
   --color-surface-overlay: hsl(0, 0%, 18%);
 
-  --color-primary-hue: 60;
-  --color-primary-saturation: 25%;
+  --color-brand-primary-hue: 60;
+  --color-brand-primary-saturation: 25%;
 
-  --color-primary: hsl(var(--color-primary-hue), var(--color-primary-saturation), 35%);
-  --color-primary-raised: hsl(var(--color-primary-hue), var(--color-primary-saturation), 40%);
+  --color-brand-primary: hsl(
+    var(--color-brand-primary-hue),
+    var(--color-brand-primary-saturation),
+    35%
+  );
+  --color-brand-primary-raised: hsl(
+    var(--color-brand-primary-hue),
+    var(--color-brand-primary-saturation),
+    40%
+  );
 
-  --color-accent: hsl(var(--color-primary-hue), var(--color-primary-saturation), 30%);
-  --color-accent-reduced: hsl(var(--color-primary-hue), var(--color-primary-saturation), 12%);
+  --color-brand-accent: hsl(
+    var(--color-brand-primary-hue),
+    var(--color-brand-primary-saturation),
+    30%
+  );
+  --color-brand-accent-reduced: hsl(
+    var(--color-brand-primary-hue),
+    var(--color-brand-primary-saturation),
+    12%
+  );
 
-  --color-error: hsl(0, 64%, 47%);
-  --color-error-reduced: hsl(0, 64%, 47%, 0.1);
-  --color-error-raised: hsl(0, 64%, 62%);
+  --color-status-error-hue: 0;
+  --color-status-error-saturation: 64%;
+  --color-status-error: hsl(
+    var(--color-status-error-hue),
+    var(--color-status-error-saturation),
+    47%
+  );
+  --color-status-error-reduced: hsl(
+    var(--color-status-error-hue),
+    var(--color-status-error-saturation),
+    47%,
+    0.1
+  );
+  --color-status-error-raised: hsl(
+    var(--color-status-error-hue),
+    var(--color-status-error-saturation),
+    62%
+  );
 
   --color-text-label: hsl(0, 0%, 100%);
   --color-text-summary: hsl(0, 0%, 80%);

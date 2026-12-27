@@ -1,14 +1,18 @@
 import type { CSSProperties } from "react";
-
 import { MdPerson } from "react-icons/md";
-
-import styles from "./UserAvatar.module.css";
-
-import type { UserAvatarProps } from "./UserAvatar.types";
 
 import { cx } from "@utils";
 
-export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvatarProps) {
+import styles from "./UserAvatar.module.css";
+import type { UserAvatarProps } from "./UserAvatar.types";
+
+export function UserAvatar({
+  avatarUrl,
+  color,
+  name,
+  IconComponent,
+  className = "",
+}: UserAvatarProps) {
   if (avatarUrl) {
     return (
       <img
@@ -22,26 +26,29 @@ export function UserAvatar({ avatarUrl, color, name, className = "" }: UserAvata
   return (
     <div
       className={cx(styles.avatar, className)}
-
       role={name ? "img" : undefined}
-
       aria-label={name}
-
       title={name}
-
       style={
         color
           ? ({
-              background: `var(--slice-${((color - 1) % 8) + 1})`,
+              background: color,
               "--avatar-icon": "var(--color-background)",
             } as CSSProperties)
           : undefined
       }
     >
-      <MdPerson
-        className={styles.icon}
-        aria-hidden="true"
-      />
+      {IconComponent ? (
+        <IconComponent
+          className={styles.icon}
+          aria-hidden="true"
+        />
+      ) : (
+        <MdPerson
+          className={styles.icon}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 }

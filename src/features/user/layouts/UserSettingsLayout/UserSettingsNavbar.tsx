@@ -13,7 +13,7 @@ export function UserSettingsNavbar() {
     <Navbar role="tablist">
       <Navigator
         lead
-        to={previousRoute !== "/" || `/user/${userId}` ? "/" : previousRoute}
+        to={previousRoute !== "/" || `/user/${userId}` ? `/user/${userId}` : previousRoute}
         icons={[MdNavigateBefore]}
         title="Save and exit"
         forceInactive

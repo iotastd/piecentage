@@ -15,14 +15,14 @@
   border: var(--size-border-thickness) dashed transparent;
   border-radius: var(--size-border-radius);
   background: var(--color-surface);
-  outline: none;
+  outline: 2px solid transparent;
 
   padding: 1em;
   transition: var(--time-delay-all) all;
 }
 /* Variants */
 .card.primary {
-  border-color: var(--color-accent);
+  border-color: var(--color-brand-accent);
 }
 
 /* Children */
@@ -52,7 +52,7 @@
   opacity: 0.6;
 }
 .card:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline-color: var(--color-brand-primary);
   outline-offset: 2px;
 }
 @media (min-width: 400px) {
@@ -63,7 +63,7 @@
       background: var(--color-surface-raised);
     }
     &.primary {
-      background: var(--color-accent);
+      background: var(--color-brand-accent);
     }
   }
 }

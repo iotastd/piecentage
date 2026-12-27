@@ -17,12 +17,12 @@
   width: 100%;
   height: 40px;
   gap: 0.6em;
-  background: var(--color-primary);
+  background: var(--color-brand-primary);
   border-radius: var(--size-border-radius);
 }
 
 .action:hover {
-  background: var(--color-primary-raised);
+  background: var(--color-brand-primary-raised);
 }
 
 @container (width < 400px) {

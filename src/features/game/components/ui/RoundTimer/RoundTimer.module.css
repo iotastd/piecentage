@@ -17,5 +17,5 @@
   font-variant-numeric: tabular-nums;
 }
 .low .number {
-  color: var(--color-error-raised);
+  color: var(--color-status-error-raised);
 }

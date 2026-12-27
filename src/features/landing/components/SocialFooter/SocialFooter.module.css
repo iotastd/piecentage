@@ -1,0 +1,62 @@
+.footer {
+  position: absolute;
+  bottom: 2em;
+  left: 50%;
+  translate: -50% 0;
+
+  display: flex;
+  gap: 0.4rem;
+}
+.link {
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  outline: none;
+  border-radius: var(--size-border-radius);
+  padding: 0.6em;
+
+  transition: var(--time-delay-all) all;
+}
+.icon {
+  fill: var(--color-text-icon);
+  font-size: 1.2rem;
+}
+
+.link:is(:hover, :focus-visible) {
+  background: var(--color-surface);
+}
+
+/* How to play page */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: 1rem;
+}
+.summary {
+  font-size: 0.95rem;
+  color: var(--color-text-summary);
+}
+
+.mode {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.modeTitle {
+  font-weight: 600;
+}

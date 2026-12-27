@@ -34,17 +34,15 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
       <UserAvatar
         className={styles.avatar}
         color={player.avatarColor}
-        name={player.displayName}
+        name={player.username}
       />
 
       <h2 className={styles.header}>
         <span className={styles.label}>{player.displayName}</span>
-
         {isMe && <span className={styles.summary}>You</span>}
-
         {entry.isHost && <span className={styles.summary}>Host</span>}
       </h2>
-      <span className={styles.summary}>@{player.id}</span>
+      <span className={styles.summary}>@{player.displayName}</span>
 
       {!isMe && (
         <Dropdown>
@@ -62,16 +60,13 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
               </button>
             }
           />
-
           <DropdownContent>
             <DropdownItem onClick={() => window.open(`/user/${player.id}`, "_blank", "noopener")}>
               View profile
             </DropdownItem>
-
             {canManage && (
               <>
                 <DropdownSeparator />
-
                 <DropdownDangerItem onClick={() => setAsking(true)}>Kick</DropdownDangerItem>
               </>
             )}
@@ -81,20 +76,13 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
 
       <ConfirmDialog
         open={asking}
-
         onOpenChange={setAsking}
-
         title={`Remove ${player.displayName}?`}
-
         description="They will be taken out of the room and can't join it again."
-
         confirmLabel="Remove"
-
         danger
-
         onConfirm={() => {
           setAsking(false);
-
           onKick(player.id);
         }}
       />

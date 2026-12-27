@@ -14,9 +14,13 @@ import { useParams } from "react-router";
 
 interface UserProfileActionsSectionProps {
   ownProfile: boolean;
+  isGuest: boolean;
 }
 
-export function UserProfileActionsSection({ ownProfile }: UserProfileActionsSectionProps) {
+export function UserProfileActionsSection({
+  ownProfile,
+  isGuest = true,
+}: UserProfileActionsSectionProps) {
   const { userId } = useParams();
 
   return (
@@ -32,20 +36,27 @@ export function UserProfileActionsSection({ ownProfile }: UserProfileActionsSect
         />
       ) : (
         <>
-          <Button
-            label="Add friend"
-            variant="primary"
-            className={cx(styles.action, styles.add)}
-          />
-          <MoreButton />
+          {isGuest ?? (
+            <Button
+              label="Add friend"
+              variant="primary"
+              className={cx(styles.action, styles.add)}
+            />
+          )}
+          <MoreButton expanded={isGuest} />
         </>
       )}
     </section>
   );
 }
 
-function MoreButton() {
-  return (
+function MoreButton({ expanded }: { expanded: boolean }) {
+  return expanded ? (
+    <>
+      <Button label="Report" />
+      <Button label="Block" />
+    </>
+  ) : (
     <Dropdown>
       <DropdownTrigger
         render={
@@ -56,10 +67,8 @@ function MoreButton() {
         }
       />
       <DropdownContent>
-        <DropdownItem>Accept friend</DropdownItem>
-        <DropdownItem>Remove friend</DropdownItem>
+        <DropdownItem>Report user</DropdownItem>
         <DropdownSeparator />
-        <DropdownDangerItem>Report user</DropdownDangerItem>
         <DropdownDangerItem>Block user</DropdownDangerItem>
       </DropdownContent>
     </Dropdown>

@@ -50,7 +50,7 @@
   cursor: pointer;
 }
 .navigator:focus-visible > .body {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-brand-primary);
   outline-offset: 2px;
 }
 .navigator.lead {
@@ -79,14 +79,14 @@
   pointer-events: none;
 
   > .body {
-    background: var(--color-accent-reduced);
+    background: var(--color-brand-accent-reduced);
 
     > .label {
-      color: var(--color-primary-raised);
+      color: var(--color-brand-primary-raised);
     }
     > :is(.icon, svg) {
-      fill: var(--color-primary-raised);
-      color: var(--color-primary-raised);
+      fill: var(--color-brand-primary-raised);
+      color: var(--color-brand-primary-raised);
     }
     > .icon.inactive {
       display: none;
@@ -111,7 +111,7 @@
   .navigator.active > .body {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    border-bottom-color: var(--color-primary);
+    border-bottom-color: var(--color-brand-primary);
 
     background: transparent;
   }

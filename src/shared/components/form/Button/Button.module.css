@@ -26,11 +26,14 @@
 .button:active {
   scale: 0.98;
 }
+.button.text {
+  background: none;
+}
 .button.primary {
-  background: var(--color-primary);
+  background: var(--color-brand-primary);
 
   > .label {
-    font-weight: bold;
+    color: var(--color-text-primary);
   }
   > .icon {
     fill: var(--color-text-label);
@@ -69,7 +72,7 @@
 
 @media (min-width: 400px) {
   .button.primary:is(:hover, :focus-visible) {
-    background: var(--color-primary-raised);
+    background: var(--color-brand-primary-raised);
   }
   .button:not(.primary, .active, :disabled):is(:hover, :focus-visible) {
     background: var(--color-surface-raised);

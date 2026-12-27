@@ -63,10 +63,10 @@
 }
 .field.danger {
   .label {
-    color: var(--color-error);
+    color: var(--color-status-error);
   }
   .icon {
-    fill: var(--color-error);
+    fill: var(--color-status-error);
   }
 }
 .big {
@@ -78,7 +78,7 @@
     background: var(--color-surface);
   }
   .field.danger:hover {
-    background: var(--color-error-reduced);
+    background: var(--color-status-error-reduced);
   }
 }
 @media (min-width: 600px) {
