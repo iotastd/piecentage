@@ -40,7 +40,9 @@ export function RoundView({ session }: RoundViewProps) {
         : "Continue"
     : waiting
       ? "Waiting for others.."
-      : "Lock it in";
+      : session.expired
+        ? "Time's up"
+        : "Lock it in";
   const buttonClassName: ButtonStates = reviewing
     ? session.countdown !== null
       ? "waiting-for-round"
@@ -51,7 +53,8 @@ export function RoundView({ session }: RoundViewProps) {
       ? "waiting-for-others"
       : "submit-guess";
 
-  const disabled = session.submitting || waiting || (reviewing && session.countdown !== null);
+  const locked = !reviewing && (waiting || session.expired);
+  const disabled = session.submitting || locked || (reviewing && session.countdown !== null);
 
   return (
     <>
@@ -60,8 +63,8 @@ export function RoundView({ session }: RoundViewProps) {
         labels={labels}
         values={target}
         locks={locks}
-        lockMode={lockMode && !reviewing && !waiting}
-        editable={!reviewing && !waiting}
+        lockMode={lockMode && !reviewing && !locked}
+        editable={!reviewing && !locked}
         animate={reviewing}
         onChange={setValues}
         onToggleLock={(index) =>

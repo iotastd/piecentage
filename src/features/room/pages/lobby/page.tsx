@@ -5,7 +5,13 @@ import { Button, PageHeader, toast } from "@components";
 import { ApiClientError } from "@services";
 import { copyText } from "@utils";
 import { PlayerList } from "@features/room/components/players/PlayerList";
-import { useJoinRoom, useKick, useRoomState, useStartRoom } from "@features/room/hooks";
+import {
+  useJoinRoom,
+  useKick,
+  useRoomState,
+  useTransferHost,
+  useStartRoom,
+} from "@features/room/hooks";
 import { isRoomCode, normalizeCode, roomPath } from "@features/room/utils";
 
 export function RoomLobbyPage() {
@@ -17,6 +23,7 @@ export function RoomLobbyPage() {
   const join = useJoinRoom();
   const start = useStartRoom(code);
   const kick = useKick(code);
+  const transferHost = useTransferHost(code);
   const tried = useRef(false);
   const state = room.data;
 
@@ -24,11 +31,28 @@ export function RoomLobbyPage() {
   const notIn = room.error instanceof ApiClientError && room.error.code === "NOT_MEMBER";
   const missing = !valid || (room.error instanceof ApiClientError && room.error.status === 404);
 
+  // Only an arrival joins. Someone who was in and no longer is (left, removed) is never put back.
+  const wasMember = !!state && !room.error && room.isFetchedAfterMount;
+
   useEffect(() => {
-    if (notIn && !tried.current) {
+    if (wasMember) {
       tried.current = true;
-      join.mutate(code, { onError: () => navigate("/room/join", { replace: true }) });
     }
+  }, [wasMember]);
+
+  useEffect(() => {
+    if (!notIn) {
+      return;
+    }
+    if (tried.current) {
+      if (!join.isPending) {
+        navigate("/room/join", { replace: true });
+      }
+      return;
+    }
+
+    tried.current = true;
+    join.mutate(code, { onError: () => navigate("/room/join", { replace: true }) });
   }, [notIn, code, join, navigate]);
 
   useEffect(() => {
@@ -79,6 +103,7 @@ export function RoomLobbyPage() {
         meId={me.userId}
         canManage={me.isHost}
         onKick={(userId) => kick.mutate(userId)}
+        onMakeHost={(userId) => transferHost.mutate(userId)}
       />
       <div className="container-x center">
         <Button

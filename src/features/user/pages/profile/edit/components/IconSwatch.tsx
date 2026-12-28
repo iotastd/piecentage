@@ -6,14 +6,18 @@ import type { IconType } from "react-icons";
 
 interface IconSwatchProps {
   Icon: IconType;
+  label: string;
   angle: number;
   delay: number;
   active: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
-export function IconSwatch({ Icon, angle, delay, active, onClick }: IconSwatchProps) {
+export function IconSwatch({ Icon, label, angle, delay, active, onClick }: IconSwatchProps) {
   return (
     <button
+      type="button"
+      aria-label={`Icon ${label}`}
+      aria-pressed={active}
       className={cx(styles.swatch, active && styles.active)}
       onClick={onClick}
       style={

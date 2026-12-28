@@ -39,6 +39,7 @@ export * from "./notification/ConfirmDialog/ConfirmDialog.types";
 export * from "./notification/Modal/Modal";
 export * from "./notification/Modal/Modal.types";
 export * from "./notification/Toaster/Toaster";
+export * from "./notification/Toaster/toast";
 
 export * from "./form/InputOTP/InputOTP";
 export * from "./form/InputOTP/InputOTP.types";

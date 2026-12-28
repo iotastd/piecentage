@@ -3,13 +3,20 @@ import { useEffect, useState } from "react";
 import { Navigate, useParams } from "react-router";
 import { UserAvatar } from "@components";
 import { ActionButton, ColorContainer, DisplayNameField, IconContainer } from "./components";
-import { getIconFromLabel, profileColorOptions, profileIconOptions, type ColorType } from "@types";
+import { avatarProps } from "@types";
+import { messageOf, useUpdateProfile } from "@features/user/hooks";
 
 export function UserProfileEditPage() {
   const { userId = "" } = useParams();
   const { user } = useAuth();
-  const [avatarColor, setAvatarColor] = useState<ColorType>(profileColorOptions[0].color);
-  const [iconLabel, setIconLabel] = useState(profileIconOptions[0].label);
+  const [displayName, setDisplayName] = useState(user.displayName);
+  const [avatarColor, setAvatarColor] = useState(user.avatarColor);
+  const [iconLabel, setIconLabel] = useState(user.avatarIcon);
+  const update = useUpdateProfile();
+  const unchanged =
+    displayName.trim() === user.displayName &&
+    avatarColor === user.avatarColor &&
+    iconLabel === user.avatarIcon;
 
   useEffect(() => {
     document.title = "Piecentage - Edit profile";
@@ -30,11 +37,13 @@ export function UserProfileEditPage() {
       id="page-user-profile-edit"
       className="page"
     >
-      <DisplayNameField />
+      <DisplayNameField
+        value={displayName}
+        onChange={setDisplayName}
+      />
       <UserAvatar
         className="avatar"
-        color={avatarColor}
-        IconComponent={getIconFromLabel(iconLabel)}
+        {...avatarProps({ avatarColor, avatarIcon: iconLabel })}
       />
       <IconContainer
         label={iconLabel}
@@ -44,7 +53,24 @@ export function UserProfileEditPage() {
         color={avatarColor}
         setColor={setAvatarColor}
       />
-      <ActionButton />
+      {update.error && (
+        <p
+          className="text-summary"
+          role="alert"
+        >
+          {messageOf(update.error)}
+        </p>
+      )}
+      <ActionButton
+        disabled={unchanged || !displayName.trim() || update.isPending}
+        onClick={() =>
+          update.mutate({
+            displayName: displayName.trim(),
+            avatarColor,
+            avatarIcon: iconLabel,
+          })
+        }
+      />
     </main>
   );
 }

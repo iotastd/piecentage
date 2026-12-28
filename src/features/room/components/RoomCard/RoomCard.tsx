@@ -15,6 +15,7 @@ export function RoomCard({ room, joining, onJoin }: RoomCardProps) {
           users={room.players.map((player) => ({
             id: player.id,
             avatarColor: player.avatarColor,
+            avatarIcon: player.avatarIcon,
             name: player.displayName,
           }))}
           max={4}

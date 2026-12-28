@@ -3,14 +3,14 @@ import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { Button, ConfirmDialog, Field, Modal, toast } from "@components";
 import type { ApiUser } from "@types";
-import { useLogout } from "@features/auth/hooks";
+import { useEndSession } from "@features/auth/hooks";
 import { userApi } from "@features/user/api";
 import { messageOf } from "@features/user/hooks";
 import styles from "./edit.module.css";
 
 export function DataControls({ user }: { user: ApiUser }) {
   const navigate = useNavigate();
-  const logout = useLogout();
+  const endSession = useEndSession();
   const [asking, setAsking] = useState(false);
   const [password, setPassword] = useState("");
 
@@ -35,9 +35,8 @@ export function DataControls({ user }: { user: ApiUser }) {
     onSuccess: () => {
       setAsking(false);
       toast.success("Your account was deleted");
-      logout.reset();
       navigate("/", { replace: true });
-      window.location.reload();
+      endSession();
     },
   });
 

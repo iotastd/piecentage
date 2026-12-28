@@ -1,8 +1,7 @@
 import type { DefaultProviderProps } from "@types";
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
 import { useLocation } from "react-router";
-
-const Context = createContext<string | null>(null);
+import { PreviousRouteContext } from "./previousRoute.context";
 
 export function PreviousRouteProvider({ children }: DefaultProviderProps) {
   const { pathname } = useLocation();
@@ -12,7 +11,7 @@ export function PreviousRouteProvider({ children }: DefaultProviderProps) {
     setRoute({ current: pathname, previous: route.current });
   }
 
-  return <Context.Provider value={route.previous}>{children}</Context.Provider>;
+  return (
+    <PreviousRouteContext.Provider value={route.previous}>{children}</PreviousRouteContext.Provider>
+  );
 }
-
-export const usePreviousRoute = () => useContext(Context);

@@ -12,11 +12,14 @@ import { layoutLabels } from "./PieChart.labels";
 import type { PieChartProps } from "./PieChart.types";
 import styles from "./PieChart.module.css";
 
+// Out of 1000: arrows reach every position, Page keys move quickly
 const KEY_STEPS: Record<string, number> = {
-  ArrowRight: 5,
-  ArrowUp: 5,
-  ArrowLeft: -5,
-  ArrowDown: -5,
+  ArrowRight: 1,
+  ArrowUp: 1,
+  ArrowLeft: -1,
+  ArrowDown: -1,
+  PageUp: 25,
+  PageDown: -25,
 };
 
 function pointerAngle(e: PointerEvent<SVGSVGElement>) {
@@ -93,7 +96,8 @@ export function PieChart({
   function handlePointerMove(e: PointerEvent<SVGSVGElement>) {
     const state = drag.current;
 
-    if (!state || state.pointerId !== e.pointerId) {
+    // A drag that is still going when the chart stops being editable changes nothing more
+    if (!editable || !state || state.pointerId !== e.pointerId) {
       return;
     }
 

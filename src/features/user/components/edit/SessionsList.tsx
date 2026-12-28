@@ -2,12 +2,12 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, ConfirmDialog, toast } from "@components";
 import { authApi } from "@features/auth/api";
-import { useLogout } from "@features/auth/hooks";
+import { useEndSession } from "@features/auth/hooks";
 import styles from "./edit.module.css";
 
 export function SessionsList() {
   const client = useQueryClient();
-  const logout = useLogout();
+  const endSession = useEndSession();
   const [asking, setAsking] = useState(false);
   const sessions = useQuery({ queryKey: ["sessions"], queryFn: authApi.sessions });
   const revoke = useMutation({
@@ -17,7 +17,7 @@ export function SessionsList() {
   });
   const everywhere = useMutation({
     mutationFn: authApi.logoutAll,
-    onSettled: () => logout.reset(),
+    onError: () => toast.error("Could not sign out everywhere"),
   });
 
   return (
@@ -69,7 +69,7 @@ export function SessionsList() {
           everywhere.mutate(undefined, {
             onSuccess: () => {
               setAsking(false);
-              void logout.mutateAsync();
+              endSession();
             },
           })
         }

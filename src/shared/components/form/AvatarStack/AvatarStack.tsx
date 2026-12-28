@@ -1,5 +1,6 @@
 import { UserAvatar } from "@components";
 import { cx } from "@utils";
+import { avatarProps } from "@types";
 
 import styles from "./AvatarStack.module.css";
 import type { AvatarStackProps } from "./AvatarStack.type";
@@ -16,8 +17,7 @@ export function AvatarStack({ users, max = 4, size = "2.5rem", className = "" }:
       {visible.map((user) => (
         <UserAvatar
           key={user.id}
-          avatarUrl={user.avatarUrl}
-          color={user.avatarColor}
+          {...avatarProps(user)}
           name={user.name}
           className={styles.item}
         />

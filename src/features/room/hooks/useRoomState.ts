@@ -1,20 +1,25 @@
 import { useEffect } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useIsMutating, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiBase } from "@services";
 import type { RoomState } from "@types";
 import { roomApi } from "../api";
 
 export const roomKey = (code: string) => ["room", code] as const;
+export const leaveRoomKey = ["leave-room"] as const;
 
 // The room as the server sees it. A live connection says "something changed" and the room is then
 // asked for again, so every detail still comes through the normal, permission-checked request.
 export function useRoomState(code: string, enabled = true) {
   const client = useQueryClient();
 
+  // While leaving, the server saying "you're not in this room" is expected, not news to react to
+  const leaving = useIsMutating({ mutationKey: leaveRoomKey }) > 0;
+  const watching = enabled && !leaving;
+
   const query = useQuery({
     queryKey: roomKey(code),
     queryFn: ({ signal }) => roomApi.state(code, signal),
-    enabled,
+    enabled: watching,
     staleTime: 5_000,
     // If the live connection drops, the room is still checked now and then
     refetchInterval: 15_000,
@@ -23,7 +28,7 @@ export function useRoomState(code: string, enabled = true) {
   const member = query.isSuccess;
 
   useEffect(() => {
-    if (!enabled || !member) {
+    if (!watching || !member) {
       return;
     }
 
@@ -37,7 +42,7 @@ export function useRoomState(code: string, enabled = true) {
     });
 
     return () => source.close();
-  }, [code, enabled, member, client]);
+  }, [code, watching, member, client]);
 
   return query;
 }

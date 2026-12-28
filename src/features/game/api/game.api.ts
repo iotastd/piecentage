@@ -8,6 +8,7 @@ export const gameApi = {
   startDaily: () => api.post("/game/daily", gameStateSchema),
   startSolo: () => api.post("/game/solo", gameStateSchema),
   current: (mode: "daily" | "solo") => api.get(`/game/current?mode=${mode}`, current),
+  next: (gameId: string) => api.post(`/game/${gameId}/next`, gameStateSchema),
   submit: (gameId: string, index: number, guess: number[]) =>
     api.post(`/game/${gameId}/rounds/${index}/submit`, submitResultSchema, { guess }),
   abandon: (gameId: string) => api.post(`/game/${gameId}/abandon`, gameStateSchema),

@@ -1,6 +1,11 @@
 import styles from "./components.module.css";
 
-export function DisplayNameField() {
+interface DisplayNameFieldProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+export function DisplayNameField({ value, onChange }: DisplayNameFieldProps) {
   return (
     <label
       htmlFor="displayName"
@@ -12,7 +17,9 @@ export function DisplayNameField() {
         name="displayName"
         id="displayName"
         className={styles.input}
-        value="Asmin Gautam"
+        maxLength={40}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
       />
     </label>
   );

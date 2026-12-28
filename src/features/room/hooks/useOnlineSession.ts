@@ -36,23 +36,56 @@ export function useOnlineSession(code: string): RoundSession {
   useEffect(() => {
     if (state?.room.status === "lobby") {
       navigate(roomPath(code, "lobby"), { replace: true });
-    } else if (state?.room.status === "finished" || state?.room.status === "closed") {
+    } else if (state?.room.status === "closed") {
+      toast.info("This room has closed");
+      navigate("/room/join", { replace: true });
+    } else if (state?.room.status === "finished") {
       navigate(roomPath(code, "result"), { replace: true });
     }
   }, [state?.room.status, code, navigate]);
 
   const round = state?.round ?? null;
-  const startsInMs = round && !round.started ? round.startsInMs - (now - room.dataUpdatedAt) : null;
+  const roundIndex = round?.index;
+  const waitingToStart = round?.started === false;
+  const startsInMs =
+    round && !round.started
+      ? Math.max(0, round.startsInMs - Math.max(0, now - room.dataUpdatedAt))
+      : null;
+  // The question arrives just before the shared start, and is shown exactly at it
+  const live = !!round && (round.started || (round.prompt !== "" && startsInMs === 0));
+
+  // Tell the server this screen is ready: the round starts as soon as everyone's is
+  useEffect(() => {
+    if (waitingToStart && roundIndex !== undefined) {
+      roomApi
+        .ready(code, roundIndex)
+        .then((next) => setRoomState(client, next))
+        // The server starts the round anyway after a short wait
+        .catch(() => undefined);
+    }
+  }, [waitingToStart, roundIndex, code, client]);
 
   // Counts down the pause between rounds
   useEffect(() => {
-    if (round?.started !== false) {
+    if (!waitingToStart) {
       return;
     }
 
-    const id = setInterval(() => setNow(Date.now()), 250);
+    const id = setInterval(() => setNow(Date.now()), 200);
     return () => clearInterval(id);
-  }, [round?.started, round?.index]);
+  }, [waitingToStart, roundIndex]);
+
+  // The countdown must not depend on a live event arriving: ask again when it ends
+  const { refetch, dataUpdatedAt, errorUpdatedAt } = room;
+
+  useEffect(() => {
+    if (!round || round.started) {
+      return;
+    }
+
+    const id = setTimeout(() => void refetch(), Math.max(500, round.startsInMs + 100));
+    return () => clearTimeout(id);
+  }, [round, refetch, dataUpdatedAt, errorUpdatedAt]);
 
   // When the clock runs out, keep asking until the server has closed the round
   useQuery({
@@ -78,7 +111,7 @@ export function useOnlineSession(code: string): RoundSession {
 
   // Looking at the answer: the round that just ended, while the next one waits to begin
   const reviewed =
-    round && !round.started
+    round && !live
       ? (state?.results.find((result) => result.index === round.index - 1) ?? null)
       : null;
   const mine = reviewed?.entries.find((entry) => entry.userId === state?.me.userId);
@@ -95,34 +128,35 @@ export function useOnlineSession(code: string): RoundSession {
     ? "loading"
     : review
       ? "reviewing"
-      : round?.started
+      : live
         ? "answering"
         : state.room.status === "playing"
           ? "loading"
           : "over";
   const total = state?.room.totalRounds ?? 0;
-  const pending = useRef(false);
   const expiredRef = useRef<number | null>(null);
 
   return {
     phase,
     mode: "online",
-    question: round?.started ? { prompt: round.prompt, labels: round.labels } : null,
+    question: live ? { prompt: round.prompt, labels: round.labels } : null,
     index: review ? round!.index - 1 : (round?.index ?? 0),
     total,
     timer:
-      round?.started && phase === "answering"
+      live && phase === "answering"
         ? { deadline: Date.parse(round.deadlineAt) - skew, limitMs: round.limitMs }
         : null,
     review,
-    countdown: startsInMs === null ? null : Math.max(0, startsInMs),
+    countdown: startsInMs,
+    expired: expired !== null && expired === round?.index,
     waiting: !!state?.me.answered && phase === "answering",
     submitting: submit.isPending,
     last: !!round && round.index >= total - 1,
     game: null,
     error: room.error ? messageOf(room.error) : null,
+    retry: () => void room.refetch(),
     submit: (guess) => {
-      if (round?.started && !submit.isPending && !pending.current) {
+      if (live && expired !== round.index && !submit.isPending) {
         submit.mutate({ index: round.index, guess });
       }
     },

@@ -74,6 +74,11 @@
   --size-blur-sm: 6px;
   --size-media-sm: 400px;
 
+  /* Stacking: the app is one isolated layer, so portalled overlays are always above it */
+  --layer-dropdown: 100;
+  --layer-backdrop: 200;
+  --layer-modal: 201;
+
   /* Timings */
   --time-delay-all: 100ms;
   --time-delay-page: 100ms;

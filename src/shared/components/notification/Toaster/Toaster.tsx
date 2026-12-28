@@ -5,6 +5,7 @@ export function Toaster() {
       theme="dark"
       position="bottom-right"
       duration={3500}
+      visibleToasts={3}
       toastOptions={{
         style: {
           background: "var(--color-surface-raised)",
@@ -16,4 +17,3 @@ export function Toaster() {
     />
   );
 }
-export { toast } from "sonner";

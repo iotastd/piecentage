@@ -24,6 +24,10 @@ export const roomApi = {
   start: (code: string) => api.post(`/rooms/${code}/start`, roomStateSchema),
   kick: (code: string, userId: string) =>
     api.delete(`/rooms/${code}/players/${userId}`, roomStateSchema),
+  transferHost: (code: string, userId: string) =>
+    api.post(`/rooms/${code}/players/${userId}/host`, roomStateSchema),
+  ready: (code: string, index: number) =>
+    api.post(`/rooms/${code}/rounds/${index}/ready`, roomStateSchema),
   submit: (code: string, index: number, guess: number[]) =>
     api.post(`/rooms/${code}/rounds/${index}/submit`, roomStateSchema, { guess }),
   result: (code: string) => api.get(`/rooms/${code}/result`, roomResultSchema),

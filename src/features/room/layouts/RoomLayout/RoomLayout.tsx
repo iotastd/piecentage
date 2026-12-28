@@ -14,12 +14,13 @@ export function RoomLayout() {
 
   // Someone already in a room goes straight back to it instead of starting another
   useEffect(() => {
-    if (mine.data) {
+    // Only a fresh answer counts: a cached one may be the room that was just left
+    if (mine.data && mine.isFetchedAfterMount) {
       navigate(roomPath(mine.data.code, mine.data.status === "playing" ? "play" : "lobby"), {
         replace: true,
       });
     }
-  }, [mine.data, navigate]);
+  }, [mine.data, mine.isFetchedAfterMount, navigate]);
 
   return (
     <>

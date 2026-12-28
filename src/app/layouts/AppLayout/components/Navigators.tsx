@@ -12,6 +12,7 @@ import {
 import { useAuth } from "@hooks";
 import { useLogout } from "@features/auth/hooks";
 import { useState } from "react";
+import { avatarIconFor } from "./avatarIcon";
 import { IoMdNotificationsOutline } from "react-icons/io";
 
 import {
@@ -55,7 +56,11 @@ export function AccountPageNavigator() {
       <DropdownTrigger
         render={
           <Navigator
-            icons={[MdOutlineAccountCircle, MdAccountCircle]}
+            icons={
+              user.isGuest
+                ? [MdOutlineAccountCircle, MdAccountCircle]
+                : [avatarIconFor(user), avatarIconFor(user)]
+            }
             ariaLabel="Account"
             title="Account"
             onClick={() => {}}

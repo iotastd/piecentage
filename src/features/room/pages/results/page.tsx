@@ -8,6 +8,7 @@ import { useRoomState } from "@features/room/hooks";
 import { isRoomCode, normalizeCode } from "@features/room/utils";
 import styles from "./results.module.css";
 import { cx } from "@utils";
+import { avatarProps } from "@types";
 import { FaCrown } from "react-icons/fa";
 
 export function RoomLobbyResultPage() {
@@ -40,7 +41,7 @@ export function RoomLobbyResultPage() {
     );
   }
 
-  const { ranking, rounds, winnerId } = result.data;
+  const { ranking, rounds, winnerId, endedEarly } = result.data;
   const names = new Map(ranking.map((entry) => [entry.player.id, entry.player.displayName]));
 
   return (
@@ -52,6 +53,14 @@ export function RoomLobbyResultPage() {
         className={styles.scroll}
         aria-label="Results"
       >
+        {endedEarly && (
+          <p
+            className="text-summary"
+            role="status"
+          >
+            The game ended early because there weren’t enough players left.
+          </p>
+        )}
         <Card
           title="Ranking"
           className={cx(styles.card, styles.container)}
@@ -76,7 +85,7 @@ export function RoomLobbyResultPage() {
                 )}
                 <UserAvatar
                   className={styles.avatar}
-                  color={entry.player.avatarColor}
+                  {...avatarProps(entry.player)}
                   name={entry.player.displayName}
                 />
                 <span className={styles.name}>

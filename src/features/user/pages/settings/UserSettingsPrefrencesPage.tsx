@@ -13,9 +13,10 @@ export function UserSettingsPrefrencesPage() {
       <SettingsFieldDivider label="Theme" />
       <div className="container">
         <Switch
-          label="Dark mode"
+          label="Dark mode (light theme coming soon)"
           size="medium"
           checked
+          disabled
         />
       </div>
       <SettingsFieldDivider
@@ -24,7 +25,8 @@ export function UserSettingsPrefrencesPage() {
       />
       <div className="container">
         <NumberStepper
-          label="Vibration intensity"
+          label="Vibration intensity (coming soon)"
+          disabled
           size="medium"
           defaultValue={0}
           min={0}

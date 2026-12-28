@@ -41,13 +41,20 @@ export function setSessionLostHandler(handler: () => void) {
 // Several requests failing at once share one refresh, so a refresh token is never spent twice
 let refreshing: Promise<boolean> | null = null;
 
+// Tabs share the refresh cookie and each token works once, so only one tab may refresh at a time
+function exclusively<T>(run: () => Promise<T>): Promise<T> {
+  return navigator.locks ? navigator.locks.request("pc-refresh", run) : run();
+}
+
 function refreshSession() {
-  refreshing ??= fetch(`${BASE}/auth/refresh`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: "{}",
-  })
+  refreshing ??= exclusively(() =>
+    fetch(`${BASE}/auth/refresh`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }),
+  )
     .then((res) => res.ok)
     .catch(() => false)
     .finally(() => {
@@ -87,10 +94,15 @@ export async function request<T>(
   let { res, envelope } = await send(method, path, body, signal);
 
   // An expired access token is renewed once, quietly, and the request is repeated
-  if (res.status === 401 && !path.startsWith("/auth/") && (await refreshSession())) {
-    ({ res, envelope } = await send(method, path, body, signal));
-  } else if (res.status === 401 && !path.startsWith("/auth/")) {
-    onSessionLost?.();
+  if (res.status === 401 && !path.startsWith("/auth/")) {
+    if (await refreshSession()) {
+      ({ res, envelope } = await send(method, path, body, signal));
+    }
+
+    // Loading "who am I" handles its own 401; reporting it here would restart it for ever
+    if (res.status === 401 && path !== "/user/me") {
+      onSessionLost?.();
+    }
   }
 
   if (!res.ok || !envelope?.success) {

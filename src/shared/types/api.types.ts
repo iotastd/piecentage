@@ -34,8 +34,8 @@ export const userSchema = z.object({
   id: z.string(),
   username: z.string(),
   displayName: z.string(),
-  bio: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   email: z.string().nullable(),
   emailVerified: z.boolean(),
   role: z.enum(["guest", "user", "admin"]),
@@ -47,7 +47,8 @@ export const userSchema = z.object({
 export const playerSchema = z.object({
   id: z.string(),
   displayName: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   isGuest: z.boolean(),
   username: z.string(),
 });
@@ -56,8 +57,8 @@ export const publicProfileSchema = z.object({
   id: z.string(),
   username: z.string().nullable(),
   displayName: z.string(),
-  bio: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   isGuest: z.boolean(),
   createdAt: iso,
   stats: z
@@ -67,6 +68,7 @@ export const publicProfileSchema = z.object({
       bestDailyScore: z.number(),
       streak: z.number(),
       bestStreak: z.number(),
+      lastPlayedAt: iso.nullable(),
     })
     .nullable(),
 });
@@ -236,6 +238,7 @@ export const roomPageSchema = z.object({
 export const roomResultSchema = z.object({
   code: z.string(),
   winnerId: z.string().nullable(),
+  endedEarly: z.boolean(),
   ranking: z.array(
     z.object({
       rank: z.number(),
@@ -265,24 +268,6 @@ export type RoomPage = z.infer<typeof roomPageSchema>;
 export type RoomListItem = RoomPage["items"][number];
 export type RoomResult = z.infer<typeof roomResultSchema>;
 export type ClosedRound = z.infer<typeof closedRoundSchema>;
-export interface UserProfileStats {
-  gamesCompleted: number;
-  bestSoloScore: number;
-  bestDailyScore: number;
-  streak: number;
-  bestStreak: number;
-}
-export interface UserProfileData {
-  id: string;
-  username: string | null;
-  displayName: string;
-  bio: string;
-  avatarColor: number;
-  isGuest: boolean;
-  createdAt: string;
-  stats: UserProfileStats | null;
-}
-
 export type HexCode = `#${string}`;
 export type CSSVariable = `--${string}`;
 export type ColorType = HexCode;
@@ -351,3 +336,13 @@ export const profileIconOptions: ProfileIconObject[] = [
 export const getIconFromLabel = (label: string) => {
   return profileIconOptions.find((option) => option.label === label)?.Component ?? MdPerson;
 };
+export const getColorFromLabel = (label: string): ColorType => {
+  const match = profileColorOptions.find((option) => option.label === label);
+  return (match ?? profileColorOptions[0]).color;
+};
+
+// The two UserAvatar props for anyone the server describes
+export const avatarProps = (who: { avatarColor: string; avatarIcon: string }) => ({
+  color: getColorFromLabel(who.avatarColor),
+  IconComponent: getIconFromLabel(who.avatarIcon),
+});

@@ -1,7 +1,12 @@
 import { Switch } from "@components";
+import { useAuth } from "@hooks";
+import { useUpdatePreferences } from "@features/user/hooks";
 import { SettingsFieldDivider } from "@features/user/components";
 
 export function UserSettingsPrivacyPage() {
+  const { user } = useAuth();
+  const update = useUpdatePreferences();
+
   return (
     <main
       id="page-user-settings-privacy"
@@ -10,29 +15,11 @@ export function UserSettingsPrivacyPage() {
       <SettingsFieldDivider label="What to show in your profile" />
       <div className="container">
         <Switch
-          label="Current streak"
+          label="Show my stats"
           size="medium"
-          checked
-        />
-        <Switch
-          label="Highest streak"
-          size="medium"
-          checked
-        />
-        <Switch
-          label="Highest daily"
-          size="medium"
-          checked
-        />
-        <Switch
-          label="Highest solo"
-          size="medium"
-          checked
-        />
-        <Switch
-          label="Total games played"
-          size="medium"
-          checked
+          checked={user.preferences.publicStats}
+          disabled={update.isPending}
+          onCheckedChange={(publicStats) => update.mutate({ publicStats })}
         />
       </div>
       <SettingsFieldDivider
@@ -41,9 +28,10 @@ export function UserSettingsPrivacyPage() {
       />
       <div className="container">
         <Switch
-          label="Recieve friend requests"
+          label="Receive friend requests (coming soon)"
           size="medium"
-          checked
+          checked={false}
+          disabled
         />
       </div>
     </main>

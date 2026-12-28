@@ -24,13 +24,17 @@ export function RoomJoinPage() {
     join.mutate(target, { onSuccess: (state) => navigate(roomPath(state.room.code, "lobby")) });
   }
 
-  function submitCode() {
-    if (!isRoomCode(code)) {
+  // The OTP field reports completion before React state has the last digit, so it passes the value
+  function submitCode(value = code) {
+    if (join.isPending) {
+      return;
+    }
+    if (!isRoomCode(value)) {
       toast.error("Your room code is invalid!");
       return;
     }
 
-    enter(code);
+    enter(value);
   }
 
   return (

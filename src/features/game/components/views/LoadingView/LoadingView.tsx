@@ -1,15 +1,27 @@
 import type { LoadingViewProps } from "./LoadingView.types";
 import styles from "./LoadingView.module.css";
 import { cx } from "@utils";
+import { Button } from "@components";
 
-export function LoadingView({ error }: LoadingViewProps) {
+export function LoadingView({ error, onRetry }: LoadingViewProps) {
   return (
     <section
       className={cx(styles.view)}
-      aria-busy
+      aria-busy={!error}
     >
       <div className={cx(styles.piechart)} />
-      <span className="text-summary">{error ?? "Loading.."}</span>
+      <span
+        className="text-summary"
+        role="status"
+      >
+        {error ?? "Loading.."}
+      </span>
+      {error && (
+        <Button
+          label="Try again"
+          onClick={onRetry}
+        />
+      )}
     </section>
   );
 }

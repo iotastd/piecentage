@@ -20,7 +20,12 @@ function Screen({ session }: { session: RoundSession }) {
   }, [session.phase, session.game, setPhase]);
 
   if (session.phase === "loading") {
-    return <LoadingView error={session?.error} />;
+    return (
+      <LoadingView
+        error={session.error}
+        onRetry={session.retry}
+      />
+    );
   }
 
   if (session.phase === "over" && session.game) {

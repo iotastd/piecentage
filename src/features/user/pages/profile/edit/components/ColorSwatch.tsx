@@ -6,14 +6,18 @@ import type React from "react";
 
 interface ColorSwatchProps {
   color: ColorType;
+  label: string;
   angle: number;
   delay: number;
   active: boolean;
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }
-export function ColorSwatch({ color, angle, delay, active, onClick }: ColorSwatchProps) {
+export function ColorSwatch({ color, label, angle, delay, active, onClick }: ColorSwatchProps) {
   return (
     <button
+      type="button"
+      aria-label={`Colour ${label}`}
+      aria-pressed={active}
       className={cx(styles.swatch, active && styles.active)}
       onClick={onClick}
       style={

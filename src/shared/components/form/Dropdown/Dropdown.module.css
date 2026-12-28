@@ -1,5 +1,5 @@
 .positioner {
-  z-index: 100;
+  z-index: var(--layer-dropdown);
 }
 
 .content {

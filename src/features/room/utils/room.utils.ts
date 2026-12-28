@@ -1,10 +1,9 @@
-export const ROOM_CODE_PATTERN = /^[A-HJ-NP-Z2-9]{6}$/;
+export const ROOM_CODE_LENGTH = 6;
+export const ROOM_CODE_PATTERN = /^\d{6}$/;
 
+// Text, not a number: leading zeros are part of the code
 export function normalizeCode(value: string) {
-  return value
-    .trim()
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "");
+  return value.replace(/\D/g, "");
 }
 
 export const isRoomCode = (value: string) => ROOM_CODE_PATTERN.test(value);

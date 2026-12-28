@@ -27,7 +27,12 @@ export function toReview(
 }
 
 export function toGame(mode: GameMode, state: GameState): Game {
-  return { mode, history: state.results.map(toRound), previousBest: state.game.previousBest };
+  return {
+    mode,
+    history: state.results.map(toRound),
+    score: state.game.totalScore,
+    previousBest: state.game.previousBest,
+  };
 }
 
 // Milliseconds the server's clock is ahead of this device's, so countdowns match what the server enforces

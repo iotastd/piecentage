@@ -1,9 +1,13 @@
 import { Switch } from "@components";
+import { useAuth } from "@hooks";
+import { useUpdatePreferences } from "@features/user/hooks";
 import { LFFooter, SettingsFieldDivider } from "@features/user/components";
 import { useParams } from "react-router";
 
 export function UserSettingsAccessibilityPage() {
   const { userId } = useParams();
+  const { user } = useAuth();
+  const update = useUpdatePreferences();
 
   return (
     <main
@@ -13,8 +17,10 @@ export function UserSettingsAccessibilityPage() {
       <SettingsFieldDivider label="Vision" />
       <div className="container">
         <Switch
-          label="Color blind mode"
+          label="Color blind mode (coming soon)"
           size="medium"
+          checked={false}
+          disabled
         />
       </div>
       <SettingsFieldDivider
@@ -25,6 +31,9 @@ export function UserSettingsAccessibilityPage() {
         <Switch
           label="Reduce motion"
           size="medium"
+          checked={user.preferences.motion === "reduce"}
+          disabled={update.isPending}
+          onCheckedChange={(on) => update.mutate({ motion: on ? "reduce" : "system" })}
         />
       </div>
       <LFFooter

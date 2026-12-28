@@ -2,7 +2,7 @@ import { PlayerItem } from "./PlayerItem";
 import styles from "./players.module.css";
 import type { PlayerListProps } from "./players.types";
 
-export function PlayerList({ players, meId, canManage, onKick }: PlayerListProps) {
+export function PlayerList({ players, meId, canManage, onKick, onMakeHost }: PlayerListProps) {
   return (
     <ul
       id="player-list"
@@ -16,6 +16,7 @@ export function PlayerList({ players, meId, canManage, onKick }: PlayerListProps
           isMe={entry.player.id === meId}
           canManage={canManage}
           onKick={onKick}
+          onMakeHost={onMakeHost}
         />
       ))}
     </ul>

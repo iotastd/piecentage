@@ -8,8 +8,8 @@ const empty = z.object({});
 export interface ProfileInput {
   displayName?: string;
   username?: string;
-  bio?: string;
-  avatarColor?: number;
+  avatarColor?: string;
+  avatarIcon?: string;
 }
 
 export const userApi = {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@components";
 import { ApiClientError } from "@services";
@@ -25,6 +25,7 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
   const client = useQueryClient();
   const [review, setReview] = useState<Review | null>(null);
   const [expired, setExpired] = useState<number | null>(null);
+  const notified = useRef<string | null>(null);
 
   const query = useQuery({
     queryKey: gameKey(mode),
@@ -58,7 +59,29 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
     },
   });
 
-  const phase = !state ? "loading" : review ? "reviewing" : round ? "answering" : "over";
+  // The next question is asked for only once this screen is ready to show it, which starts its clock
+  const next = useMutation({
+    mutationFn: gameApi.next,
+    onSuccess: (data) => client.setQueryData<GameState>(gameKey(mode), data),
+  });
+  const needsRound = !!state && state.game.status === "inProgress" && !round && !review;
+  const { mutate: openRound, isIdle, isSuccess } = next;
+
+  useEffect(() => {
+    if (needsRound && state && (isIdle || isSuccess)) {
+      openRound(state.game.id);
+    }
+  }, [needsRound, state, isIdle, isSuccess, openRound]);
+
+  const phase = !state
+    ? "loading"
+    : review
+      ? "reviewing"
+      : round
+        ? "answering"
+        : state.game.status === "inProgress"
+          ? "loading"
+          : "over";
 
   return {
     phase,
@@ -73,18 +96,27 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
     review,
     countdown: null,
     waiting: false,
+    expired: expired !== null && expired === round?.index,
     submitting: submit.isPending,
     last: !!state && (review ? !round : (round?.index ?? 0) >= state.game.totalRounds - 1),
     game: state ? toGame(mode, state) : null,
-    error: messageOf(query.error),
+    error: messageOf(query.error ?? next.error),
+    retry: () => {
+      next.reset();
+      void query.refetch();
+    },
     submit: (guess) => {
-      if (state && round && !submit.isPending) {
+      if (state && round && expired !== round.index && !submit.isPending) {
         submit.mutate({ gameId: state.game.id, index: round.index, guess });
       }
     },
     next: () => setReview(null),
     expire: () => {
-      if (round && phase === "answering") {
+      const key = `${state?.game.id}:${round?.index}`;
+
+      // Once per round, however often the timer is redrawn
+      if (round && phase === "answering" && notified.current !== key) {
+        notified.current = key;
         toast.info("Time's up! Moving on");
         setExpired(round.index);
       }

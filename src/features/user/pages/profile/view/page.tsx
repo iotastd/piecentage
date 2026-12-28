@@ -17,7 +17,7 @@ export function UserProfileViewPage() {
   const data = profile.data;
   const ownProfile = data?.id === user.id;
 
-  useTitle(`Piecentage - ${data?.displayName ?? "Profile"}`, [data]);
+  useTitle(`Piecentage - ${data?.displayName ?? "Profile"}`);
 
   return profile?.isError ? (
     <ErrorPage
@@ -32,18 +32,15 @@ export function UserProfileViewPage() {
     >
       <UserProfileHeaderSection
         isGuest={isGuest}
-        avatarColor={data?.avatarColor}
+        avatar={data}
         displayName={data?.displayName}
         username={data?.username}
-        bio={data?.bio}
       />
       <UserProfileActionsSection
         isGuest={isGuest}
         ownProfile={ownProfile}
       />
-      {(!data || isGuest || !user.preferences.publicStats) ?? (
-        <UserProfileStatsSection data={data} />
-      )}
+      {data?.stats && <UserProfileStatsSection stats={data.stats} />}
     </main>
   );
 }

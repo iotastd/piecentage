@@ -17,6 +17,8 @@ export interface Round {
 export interface Game {
   mode: GameMode;
   history: Round[];
+  // The whole game on the 0 to 1000 scale, as scored by the server
+  score: number;
   previousBest: number;
 }
 
@@ -45,10 +47,13 @@ export interface RoundSession {
   countdown: number | null;
   // Online only: you answered and others are still playing
   waiting: boolean;
+  // Time ran out on this round: nothing can be changed any more
+  expired: boolean;
   submitting: boolean;
   last: boolean;
   game: Game | null;
   error: string | null;
+  retry: () => void;
   submit: (guess: number[]) => void;
   next: () => void;
   expire: () => void;
