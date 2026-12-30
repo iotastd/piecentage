@@ -1,12 +1,23 @@
 import { UserAvatar } from "@components";
 import { cx } from "@utils";
+import { avatarProps } from "@types";
 
 import styles from "./AvatarStack.module.css";
 import type { AvatarStackProps } from "./AvatarStack.type";
+import type { IconType } from "react-icons";
 
-export function AvatarStack({ users, max = 4, size = "2.5rem", className = "" }: AvatarStackProps) {
+const EmptyIcon: IconType = () => <svg />;
+
+export function AvatarStack({
+  users,
+  max = 4,
+  size = "2.5rem",
+  className = "",
+  placeholders = "hide",
+}: AvatarStackProps) {
   const visible = users.slice(0, max);
   const extra = users.length - visible.length;
+  const remaining = placeholders === "show" ? max - visible.length : 0;
 
   return (
     <div
@@ -16,12 +27,20 @@ export function AvatarStack({ users, max = 4, size = "2.5rem", className = "" }:
       {visible.map((user) => (
         <UserAvatar
           key={user.id}
-          avatarUrl={user.avatarUrl}
-          color={user.avatarColor}
+          {...avatarProps(user)}
           name={user.name}
-          className={styles.item}
+          className={cx(styles.item, styles.user)}
         />
       ))}
+
+      {Array.from({ length: remaining }, (_, i) => (
+        <UserAvatar
+          key={`placeholder-${i}`}
+          className={styles.item}
+          IconComponent={EmptyIcon}
+        />
+      ))}
+
       {extra > 0 && <div className={cx(styles.item, styles.more)}>+{extra}</div>}
     </div>
   );

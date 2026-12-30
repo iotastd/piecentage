@@ -1,5 +1,7 @@
 /* Base */
 .header {
+  position: relative;
+
   display: flex;
   flex-direction: column;
 
@@ -10,13 +12,40 @@
   row-gap: 0.1em;
   padding: 1em;
 }
+
 /* Childrens */
-.title {
+.counter {
+  position: absolute;
+  right: 0;
+}
+.icon {
+  fill: var(--color-text-icon);
   font-size: 2rem;
+}
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 2rem;
+
+  > .code {
+    font-size: 1rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: var(--size-border-radius);
+  }
+  > .code.sucess {
+    color: var(--color-brand-primary);
+    background: var(--color-brand-accent-reduced);
+  }
+  > .code.error {
+    color: var(--color-status-error);
+    background: var(--color-status-error-reduced);
+  }
 }
 .subtitle {
   color: var(--color-text-summary);
 }
+
 /* Variants */
 .left {
   align-items: flex-start;

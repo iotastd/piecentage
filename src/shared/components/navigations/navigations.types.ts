@@ -1,13 +1,12 @@
 import type React from "react";
 import type { IconType } from "react-icons";
-import type { To } from "react-router";
 
 export interface NavigatorProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
   "className" | "onClick"
 > {
   id?: string;
-  to?: To;
+  to?: string;
   label?: string;
   icons?: [IconType?, IconType?];
   lead?: boolean;

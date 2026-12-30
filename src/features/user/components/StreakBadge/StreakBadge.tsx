@@ -8,7 +8,9 @@ export function StreakBadge({ streakCount = 0 }: StreakBadgeProps) {
 
   return (
     <div className={styles.badge}>
-      <MdLocalFireDepartment className={cx(styles.icon, streakCount == 0 && styles.dead)} />
+      <MdLocalFireDepartment
+        className={cx(styles.icon, streakCount == 0 && styles.dead)}
+      />
       <h1
         className={styles.count}
         style={{ fontSize }}

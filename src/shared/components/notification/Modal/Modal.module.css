@@ -1,8 +1,8 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: rgb(0 0 0 / 60%);
+  z-index: var(--layer-backdrop);
+  background: var(--color-overlay);
   transition: opacity 150ms ease;
 }
 .backdrop[data-starting-style],
@@ -14,7 +14,7 @@
   position: fixed;
   top: 50%;
   left: 50%;
-  z-index: 201;
+  z-index: var(--layer-modal);
   translate: -50% -50%;
 
   display: flex;
@@ -29,7 +29,7 @@
   border-radius: var(--size-border-radius);
   background: var(--color-surface-raised);
   color: var(--color-text-label);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 40%);
+  box-shadow: var(--shadow-modal);
   outline: none;
   transition:
     opacity 150ms ease,
@@ -43,7 +43,7 @@
 
 .title {
   font-size: 1.15rem;
-  font-weight: 700;
+  line-height: 0.25em;
 }
 .description {
   color: var(--color-text-summary);

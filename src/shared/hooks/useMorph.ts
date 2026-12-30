@@ -18,11 +18,19 @@ function blend(from: number[], to: number[], progress: number) {
 }
 
 function prefersReducedMotion() {
-  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    document.documentElement.dataset.motion === "reduce" ||
+    (typeof matchMedia === "function" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches)
+  );
 }
 
 // Follows `target`. Changes are instant unless `animate` is set, then the sizes glide to the new target.
-export function useMorph(target: number[], animate: boolean, duration = DEFAULT_DURATION) {
+export function useMorph(
+  target: number[],
+  animate: boolean,
+  duration = DEFAULT_DURATION,
+) {
   const key = target.join(",");
   const [seen, setSeen] = useState(key);
   const [tween, setTween] = useState<Tween>({ from: target, to: target, progress: 1 });

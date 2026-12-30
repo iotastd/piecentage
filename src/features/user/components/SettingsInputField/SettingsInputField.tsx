@@ -12,11 +12,15 @@ export function SettingsInputField({
   placeholder,
   IconComponent = placeholder ? MdNavigateNext : MdArrowForward,
   tags,
+  onClick,
+  disabled,
 }: SettingsInputFieldProps) {
   return (
     <button
       id={id}
       className={cx(styles.field, styles[variant])}
+      onClick={onClick}
+      disabled={disabled}
     >
       <span className={styles.label}>{label}</span>
       <ul className={styles.tags}>
@@ -30,7 +34,9 @@ export function SettingsInputField({
           ))}
       </ul>
       {placeholder && <span className={styles.placeholder}>{placeholder}</span>}
-      {IconComponent && <IconComponent className={cx(styles.icon, placeholder ?? styles.big)} />}
+      {IconComponent && (
+        <IconComponent className={cx(styles.icon, placeholder ?? styles.big)} />
+      )}
     </button>
   );
 }

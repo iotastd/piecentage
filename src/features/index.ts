@@ -1,5 +1,5 @@
 export * from "./landing/page";
-export * from "./inbox/page";
+export * from "./user/pages/friends/pages/incomming/page";
 export * from "./game/layouts/GameLayout";
 export * from "./game/page";
 
@@ -26,9 +26,17 @@ export * from "./auth/pages/verify-email/page";
 
 export * from "./error/page";
 export * from "./user/layouts/UserSettingsLayout/UserSettingsLayout";
-export * from "./user/pages/settings/UserSettingsAccessibilityPage";
-export * from "./user/pages/settings/UserSettingsAccountPage";
-export * from "./user/pages/settings/UserSettingsPrefrencesPage";
-export * from "./user/pages/settings/UserSettingsPrivacyPage";
-export * from "./user/pages/settings/UserSettingsSafteyPage";
-export * from "./user/pages/settings/UserSettingsSecurityPage";
+export * from "./user/pages/settings/pages/UserSettingsAccessibilityPage";
+export * from "./user/pages/settings/pages/UserSettingsAccountPage";
+export * from "./user/pages/settings/pages/UserSettingsPrefrencesPage";
+export * from "./user/pages/settings/pages/UserSettingsPrivacyPage";
+export * from "./user/pages/settings/pages/UserSettingsSafteyPage";
+export * from "./user/pages/settings/pages/UserSettingsSecurityPage";
+
+export * from "./user/pages/friends/pages/list/page";
+export * from "./suggestions/pages/new/page";
+export * from "./suggestions/pages/list/page";
+
+export * from "./user/layouts/UserFriendsLayout/UserFriendsLayout";
+export * from "./user/pages/friends/pages/outgoing/page";
+export * from "./user/pages/search/page";

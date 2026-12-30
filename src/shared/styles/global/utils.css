@@ -12,3 +12,6 @@
 .text-summary {
   color: var(--color-text-summary);
 }
+.text-icon {
+  color: var(--color-text-icon);
+}

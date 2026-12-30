@@ -1,11 +1,11 @@
-import { profileColorOptions, type ColorType } from "@types";
+import { profileColorOptions } from "@types";
 import { ColorSwatch } from "./ColorSwatch";
 import styles from "./components.module.css";
 import type React from "react";
 
 interface ColorContainerProps {
-  color: ColorType;
-  setColor: React.Dispatch<React.SetStateAction<ColorType>>;
+  color: string;
+  setColor: React.Dispatch<React.SetStateAction<string>>;
 }
 export function ColorContainer({ color, setColor }: ColorContainerProps) {
   return (
@@ -15,12 +15,13 @@ export function ColorContainer({ color, setColor }: ColorContainerProps) {
     >
       {profileColorOptions.map((option, i) => (
         <ColorSwatch
-          active={option.color === color}
+          active={option.label === color}
           key={option.color}
           color={option.color}
+          label={option.label}
           angle={(360 / profileColorOptions.length) * i}
           delay={i * 10}
-          onClick={() => setColor(option.color)}
+          onClick={() => setColor(option.label)}
         />
       ))}
     </section>

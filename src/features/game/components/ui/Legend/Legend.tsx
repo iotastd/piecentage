@@ -1,10 +1,10 @@
-import { sliceColor } from "@features/game/utils";
+import { cx, sliceColor } from "@utils";
 import type { LegendProps } from "./Legend.types";
 import styles from "./Legend.module.css";
 
-export function Legend({ labels, colors }: LegendProps) {
+export function Legend({ labels, colors, className }: LegendProps) {
   return (
-    <ul className={styles.legend}>
+    <ul className={cx(styles.legend, className)}>
       {labels.map((label, i) => (
         <li
           key={label}

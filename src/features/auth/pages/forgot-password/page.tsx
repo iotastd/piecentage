@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,7 +10,10 @@ import { forgotSchema } from "../../schemas";
 
 export function AuthForgotPasswordPage() {
   const [sent, setSent] = useState(false);
-  const send = useMutation({ mutationFn: authApi.forgotPassword, onSuccess: () => setSent(true) });
+  const send = useMutation({
+    mutationFn: authApi.forgotPassword,
+    onSuccess: () => setSent(true),
+  });
   const {
     register,
     handleSubmit,

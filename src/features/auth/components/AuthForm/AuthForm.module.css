@@ -19,7 +19,7 @@
   background: var(--color-brand-primary);
   font-size: 1.08rem;
 
-  transition: var(--transition-delay) all;
+  transition: var(--time-delay-all) all;
 }
 .submit:hover:not(:disabled) {
   background: var(--color-brand-primary-raised);
@@ -49,4 +49,7 @@
 }
 .footer span {
   color: var(--color-text-icon);
+}
+.footer:not(:has(> a)) > span {
+  margin-top: auto;
 }

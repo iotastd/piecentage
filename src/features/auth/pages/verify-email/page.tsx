@@ -1,13 +1,13 @@
 import { useEffect } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useSearch } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@components";
 import { authApi } from "../../api";
 import { meKey } from "../../hooks";
 
 export function AuthVerifyEmailPage() {
-  const [params] = useSearchParams();
-  const token = params.get("token") ?? "";
+  const params = useSearch({ strict: false });
+  const token = params.token ?? "";
   const client = useQueryClient();
 
   // A link is single use, so it is spent exactly once even if the page renders twice
@@ -43,7 +43,9 @@ export function AuthVerifyEmailPage() {
       <PageHeader
         title={title}
         subtitle={
-          check.isError || !token ? "This link has expired or was already used." : undefined
+          check.isError || !token
+            ? "This link has expired or was already used."
+            : undefined
         }
       />
       <Link to="/">Continue</Link>

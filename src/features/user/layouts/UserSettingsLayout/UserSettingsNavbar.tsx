@@ -1,19 +1,18 @@
 import { MdNavigateBefore } from "react-icons/md";
-import { useParams } from "react-router";
+import { useParams } from "@tanstack/react-router";
 
 import { Navbar, Navigator } from "@components";
-import { usePreviousRoute } from "@providers";
+import { userPath } from "@features/user/utils";
 
 export function UserSettingsNavbar() {
-  const previousRoute = usePreviousRoute();
-  const { userId } = useParams();
-  const pathname = `/user/${userId}/settings`;
+  const { username = "" } = useParams({ strict: false });
+  const pathname = userPath(username, "settings");
 
   return (
     <Navbar role="tablist">
       <Navigator
         lead
-        to={previousRoute !== "/" || `/user/${userId}` ? `/user/${userId}` : previousRoute}
+        to={userPath(username)}
         icons={[MdNavigateBefore]}
         title="Save and exit"
         forceInactive
@@ -32,11 +31,11 @@ export function UserSettingsNavbar() {
       />
       <Navigator
         to={pathname + "/prefrences"}
-        label="Prefrences"
+        label="Preferences"
       />
       <Navigator
         to={pathname + "/saftey"}
-        label="Saftey"
+        label="Safety"
       />
       <Navigator
         to={pathname + "/accessibility"}

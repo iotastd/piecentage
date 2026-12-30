@@ -1,6 +1,6 @@
 import { ViewTransition } from "react";
 import { MdNavigateBefore } from "react-icons/md";
-import { Outlet } from "react-router";
+import { Outlet } from "@tanstack/react-router";
 import { Navbar, Navigator } from "@components";
 
 export function AuthLayout() {

@@ -1,0 +1,58 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 1em;
+  gap: 0.6rem;
+  width: 100%;
+}
+.skeleton {
+  display: block;
+  width: 100%;
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  height: 100%;
+  padding-block: 1rem;
+  text-align: center;
+  color: var(--color-text-summary);
+
+  > .emptyIcon {
+    font-size: 4rem;
+    fill: var(--color-text-icon);
+  }
+  > .emptyLabel {
+    color: var(--color-text-summary);
+  }
+}
+.empty .progress {
+  position: fixed;
+  inset: env(safe-area-inset-top, 0) 0 auto;
+  height: 3px;
+  z-index: var(--layer-modal);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-text-label), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: slide 1s linear infinite;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes slide {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}

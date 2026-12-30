@@ -18,7 +18,10 @@ function blend(from: number[], to: number[], progress: number) {
 }
 
 function prefersReducedMotion() {
-  return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 // Follows `target`. Changes are instant unless `animate` is set, then the sizes glide to the new target.

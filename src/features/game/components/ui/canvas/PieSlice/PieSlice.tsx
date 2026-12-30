@@ -1,4 +1,4 @@
-import { isFull, RADIUS, sectorPath } from "@features/game/utils";
+import { isFull, RADIUS, sectorPath } from "@utils";
 
 import type { PieSliceProps } from "./PieSlice.types";
 
@@ -7,7 +7,12 @@ export function PieSlice({ start, end, fill, className, onClick }: PieSliceProps
     return null;
   }
 
-  const shared = { className, style: { fill }, onClick, "data-lock": onClick ? "" : undefined };
+  const shared = {
+    className,
+    style: { fill },
+    onClick,
+    "data-lock": onClick ? "" : undefined,
+  };
 
   if (isFull(start, end)) {
     return (

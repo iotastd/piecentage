@@ -10,28 +10,31 @@ export const messageOf = (error: unknown) =>
     ? (error.errors[0]?.message ?? error.message)
     : "Could not reach the server";
 
-export const useProfile = (id: string) =>
+export const useProfile = (username: string) =>
   useQuery({
-    queryKey: ["profile", id],
-    queryFn: () => userApi.profile(id),
+    queryKey: ["profile", username],
+    queryFn: () => userApi.profile(username),
     staleTime: 60_000,
   });
-export const useMyStats = () => useQuery({ queryKey: ["stats"], queryFn: userApi.stats });
 
-function useAccountMutation<Input>(run: (input: Input) => Promise<ApiUser>, success: string) {
+function useAccountMutation<Input>(
+  run: (input: Input) => Promise<ApiUser>,
+  success: string,
+) {
   const client = useQueryClient();
 
   return useMutation({
     mutationFn: run,
     onSuccess: (user) => {
       client.setQueryData(meKey, user);
-      void client.invalidateQueries({ queryKey: ["profile", user.id] });
+      void client.invalidateQueries({ queryKey: ["profile"] });
       toast.success(success);
     },
   });
 }
 
-export const useUpdateProfile = () => useAccountMutation(userApi.updateProfile, "Profile saved");
+export const useUpdateProfile = () =>
+  useAccountMutation(userApi.updateProfile, "Profile saved");
 export const useUpdatePreferences = () =>
   useAccountMutation(userApi.updatePreferences, "Preferences saved");
 export const useChangeEmail = () =>

@@ -11,7 +11,8 @@ export function SocialFooter() {
   return (
     <footer className={styles.footer}>
       <a
-        href="https:/instagram.com/asmingtm"
+        href="https://instagram.com/asmingtm"
+        aria-label="Instagram"
         className={styles.link}
         target="_blank"
         rel="noopener noreferrer"
@@ -19,7 +20,8 @@ export function SocialFooter() {
         <FaInstagram className={styles.icon} />
       </a>
       <a
-        href="https:/github.com/asmingtm"
+        href="https://github.com/asmingtm"
+        aria-label="GitHub"
         className={styles.link}
         target="_blank"
         rel="noopener noreferrer"
@@ -27,7 +29,8 @@ export function SocialFooter() {
         <FaGithub className={styles.icon} />
       </a>
       <a
-        href="https:/linkedin.com/in/asmingtm"
+        href="https://linkedin.com/in/asmingtm"
+        aria-label="LinkedIn"
         className={styles.link}
         target="_blank"
         rel="noopener noreferrer"
@@ -35,6 +38,8 @@ export function SocialFooter() {
         <FaLinkedin className={styles.icon} />
       </a>
       <button
+        type="button"
+        aria-label="How to play"
         className={styles.link}
         onClick={() => setHelpModal((pre) => !pre)}
       >
@@ -56,21 +61,24 @@ export function HowToPlayPage() {
     <main className={styles.page}>
       <section className={styles.section}>
         <h2 className={styles.title}>1. Read the question</h2>
-        <p className={styles.summary}>Each round presents a question with multiple categories.</p>
+        <p className={styles.summary}>
+          Each round presents a question with multiple categories.
+        </p>
       </section>
 
       <section className={styles.section}>
         <h2 className={styles.title}>2. Slice the pie</h2>
         <p className={styles.summary}>
-          Drag the boundaries of the pie chart to adjust each slice to what you think the real
-          proportions are.
+          Drag the boundaries of the pie chart to adjust each slice to what you think
+          the real proportions are.
         </p>
       </section>
 
       <section className={styles.section}>
         <h2 className={styles.title}>3. Lock it in</h2>
         <p className={styles.summary}>
-          Once you're happy with your guess, lock it in to reveal the actual proportions.
+          Once you're happy with your guess, lock it in to reveal the actual
+          proportions.
         </p>
       </section>
 

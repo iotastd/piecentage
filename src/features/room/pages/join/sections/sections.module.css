@@ -1,0 +1,22 @@
+.publicRooms {
+  display: flex;
+
+  border-top: var(--size-border-thickness) solid var(--color-surface-raised);
+  margin-top: 0.8em;
+
+  > div {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    border-radius: var(--size-border-radius);
+    scroll-snap-type: inline mandatory;
+
+    > * {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.centerHeader {
+  padding-top: 2.2rem;
+}

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@components";
 import { ApiClientError } from "@services";
 import { roomApi } from "../api";
-import { roomKey, setRoomState } from "./useRoomState";
+import { leaveRoomKey, setRoomState } from "./useRoomState";
 
 const messageOf = (error: unknown) =>
   error instanceof ApiClientError ? error.message : "Could not reach the server";
@@ -26,9 +26,14 @@ function useRoomMutation<Input>(
 
 export const useCreateRoom = () => useRoomMutation(roomApi.create);
 export const useJoinRoom = () => useRoomMutation(roomApi.join);
-export const useStartRoom = (code: string) => useRoomMutation(() => roomApi.start(code));
+export const useStartRoom = (code: string) =>
+  useRoomMutation(() => roomApi.start(code));
 export const useRoomSettings = (code: string) =>
-  useRoomMutation((input: Parameters<typeof roomApi.settings>[1]) => roomApi.settings(code, input));
+  useRoomMutation((input: Parameters<typeof roomApi.settings>[1]) =>
+    roomApi.settings(code, input),
+  );
+export const useTransferHost = (code: string) =>
+  useRoomMutation((userId: string) => roomApi.transferHost(code, userId));
 export const useKick = (code: string) =>
   useRoomMutation((userId: string) => roomApi.kick(code, userId));
 
@@ -36,9 +41,11 @@ export function useLeaveRoom() {
   const client = useQueryClient();
 
   return useMutation({
+    mutationKey: leaveRoomKey,
     mutationFn: roomApi.leave,
-    onSettled: (_data, _error, code) => {
-      client.removeQueries({ queryKey: roomKey(code) });
+    // Forget "my current room" at once, so no screen sends the player back into it
+    onSuccess: () => {
+      client.setQueryData(["rooms", "mine"], null);
       void client.invalidateQueries({ queryKey: ["rooms"] });
     },
   });

@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link } from "@tanstack/react-router";
 import { cx } from "@utils";
 import styles from "./navigations.module.css";
 import type { NavigatorProps } from "./navigations.types";
@@ -57,17 +57,18 @@ export function Navigator({
 
   if (to) {
     return (
-      <NavLink
+      <Link
         id={id}
         to={to}
         onClick={onClick}
         aria-label={ariaLabel}
         title={tooltip}
-        className={(e) => classes(e.isActive || active)}
-        end
+        activeOptions={{ exact: true, includeSearch: false }}
+        activeProps={{ className: classes(true) }}
+        inactiveProps={{ className: classes(active) }}
       >
         {body}
-      </NavLink>
+      </Link>
     );
   }
 

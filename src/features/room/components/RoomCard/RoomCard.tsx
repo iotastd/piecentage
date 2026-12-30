@@ -1,36 +1,73 @@
-import { AvatarStack, Button } from "@components";
+import { AvatarStack } from "@components";
 import type { RoomCardProps } from "./RoomCard.types";
 import styles from "./RoomCard.module.css";
+import { MdGroup, MdNavigateNext, MdPublic, MdTimer } from "react-icons/md";
+import { Link } from "@tanstack/react-router";
+import { cx } from "@utils";
+import type { IconType } from "react-icons";
 
+const ListItem = ({
+  IconComponent,
+  label,
+}: {
+  IconComponent: IconType;
+  label: string;
+}) => (
+  <li className={styles.item}>
+    <IconComponent className={styles.icon} />
+    <p className={styles.label}>{label}</p>
+  </li>
+);
 export function RoomCard({ room, joining, onJoin }: RoomCardProps) {
-  const { host, settings, playerCount } = room;
+  const { host, settings, playerCount, code, players } = room;
 
   return (
     <article
-      className={styles.card}
-      aria-label={`${host.displayName}'s room`}
+      className={cx(styles.card, joining ? styles.disabled : "")}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (!joining) onJoin(room.code);
+      }}
+      tabIndex={0}
     >
-      <div className={styles.info}>
-        <AvatarStack
-          users={room.players.map((player) => ({
-            id: player.id,
-            avatarColor: player.avatarColor,
-            name: player.displayName,
-          }))}
-          max={4}
-        />
-        <p className={styles.summary}>
-          <strong>{host.displayName}</strong> · {playerCount}/{settings.maxPlayers} players ·{" "}
-          {settings.rounds} rounds
-        </p>
-      </div>
-      <Button
-        label="Join"
-        title={`Join ${host.displayName}'s room`}
-        variant="solid-raised"
-        disabled={joining}
-        onClick={() => onJoin(room.code)}
+      <header className={styles.host}>
+        <p className={styles.label}>By</p>
+        <Link
+          to={`/user/${host.username}`}
+          className={styles.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {host.displayName}
+        </Link>
+      </header>
+      <code className={styles.code}>{code}</code>
+      <AvatarStack
+        placeholders="show"
+        users={players.map((plr) => ({
+          id: plr.id,
+          avatarColor: plr.avatarColor,
+          avatarIcon: plr.avatarIcon,
+          name: plr.displayName,
+        }))}
+        max={settings.maxPlayers}
+        className={styles.stack}
       />
+      <MdNavigateNext className={styles.icon} />
+      <ul className={styles.tags}>
+        <ListItem
+          IconComponent={MdGroup}
+          label={`${playerCount}/${settings.maxPlayers}`}
+        />
+        <ListItem
+          IconComponent={MdPublic}
+          label={`${settings.rounds} rounds`}
+        />
+        <ListItem
+          IconComponent={MdTimer}
+          label={`${settings.roundSeconds}s`}
+        />
+      </ul>
     </article>
   );
 }

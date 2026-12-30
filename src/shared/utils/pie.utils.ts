@@ -45,7 +45,12 @@ export function sectorPath(start: number, end: number) {
 }
 
 // Moves boundary k (between slice k-1 and k) and keeps every size a whole number that adds up to TOTAL.
-export function moveBoundary(values: number[], locks: boolean[], k: number, to: number) {
+export function moveBoundary(
+  values: number[],
+  locks: boolean[],
+  k: number,
+  to: number,
+) {
   if (k < 1 || k >= values.length || locks[k - 1] || locks[k]) {
     return values;
   }

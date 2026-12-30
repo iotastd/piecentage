@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams } from "@tanstack/react-router";
 import { useRouteName } from "@hooks";
 import { LoadingView, ResultView, RoundView } from "@features/game/components";
 import { useGameSession } from "@features/game/hooks";
@@ -20,7 +20,12 @@ function Screen({ session }: { session: RoundSession }) {
   }, [session.phase, session.game, setPhase]);
 
   if (session.phase === "loading") {
-    return <LoadingView error={session?.error} />;
+    return (
+      <LoadingView
+        error={session.error}
+        onRetry={session.retry}
+      />
+    );
   }
 
   if (session.phase === "over" && session.game) {
@@ -45,7 +50,7 @@ function PlayDailyOrSolo({ mode }: { mode: "daily" | "solo" }) {
 }
 
 function PlayOnline() {
-  const { roomId = "" } = useParams();
+  const { roomId = "" } = useParams({ strict: false });
   return <Screen session={useOnlineSession(roomId)} />;
 }
 

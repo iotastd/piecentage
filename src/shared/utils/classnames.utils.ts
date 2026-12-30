@@ -1,6 +1,9 @@
 export function cx(...names: Array<string | false | null | undefined>) {
   return names.filter(Boolean).join(" ");
 }
+export function capitalize(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
 export function getOS(userAgent: string = navigator.userAgent): string {
   if (/Windows/i.test(userAgent)) return "Windows";
   if (/Android/i.test(userAgent)) return "Android";

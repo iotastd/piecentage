@@ -1,8 +1,11 @@
+import { useAuth } from "@hooks";
+import { vibrate } from "@utils";
 import { useState } from "react";
 import { cx } from "@utils";
 import { Button } from "@components";
 import { useGameStore } from "@features/game/stores";
-import { evenSplit, tierFor } from "@features/game/utils";
+import { evenSplit } from "@utils";
+import { tierFor } from "@features/game/utils";
 import {
   QueryHeader,
   ProgressDots,
@@ -16,9 +19,13 @@ import styles from "./RoundView.module.css";
 import { MdArrowForward, MdCheck } from "react-icons/md";
 
 export type ButtonStates =
-  "waiting-for-round" | "game-finished" | "round-finished" | "waiting-for-others" | "submit-guess";
+  | "waiting-for-round"
+  | "game-finished"
+  | "round-finished"
+  | "waiting-for-others"
+  | "submit-guess";
 
-// One round: first you size the slices against the clock, then you look at the answer
+// One round when u first you size the slices against the clock, then u look at the answer
 export function RoundView({ session }: RoundViewProps) {
   const lockMode = useGameStore((state) => state.lockMode);
   const showGuess = useGameStore((state) => state.showGuess);
@@ -28,19 +35,30 @@ export function RoundView({ session }: RoundViewProps) {
 
   const [values, setValues] = useState(() => evenSplit(labels.length));
   const [locks, setLocks] = useState(() => labels.map(() => false));
+  const [submitted, setSubmitted] = useState(false);
 
   const target = reviewing ? (showGuess ? review.guess : review.answer) : values;
   const waiting = session.waiting;
+
+  const handleExpire = () => {
+    if (submitted) return;
+
+    setSubmitted(true);
+    session.submit(values);
+    session.expire();
+  };
 
   const label = reviewing
     ? session.countdown !== null
       ? `Next round in ${Math.max(1, Math.ceil(session.countdown / 1000))}`
       : session.last
-        ? "View results"
-        : "Continue"
+        ? "Continue"
+        : "View results"
     : waiting
       ? "Waiting for others.."
-      : "Lock it in";
+      : session.expired
+        ? "Time's up"
+        : "Lock it in";
   const buttonClassName: ButtonStates = reviewing
     ? session.countdown !== null
       ? "waiting-for-round"
@@ -51,7 +69,10 @@ export function RoundView({ session }: RoundViewProps) {
       ? "waiting-for-others"
       : "submit-guess";
 
-  const disabled = session.submitting || waiting || (reviewing && session.countdown !== null);
+  const { user } = useAuth();
+  const locked = !reviewing && (submitted || waiting || session.expired);
+  const disabled =
+    session.submitting || locked || (reviewing && session.countdown !== null);
 
   return (
     <>
@@ -60,12 +81,14 @@ export function RoundView({ session }: RoundViewProps) {
         labels={labels}
         values={target}
         locks={locks}
-        lockMode={lockMode && !reviewing && !waiting}
-        editable={!reviewing && !waiting}
+        lockMode={lockMode && !reviewing && !locked}
+        editable={!reviewing && !locked}
         animate={reviewing}
         onChange={setValues}
         onToggleLock={(index) =>
-          setLocks((current) => current.map((locked, i) => (i === index ? !locked : locked)))
+          setLocks((current) =>
+            current.map((locked, i) => (i === index ? !locked : locked)),
+          )
         }
       />
       <div className={styles.controls}>
@@ -84,7 +107,7 @@ export function RoundView({ session }: RoundViewProps) {
               <RoundTimer
                 deadline={session.timer.deadline}
                 limitMs={session.timer.limitMs}
-                onExpire={session.expire}
+                onExpire={handleExpire}
               />
             ) : null}
           </div>
@@ -97,7 +120,8 @@ export function RoundView({ session }: RoundViewProps) {
           <Button
             id="button-action"
             variant={
-              buttonClassName === "waiting-for-others" || buttonClassName === "waiting-for-round"
+              buttonClassName === "waiting-for-others" ||
+              buttonClassName === "waiting-for-round"
                 ? "text"
                 : buttonClassName === "game-finished"
                   ? "solid"
@@ -107,7 +131,8 @@ export function RoundView({ session }: RoundViewProps) {
             }
             label={label}
             icon={
-              buttonClassName === "game-finished" || buttonClassName === "round-finished"
+              buttonClassName === "game-finished" ||
+              buttonClassName === "round-finished"
                 ? MdArrowForward
                 : buttonClassName === "submit-guess"
                   ? MdCheck
@@ -116,7 +141,15 @@ export function RoundView({ session }: RoundViewProps) {
             iconPosition="right"
             disabled={disabled}
             className={cx(styles[buttonClassName], styles.button)}
-            onClick={() => (reviewing ? session.next() : session.submit(values))}
+            onClick={() => {
+              if (reviewing) {
+                session.next();
+              } else {
+                vibrate(user.preferences.haptics);
+                setSubmitted(true);
+                session.submit(values);
+              }
+            }}
           />
         </div>
       </div>

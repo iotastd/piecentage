@@ -4,9 +4,15 @@
   gap: 1em;
 
   width: 100%;
-  padding: 1em;
-  background-color: var(--color-surface);
+  padding-block: 1em;
+}
+.section.solid {
+  background: var(--color-surface);
   border-radius: var(--size-border-radius);
+  padding-inline: 1em;
+}
+.section.transparent {
+  padding-inline: 0;
 }
 .header {
   display: flex;

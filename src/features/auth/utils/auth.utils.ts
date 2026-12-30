@@ -23,6 +23,6 @@ export function isMember() {
 }
 
 // Only paths inside this site are followed after signing in, so a crafted link can't send people elsewhere
-export function safeNext(value: string | null) {
+export function safeNext(value: string | null | undefined) {
   return value && /^\/(?![/\\])[\w\-./@?=&%]*$/.test(value) ? value : "/";
 }

@@ -1,0 +1,17 @@
+.notEnough {
+  height: 100%;
+  padding-bottom: 2.5rem;
+}
+.actionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.actionList button {
+  width: 100%;
+  text-wrap: nowrap;
+}
+.actionList > button:first-of-type > svg {
+  margin-left: 0.2rem;
+  font-size: 0.8rem !important;
+}

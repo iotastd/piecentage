@@ -61,7 +61,14 @@ function angleOf(x: number, y: number) {
 }
 
 // True when the label's box sits completely inside the slice.
-function fits(x: number, y: number, width: number, height: number, start: number, end: number) {
+function fits(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  start: number,
+  end: number,
+) {
   const full = isFull(start, end);
 
   return [-1, 0, 1].every((i) =>
@@ -70,7 +77,9 @@ function fits(x: number, y: number, width: number, height: number, start: number
       const py = y + (j * height) / 2;
       const angle = angleOf(px, py);
 
-      return Math.hypot(px, py) <= SAFE_RADIUS && (full || (angle >= start && angle <= end));
+      return (
+        Math.hypot(px, py) <= SAFE_RADIUS && (full || (angle >= start && angle <= end))
+      );
     }),
   );
 }
@@ -101,7 +110,11 @@ function place(
   };
 }
 
-export function layoutLabels(names: string[], values: number[], lockMode: boolean): LabelLayout {
+export function layoutLabels(
+  names: string[],
+  values: number[],
+  lockMode: boolean,
+): LabelLayout {
   const slices: SliceLabel[] = [];
   const sides: Pending[][] = [[], []];
   let start = 0;
@@ -126,7 +139,14 @@ export function layoutLabels(names: string[], values: number[], lockMode: boolea
       slices.push(place(index, lines, spot[0], spot[1], "middle", lockMode, true));
     } else {
       const [ax, ay] = polar(mid, 94);
-      sides[ax >= 0 ? 0 : 1].push({ index, ax, ay, y: ay * 1.25, lines, height: height + 6 });
+      sides[ax >= 0 ? 0 : 1].push({
+        index,
+        ax,
+        ay,
+        y: ay * 1.25,
+        lines,
+        height: height + 6,
+      });
     }
 
     start = end;
@@ -164,7 +184,10 @@ export function layoutLabels(names: string[], values: number[], lockMode: boolea
       );
       slices.push(placed);
 
-      const textWidth = Math.max(24, ...item.lines.map((line) => line.length * CHAR_WIDTH));
+      const textWidth = Math.max(
+        24,
+        ...item.lines.map((line) => line.length * CHAR_WIDTH),
+      );
       const reach = Math.max(textWidth, lockMode ? 24 : 0);
 
       if (side === 0) {
@@ -173,7 +196,9 @@ export function layoutLabels(names: string[], values: number[], lockMode: boolea
         labelMinX = Math.min(labelMinX, -SIDE_X - reach);
       }
 
-      const topY = placed.chip ? placed.chip.cy - 12 : placed.lines[0].y - LINE_HEIGHT / 2;
+      const topY = placed.chip
+        ? placed.chip.cy - 12
+        : placed.lines[0].y - LINE_HEIGHT / 2;
       const bottomY = placed.lines[placed.lines.length - 1].y + LINE_HEIGHT / 2;
 
       labelMinY = Math.min(labelMinY, topY, item.ay * 1.15);

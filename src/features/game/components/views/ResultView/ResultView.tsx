@@ -1,9 +1,10 @@
 import { useState } from "react";
 
-import { useNavigate } from "react-router";
+import { useNavigate } from "@tanstack/react-router";
 
 import { Button, Navbar, Navigator } from "@components";
 import { useStartSolo } from "@features/game/hooks";
+import { useAuth } from "@hooks";
 
 import { CompareTab } from "./tabs/CompareTab";
 
@@ -18,18 +19,31 @@ export function ResultView({ mode, game }: ResultsProps) {
   const startSolo = useStartSolo();
   const [tab, setTab] = useState<ResultTab>("summary");
 
-  // Both buttons start a new solo game from the daily results so i guess that also means going to solo?
+  const { user } = useAuth();
 
   function handleAction() {
+    if (!user.isPremium) {
+      void navigate({ to: "/premium" });
+      return;
+    }
+
     startSolo.mutate(undefined, {
-      onSuccess: () => mode !== "solo" && navigate("/solo"),
+      onSuccess: () => {
+        if (mode !== "solo") {
+          void navigate({ to: "/solo" });
+        }
+      },
     });
   }
 
   return (
     <>
       <h1 className="sr-only">
-        {mode === "daily" ? "Daily results" : mode === "solo" ? "Solo results" : "Online results"}
+        {mode === "daily"
+          ? "Daily results"
+          : mode === "solo"
+            ? "Solo results"
+            : "Online results"}
       </h1>
 
       <Navbar
@@ -75,13 +89,11 @@ export function ResultView({ mode, game }: ResultsProps) {
 
       <Button
         id="button-action"
-
         variant="primary"
-
-        label={mode === "solo" ? "Next game" : "Play solo"}
-
+        label={
+          !user.isPremium ? "Get Premium" : mode === "solo" ? "Next game" : "Play solo"
+        }
         disabled={startSolo.isPending}
-
         onClick={handleAction}
       />
     </>

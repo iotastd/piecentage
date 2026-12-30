@@ -1,0 +1,17 @@
+.toast[data-sonner-toast] {
+  background: var(--color-surface) !important;
+  color: var(--color-text-summary) !important;
+  border: none !important;
+  border-radius: var(--size-border-radius) !important;
+
+  * {
+    color: var(--color-text-summary);
+  }
+}
+.icon {
+  font-size: 1.4em;
+  fill: var(--color-text-icon);
+}
+.icon.error {
+  fill: var(--color-status-error);
+}

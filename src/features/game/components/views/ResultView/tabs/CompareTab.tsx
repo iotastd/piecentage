@@ -12,6 +12,7 @@ export function CompareTab({ game }: ResultViewProps) {
         <Card
           key={round.question.prompt}
           title={round.question.prompt}
+          caption={round.author ? `Suggested by @${round.author}` : undefined}
         >
           <div className={styles.duo}>
             <MiniPie

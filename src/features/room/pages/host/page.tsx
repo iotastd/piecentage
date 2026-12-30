@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@components";
 import { RoomOptions } from "@features/room/components/RoomOptions";
 import type { RoomOptionValues } from "@features/room/components/RoomOptions";
@@ -42,7 +42,8 @@ export function RoomHostPage() {
             disabled={create.isPending}
             onClick={() =>
               create.mutate(options, {
-                onSuccess: (state) => navigate(roomPath(state.room.code, "lobby")),
+                onSuccess: (state) =>
+                  navigate({ to: roomPath(state.room.code, "lobby") }),
               })
             }
           />

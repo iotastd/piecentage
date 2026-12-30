@@ -3,7 +3,7 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import { MdOutlineLock, MdOutlineLockOpen } from "react-icons/md";
 
 import { useMorph } from "@hooks";
-import { cx, moveBoundary, polar, sliceColor, sumTo } from "@utils";
+import { cx, moveBoundary, polar, sliceColor, sumTo, playSliderTick } from "@utils";
 import { PieSlice } from "@features/game/components";
 
 import { beginDrag, stepDrag } from "./PieChart.drag";
@@ -12,11 +12,14 @@ import { layoutLabels } from "./PieChart.labels";
 import type { PieChartProps } from "./PieChart.types";
 import styles from "./PieChart.module.css";
 
+// Out of 1000: arrows reach every position, Page keys move quickly
 const KEY_STEPS: Record<string, number> = {
-  ArrowRight: 5,
-  ArrowUp: 5,
-  ArrowLeft: -5,
-  ArrowDown: -5,
+  ArrowRight: 0.5,
+  ArrowUp: 0.5,
+  ArrowLeft: -0.5,
+  ArrowDown: -0.5,
+  PageUp: 10,
+  PageDown: -10,
 };
 
 function pointerAngle(e: PointerEvent<SVGSVGElement>) {
@@ -30,7 +33,10 @@ function pointerAngle(e: PointerEvent<SVGSVGElement>) {
     const local = point.matrixTransform(ctm.inverse());
 
     // Right at the centre the angle is meaningless, so it is ignored.
-    return { angle: Math.atan2(local.x, -local.y), near: Math.hypot(local.x, local.y) < 10 };
+    return {
+      angle: Math.atan2(local.x, -local.y),
+      near: Math.hypot(local.x, local.y) < 10,
+    };
   }
 
   const box = svg.getBoundingClientRect();
@@ -60,6 +66,12 @@ export function PieChart({
     live.current = values;
   }, [values]);
 
+  useEffect(() => {
+    if (!editable) {
+      drag.current = null;
+    }
+  }, [editable]);
+
   const movable = shown.slice(1).map((_, i) => editable && !locks[i] && !locks[i + 1]);
   const angles = shown.slice(1).map((_, i) => sumTo(shown, i + 1));
   const { slices, bounds } = layoutLabels(labels, shown, lockMode);
@@ -78,7 +90,9 @@ export function PieChart({
     }
 
     const { angle, near } = pointerAngle(e);
-    const started = near ? null : beginDrag(e.pointerId, angle, angles, movable, live.current);
+    const started = near
+      ? null
+      : beginDrag(e.pointerId, angle, angles, movable, live.current);
 
     if (!started) {
       return;
@@ -93,7 +107,8 @@ export function PieChart({
   function handlePointerMove(e: PointerEvent<SVGSVGElement>) {
     const state = drag.current;
 
-    if (!state || state.pointerId !== e.pointerId) {
+    // A drag that is still going when the chart stops being editable changes nothing more
+    if (!editable || !state || state.pointerId !== e.pointerId) {
       return;
     }
 
@@ -104,11 +119,18 @@ export function PieChart({
     }
 
     const step = stepDrag(state, angle, live.current, locks);
+
     drag.current = step.drag;
+
     if (step.drag.k !== null && step.drag.k !== activeHandle) {
       setActiveHandle(step.drag.k);
     }
+
     commit(step.values);
+
+    if (step.changed) {
+      playSliderTick();
+    }
   }
 
   function handlePointerEnd(e: PointerEvent<SVGSVGElement>) {
@@ -121,12 +143,19 @@ export function PieChart({
   function handleNudge(e: KeyboardEvent<SVGCircleElement>, k: number) {
     const step = KEY_STEPS[e.key];
 
-    if (step === undefined) {
-      return;
-    }
+    if (step === undefined) return;
 
     e.preventDefault();
-    commit(moveBoundary(live.current, locks, k, sumTo(live.current, k) + step));
+
+    const current = sumTo(live.current, k);
+    const next = current + step * 10;
+
+    const updated = moveBoundary(live.current, locks, k, next);
+
+    if (updated !== live.current) {
+      commit(updated);
+      playSliderTick();
+    }
   }
 
   function handleLockKey(e: KeyboardEvent<SVGGElement>, index: number) {
@@ -136,7 +165,9 @@ export function PieChart({
     }
   }
 
-  const handleIndices = movable.flatMap((isMovable, i) => (isMovable && !lockMode ? [i] : []));
+  const handleIndices = movable.flatMap((isMovable, i) =>
+    isMovable && !lockMode ? [i] : [],
+  );
   if (activeHandle !== null) {
     const activeIndex = activeHandle - 1;
     const pos = handleIndices.indexOf(activeIndex);
@@ -256,7 +287,7 @@ export function PieChart({
               aria-label={`Boundary between ${labels[i]} and ${labels[i + 1]}`}
               onKeyDown={(e) => handleNudge(e, i + 1)}
             >
-              <title>{`Adjust boundary between ${labels[i]} and ${labels[i + 1]}`}</title>
+              <title>{`${labels[i]} and ${labels[i + 1]}`}</title>
             </circle>
           );
         })}

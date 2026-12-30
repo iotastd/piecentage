@@ -7,13 +7,13 @@ import {
   MdPieChart,
   MdSettings,
 } from "react-icons/md";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { ConfirmDialog, Navbar, Navigator } from "@components";
 import { useLeaveGuard, useRoomState } from "@features/room/hooks";
 import { isRoomCode } from "@features/room/utils";
 
 export function LobbyNavbar() {
-  const { roomId = "" } = useParams();
+  const { roomId = "" } = useParams({ strict: false });
   const navigate = useNavigate();
   const room = useRoomState(roomId, isRoomCode(roomId));
   const status = room.data?.room.status;
@@ -27,7 +27,7 @@ export function LobbyNavbar() {
       <Navigator
         label="Leave room"
         icons={[MdArrowBack]}
-        onClick={() => navigate("/room/join")}
+        onClick={() => navigate({ to: "/room/join" })}
         lead
       />
       <Navigator

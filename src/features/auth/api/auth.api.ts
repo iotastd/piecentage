@@ -20,7 +20,8 @@ export const authApi = {
   register: (input: RegisterInput) => api.post("/auth/register", withUser, input),
   logout: () => api.post("/auth/logout", empty),
   logoutAll: () => api.post("/auth/logout-all", empty),
-  forgotPassword: (email: string) => api.post("/auth/forgot-password", empty, { email }),
+  forgotPassword: (email: string) =>
+    api.post("/auth/forgot-password", empty, { email }),
   resetPassword: (input: { token: string; password: string }) =>
     api.post("/auth/reset-password", empty, input),
   verifyEmail: (token: string) => api.post("/auth/verify-email", empty, { token }),

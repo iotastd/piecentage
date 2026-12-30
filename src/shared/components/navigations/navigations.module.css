@@ -74,9 +74,11 @@
 
 /* States */
 
+.navigator.active:not(.toggle) {
+  pointer-events: none;
+}
 .navigator.active {
   user-select: none;
-  pointer-events: none;
 
   > .body {
     background: var(--color-brand-accent-reduced);

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field } from "@components";
@@ -11,7 +11,7 @@ import { safeNext } from "@features/auth/utils";
 
 export function AuthLoginPage() {
   const navigate = useNavigate();
-  const [params] = useSearchParams();
+  const params = useSearch({ strict: false });
   const login = useLogin();
   const {
     register,
@@ -37,14 +37,14 @@ export function AuthLoginPage() {
       className="page"
     >
       <AuthForm
-        title="Login"
-        subtitle="Piecentage"
-        submitLabel="Sign in"
+        title="Welcome back!"
+        subtitle="Piecentage missed you.."
+        submitLabel="Login"
         pending={login.isPending}
         error={message}
         onSubmit={handleSubmit((values) =>
           login.mutate(values, {
-            onSuccess: () => navigate(safeNext(params.get("next")), { replace: true }),
+            onSuccess: () => navigate({ to: safeNext(params.next), replace: true }),
           }),
         )}
         footer={

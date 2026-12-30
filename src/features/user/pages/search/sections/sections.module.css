@@ -1,0 +1,12 @@
+.search {
+  padding-bottom: 0.5em;
+}
+.list {
+  max-width: 500px;
+  height: 100%;
+}
+@media (min-width: 500px) {
+  .list *::before {
+    border-radius: var(--size-border-radius);
+  }
+}

@@ -16,15 +16,24 @@ import {
   DropdownTrigger,
   UserAvatar,
 } from "@components";
+import { avatarProps } from "@types";
+import { userPath } from "@features/user/utils";
 
 interface PlayerItemProps {
   entry: RoomPlayerEntry;
   isMe: boolean;
   canManage: boolean;
+  onMakeHost: (userId: string) => void;
   onKick: (userId: string) => void;
 }
 
-export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) {
+export function PlayerItem({
+  entry,
+  isMe,
+  canManage,
+  onKick,
+  onMakeHost,
+}: PlayerItemProps) {
   const [asking, setAsking] = useState(false);
 
   const { player } = entry;
@@ -33,8 +42,8 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
     <li className={styles.item}>
       <UserAvatar
         className={styles.avatar}
-        color={player.avatarColor}
-        name={player.username}
+        {...avatarProps(player)}
+        name={player.displayName}
       />
 
       <h2 className={styles.header}>
@@ -42,7 +51,7 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
         {isMe && <span className={styles.summary}>You</span>}
         {entry.isHost && <span className={styles.summary}>Host</span>}
       </h2>
-      <span className={styles.summary}>@{player.displayName}</span>
+      <span className={styles.summary}>@{player.username}</span>
 
       {!isMe && (
         <Dropdown>
@@ -61,13 +70,26 @@ export function PlayerItem({ entry, isMe, canManage, onKick }: PlayerItemProps) 
             }
           />
           <DropdownContent>
-            <DropdownItem onClick={() => window.open(`/user/${player.id}`, "_blank", "noopener")}>
+            <DropdownItem
+              onClick={() =>
+                window.open(
+                  `${userPath(player.username)}?${new URLSearchParams({ from: "lobby" })}`,
+                  "_blank",
+                  "noopener",
+                )
+              }
+            >
               View profile
             </DropdownItem>
             {canManage && (
               <>
                 <DropdownSeparator />
-                <DropdownDangerItem onClick={() => setAsking(true)}>Kick</DropdownDangerItem>
+                <DropdownItem onClick={() => onMakeHost(player.id)}>
+                  Promote
+                </DropdownItem>
+                <DropdownDangerItem onClick={() => setAsking(true)}>
+                  Kick
+                </DropdownDangerItem>
               </>
             )}
           </DropdownContent>

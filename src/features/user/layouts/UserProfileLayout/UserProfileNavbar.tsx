@@ -1,29 +1,43 @@
 import { MdNavigateBefore, MdOutlineSettings, MdSettings } from "react-icons/md";
 import { Navbar, Navigator } from "@components";
-import { useMatch, useParams } from "react-router";
-import { useProfile } from "@features/user/hooks";
+import { useLocation, useParams, useSearch } from "@tanstack/react-router";
 import { useAuth } from "@hooks";
+import { userPath } from "@features/user/utils";
 
 export function UserProfileNavbar() {
-  const match = useMatch("/user/:userId/edit");
-  const { userId = "" } = useParams();
+  const { pathname } = useLocation();
+  const { username = "" } = useParams({ strict: false });
+  const { from } = useSearch({ strict: false });
   const { user } = useAuth();
-  const profile = useProfile(userId);
-  const data = profile.data;
-  const ownProfile = data?.id === user.id;
+  const nested = /\/(edit|friends)\/?$/.test(pathname);
+  const ownProfile = !user.isGuest && username === user.username;
 
   return (
     <Navbar>
       <Navigator
-        to={match ? `/user/${userId}` : "/"}
+        to={
+          from === "search"
+            ? "/user/search"
+            : from === "outgoing"
+              ? `${userPath(user.username)}/friends/outgoing`
+              : from === "incomming"
+                ? `${userPath(user.username)}/friends/incomming`
+                : from === "friends"
+                  ? `${userPath(user.username)}/friends`
+                  : nested
+                    ? userPath(username)
+                    : "/"
+        }
+        onClick={() => (from === "lobby" ? window.close() : undefined)}
         label="Back"
-        title="Homepage"
+        title={nested ? "Profile" : "Homepage"}
         icons={[MdNavigateBefore, MdNavigateBefore]}
         lead
       />
       {ownProfile && (
         <Navigator
-          to="settings"
+          to={userPath(username, "settings")}
+          ariaLabel="Settings"
           icons={[MdOutlineSettings, MdSettings]}
         />
       )}

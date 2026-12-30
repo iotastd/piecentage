@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { MdRefresh } from "react-icons/md";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
@@ -7,7 +7,7 @@ import { AuthContext } from "@contexts";
 import { ConfirmDialog } from "@components";
 import { setSessionLostHandler } from "@services";
 import { meKey } from "@features/auth/hooks";
-import { isMember, setMember } from "@features/auth/utils";
+import { isMember, resetSession, setMember } from "@features/auth/utils";
 import { ErrorPage } from "@features";
 import type { DefaultProviderProps } from "@types";
 import type { Action } from "@features/error/types";
@@ -27,7 +27,27 @@ export function AuthProvider({ children }: DefaultProviderProps) {
     retry: false,
   });
 
-  useEffect(() => void setSessionLostHandler(() => isMember() && setEnded(true)), []);
+  // A member is asked to sign in again; a guest simply gets a new guest session
+  useEffect(
+    () =>
+      void setSessionLostHandler(() => {
+        if (isMember()) {
+          setEnded(true);
+        } else {
+          void resetSession(client);
+        }
+      }),
+    [client],
+  );
+
+  const motion = me.data?.preferences.motion;
+  const colorBlind = me.data?.preferences.colorBlind;
+  useEffect(() => {
+    document.documentElement.dataset.colorBlind = String(!!colorBlind);
+  }, [colorBlind]);
+  useEffect(() => {
+    document.documentElement.dataset.motion = motion ?? "system";
+  }, [motion]);
   useEffect(() => me.data && setMember(!me.data.isGuest), [me.data]);
 
   const user = me.data;
@@ -46,9 +66,11 @@ export function AuthProvider({ children }: DefaultProviderProps) {
   function leaveSession(signIn: boolean) {
     setEnded(false);
     setMember(false);
-    client.clear();
+    void resetSession(client);
 
-    signIn && navigate("/login");
+    if (signIn) {
+      navigate({ to: "/login" });
+    }
   }
 
   const sessionDialog = (
@@ -59,9 +81,9 @@ export function AuthProvider({ children }: DefaultProviderProps) {
           leaveSession(false);
         }
       }}
-      title="Your session ended"
-      description="Please sign in again to keep going, or carry on as a guest."
-      confirmLabel="Sign in"
+      title="Your session ended!"
+      description="Please login again to keep going, or carry on as a guest."
+      confirmLabel="Login"
       cancelLabel="Play as guest"
       onConfirm={() => leaveSession(true)}
     />
@@ -86,11 +108,14 @@ export function AuthProvider({ children }: DefaultProviderProps) {
 
   if (!value) {
     return isMember() ? (
-      <ErrorPage
-        code={401}
-        message={"Your session has expired."}
-        action={refreshAction}
-      />
+      <>
+        <ErrorPage
+          code={401}
+          message={"Your session has expired."}
+          action={refreshAction}
+        />
+        {sessionDialog}
+      </>
     ) : (
       <ErrorPage
         code={503}

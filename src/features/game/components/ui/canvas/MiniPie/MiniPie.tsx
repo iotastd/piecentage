@@ -1,11 +1,17 @@
-import { sliceColor, sumTo } from "@utils";
+import { cx, sliceColor, sumTo } from "@utils";
 import { PieSlice } from "@features/game/components";
 import type { MiniPieProps } from "./MiniPie.types";
 import styles from "./MiniPie.module.css";
 
-export function MiniPie({ values, label, colors, caption }: MiniPieProps) {
+export function MiniPie({
+  values,
+  label,
+  colors,
+  caption,
+  className = "",
+}: MiniPieProps) {
   return (
-    <figure className={styles.figure}>
+    <figure className={cx(styles.figure, className)}>
       <svg
         className={styles.pie}
         viewBox="-101 -101 202 202"

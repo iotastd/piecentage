@@ -1,16 +1,17 @@
+import { MdFlag, MdLocalFireDepartment, MdStar } from "react-icons/md";
+
 import { PageHeader } from "@components";
-import styles from "./sections.module.css";
+import { timeAgo } from "@utils";
+import type { PublicProfile } from "@types";
 import { ScoreDial } from "@features/game/components";
-import type { UserProfileData } from "@types";
 import { StatsChip, StreakBadge } from "@features/user/components";
-import { MdFlag, MdLocalFireDepartment } from "react-icons/md";
+
+import styles from "./sections.module.css";
 
 interface UserProfileStatsSectionProps {
-  data: UserProfileData;
+  stats: NonNullable<PublicProfile["stats"]>;
 }
-export function UserProfileStatsSection({ data }: UserProfileStatsSectionProps) {
-  const lastPlayed = String(new Date().getHours()) + "hrs";
-
+export function UserProfileStatsSection({ stats }: UserProfileStatsSectionProps) {
   return (
     <section
       id="section-user-profile-stats"
@@ -18,22 +19,26 @@ export function UserProfileStatsSection({ data }: UserProfileStatsSectionProps) 
     >
       <PageHeader
         title="Stats"
-        subtitle={`Last played ${lastPlayed} ago`}
+        subtitle={
+          stats.lastPlayedAt
+            ? `Last played ${timeAgo(stats.lastPlayedAt)}`
+            : "No games yet"
+        }
         align="left"
         className={styles.statsHeader}
       />
-      <StreakBadge streakCount={data.stats?.streak || 0} />
+      <StreakBadge streakCount={stats.streak} />
       <div className={styles.scoreBox}>
         <ScoreDial
-          size="lg"
-          score={data.stats?.bestDailyScore || 0}
+          size="md"
+          score={stats.daily.bestScore}
           caption="Best Daily"
           numbered
         />
         <ScoreDial
-          size="lg"
-          score={data.stats?.bestSoloScore || 0}
-          caption="Best Solo"
+          size="md"
+          score={stats.solo.bestScore}
+          caption={stats.solo.bestScore === 0 ? "Never played solo" : "Best Solo"}
           numbered
         />
       </div>
@@ -41,13 +46,47 @@ export function UserProfileStatsSection({ data }: UserProfileStatsSectionProps) 
         <StatsChip
           IconElement={MdFlag}
           label="Finished games"
-          value={data.stats?.gamesCompleted}
+          value={stats.gamesCompleted}
         />
         <StatsChip
           label="Best streak"
           IconElement={MdLocalFireDepartment}
-          value={data.stats?.bestStreak}
+          value={stats.bestStreak}
         />
+        <StatsChip
+          label="Multiplayer wins"
+          IconElement={MdStar}
+          value={stats.room.won}
+        />
+      </div>
+      <div className={styles.table}>
+        <table className={styles.modes}>
+          <caption className="sr-only">Statistics by game mode</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mode</th>
+              <th scope="col">Played</th>
+              <th scope="col">Average</th>
+              <th scope="col">Best</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(
+              [
+                ["Daily", stats.daily],
+                ["Solo", stats.solo],
+                ["Multiplayer", stats.room],
+              ] as const
+            ).map(([name, mode]) => (
+              <tr key={name}>
+                <th scope="row">{name}</th>
+                <td>{mode.played}</td>
+                <td>{mode.averageScore}</td>
+                <td>{mode.bestScore}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );

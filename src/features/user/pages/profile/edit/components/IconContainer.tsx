@@ -19,6 +19,7 @@ export function IconContainer({ label, setIconLabel }: IconContainerProps) {
           active={option.label === label}
           key={option.label}
           Icon={option.Component}
+          label={option.label}
           angle={(360 / profileIconOptions.length) * i}
           delay={i * 10}
           onClick={() => setIconLabel(option.label)}

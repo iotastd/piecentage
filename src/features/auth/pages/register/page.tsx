@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field } from "@components";
@@ -26,7 +26,8 @@ export function AuthRegisterPage() {
 
   // Server-side field problems (name taken, password too weak) are shown under the matching field
   const server = register.error instanceof ApiClientError ? register.error : null;
-  const fieldError = (name: string) => server?.errors.find((error) => error.path === name)?.message;
+  const fieldError = (name: string) =>
+    server?.errors.find((error) => error.path === name)?.message;
   const message = server
     ? server.errors.length
       ? null
@@ -41,36 +42,38 @@ export function AuthRegisterPage() {
       className="page"
     >
       <AuthForm
-        title="Create account"
+        title="Create an account"
         subtitle={isGuest ? "From a guest to a member of Piecentage" : "Piecentage"}
         submitLabel="Create account"
         pending={register.isPending}
         error={message}
         onSubmit={handleSubmit((values) =>
           register.mutate(values, {
-            onSuccess: () => navigate("/", { replace: true }),
+            onSuccess: () => navigate({ to: "/", replace: true }),
           }),
         )}
         footer={
           <span>
-            Already have an account? <Link to="/login">Sign in</Link>
+            Already have an account? <Link to="/login">Login instead</Link>
           </span>
         }
       >
         <Field
           label="Username"
-          autoComplete="username"
+          autoComplete="off"
           autoCapitalize="off"
           max={20}
           error={errors.username?.message ?? fieldError("username")}
+          placeholder="blazeboii69"
           {...field("username")}
         />
         <Field
           label="Email"
           type="email"
           inputMode="email"
-          autoComplete="email"
+          autoComplete="off"
           autoCapitalize="off"
+          placeholder="example@mail.com"
           max={254}
           error={errors.email?.message ?? fieldError("email")}
           {...field("email")}
@@ -78,7 +81,8 @@ export function AuthRegisterPage() {
         <Field
           label="Password"
           type="password"
-          autoComplete="new-password"
+          autoComplete="off"
+          placeholder={"*".repeat(12)}
           max={128}
           error={errors.password?.message ?? fieldError("password")}
           {...field("password")}

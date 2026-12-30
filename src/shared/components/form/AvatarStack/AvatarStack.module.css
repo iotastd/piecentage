@@ -8,8 +8,12 @@
   height: var(--size);
   flex-shrink: 0;
   padding: 0;
-  border: 2px solid var(--color-background);
+  border: var(--size-border-thickness) solid var(--color-background);
   box-sizing: border-box;
+}
+
+.item.user {
+  z-index: 2;
 }
 
 .stack .item + .item {

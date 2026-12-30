@@ -13,10 +13,16 @@
 
   flex: none;
   border-radius: 50%;
+
+  transition: var(--time-delay-all) all;
 }
 .dial.sm {
   width: 64px;
   height: 64px;
+}
+.dial.md {
+  width: 140px;
+  height: 140px;
 }
 .dial.lg {
   width: 200px;
@@ -28,6 +34,9 @@
 }
 .sm > .number {
   font-size: 1.1rem;
+}
+.md > .number {
+  font-size: 1.8rem;
 }
 .lg > .number {
   font-size: 3rem;

@@ -1,3 +1,6 @@
+:has(> .field) {
+  width: 100%;
+}
 .field {
   display: flex;
   align-items: center;

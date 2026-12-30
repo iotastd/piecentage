@@ -25,21 +25,25 @@ const iso = z.string();
 
 export const preferencesSchema = z.object({
   theme: z.enum(["dark", "light", "system"]),
-  language: z.literal("en"),
+  language: z.enum(["en"]),
   motion: z.enum(["system", "reduce"]),
   publicStats: z.boolean(),
+  friendRequests: z.boolean(),
+  haptics: z.number(),
+  colorBlind: z.boolean(),
 });
 
 export const userSchema = z.object({
   id: z.string(),
   username: z.string(),
   displayName: z.string(),
-  bio: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   email: z.string().nullable(),
   emailVerified: z.boolean(),
   role: z.enum(["guest", "user", "admin"]),
   isGuest: z.boolean(),
+  isPremium: z.boolean(),
   preferences: preferencesSchema,
   createdAt: iso,
 });
@@ -47,26 +51,37 @@ export const userSchema = z.object({
 export const playerSchema = z.object({
   id: z.string(),
   displayName: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   isGuest: z.boolean(),
   username: z.string(),
 });
 
+const modeSummarySchema = z.object({
+  played: z.number(),
+  completed: z.number(),
+  bestScore: z.number(),
+  averageScore: z.number(),
+});
+
 export const publicProfileSchema = z.object({
   id: z.string(),
-  username: z.string().nullable(),
+  username: z.string(),
   displayName: z.string(),
-  bio: z.string(),
-  avatarColor: z.number(),
+  avatarColor: z.string(),
+  avatarIcon: z.string(),
   isGuest: z.boolean(),
   createdAt: iso,
+  relationship: z.enum(["self", "none", "friends", "requested", "incoming", "blocked"]),
   stats: z
     .object({
       gamesCompleted: z.number(),
-      bestSoloScore: z.number(),
-      bestDailyScore: z.number(),
+      daily: modeSummarySchema,
+      solo: modeSummarySchema,
+      room: modeSummarySchema.extend({ won: z.number() }),
       streak: z.number(),
       bestStreak: z.number(),
+      lastPlayedAt: iso.nullable(),
     })
     .nullable(),
 });
@@ -106,11 +121,14 @@ export const statsSchema = z.object({
 
 // ---- solo and daily games ----
 
-export const answerSchema = z.array(z.object({ label: z.string(), weight: z.number() }));
+export const answerSchema = z.array(
+  z.object({ label: z.string(), weight: z.number() }),
+);
 
 export const roundResultSchema = z.object({
   index: z.number(),
   prompt: z.string(),
+  author: z.string().nullable(),
   status: z.enum(["active", "submitted", "timeout"]),
   guess: z.array(z.number()),
   answer: answerSchema,
@@ -180,6 +198,7 @@ export const roomEntrySchema = z.object({
 export const closedRoundSchema = z.object({
   index: z.number(),
   prompt: z.string(),
+  author: z.string().nullable(),
   answer: answerSchema,
   entries: z.array(roomEntrySchema),
 });
@@ -236,6 +255,7 @@ export const roomPageSchema = z.object({
 export const roomResultSchema = z.object({
   code: z.string(),
   winnerId: z.string().nullable(),
+  endedEarly: z.boolean(),
   ranking: z.array(
     z.object({
       rank: z.number(),
@@ -249,7 +269,9 @@ export const roomResultSchema = z.object({
   rounds: z.array(closedRoundSchema),
 });
 
-export const myRoomSchema = z.object({ code: z.string(), status: z.string() }).nullable();
+export const myRoomSchema = z
+  .object({ code: z.string(), status: z.string() })
+  .nullable();
 
 export type Preferences = z.infer<typeof preferencesSchema>;
 export type ApiUser = z.infer<typeof userSchema>;
@@ -265,24 +287,6 @@ export type RoomPage = z.infer<typeof roomPageSchema>;
 export type RoomListItem = RoomPage["items"][number];
 export type RoomResult = z.infer<typeof roomResultSchema>;
 export type ClosedRound = z.infer<typeof closedRoundSchema>;
-export interface UserProfileStats {
-  gamesCompleted: number;
-  bestSoloScore: number;
-  bestDailyScore: number;
-  streak: number;
-  bestStreak: number;
-}
-export interface UserProfileData {
-  id: string;
-  username: string | null;
-  displayName: string;
-  bio: string;
-  avatarColor: number;
-  isGuest: boolean;
-  createdAt: string;
-  stats: UserProfileStats | null;
-}
-
 export type HexCode = `#${string}`;
 export type CSSVariable = `--${string}`;
 export type ColorType = HexCode;
@@ -349,5 +353,56 @@ export const profileIconOptions: ProfileIconObject[] = [
   { label: "sparkles", Component: MdAutoAwesome },
 ];
 export const getIconFromLabel = (label: string) => {
-  return profileIconOptions.find((option) => option.label === label)?.Component ?? MdPerson;
+  return (
+    profileIconOptions.find((option) => option.label === label)?.Component ?? MdPerson
+  );
 };
+export const getColorFromLabel = (label: string): ColorType => {
+  const match = profileColorOptions.find((option) => option.label === label);
+  return (match ?? profileColorOptions[0]).color;
+};
+
+// The two UserAvatar props for anyone the server describes
+export const avatarProps = (who: { avatarColor: string; avatarIcon: string }) => ({
+  color: getColorFromLabel(who.avatarColor),
+  IconComponent: getIconFromLabel(who.avatarIcon),
+});
+
+export const friendOverviewSchema = z.object({
+  friends: z.array(playerSchema),
+  incoming: z.array(playerSchema),
+  outgoing: z.array(playerSchema),
+});
+export const reportSchema = z.object({
+  id: z.string(),
+  targetType: z.enum(["user", "puzzle"]),
+  username: z.string().nullable(),
+  reason: z.string(),
+  status: z.enum(["open", "resolved", "dismissed"]),
+  createdAt: iso,
+});
+export const openReportSchema = reportSchema
+  .omit({ status: true })
+  .extend({ targetId: z.string(), details: z.string() });
+export const suggestionSchema = z.object({
+  id: z.string(),
+  prompt: z.string(),
+  category: z.string(),
+  slices: z.array(z.object({ label: z.string(), weight: z.number() })),
+  status: z.enum(["pending", "approved", "rejected"]),
+  note: z.string(),
+  author: z.string().nullable(),
+  createdAt: iso,
+});
+
+export const REPORT_REASONS = [
+  { value: "harassment", label: "Harassment" },
+  { value: "offensive_name", label: "Offensive name" },
+  { value: "cheating", label: "Cheating" },
+  { value: "spam", label: "Spam" },
+  { value: "other", label: "Something else" },
+] as const;
+
+export type Player = z.infer<typeof playerSchema>;
+export type FriendOverview = z.infer<typeof friendOverviewSchema>;
+export type Suggestion = z.infer<typeof suggestionSchema>;

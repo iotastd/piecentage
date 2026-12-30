@@ -25,6 +25,10 @@
   border-color: var(--color-brand-accent);
 }
 
+.card.done {
+  border-color: transparent;
+}
+
 /* Children */
 .label {
   grid-area: label;

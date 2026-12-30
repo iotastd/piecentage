@@ -1,13 +1,10 @@
 import { Menu } from "@base-ui/react/menu";
 import styles from "./Dropdown.module.css";
 import { cx } from "@utils";
-import { NavLink, type To } from "react-router";
+import { Link } from "@tanstack/react-router";
 
 export const Dropdown = Menu.Root;
 export const DropdownTrigger = Menu.Trigger;
-export const DropdownPortal = Menu.Portal;
-export const DropdownGroup = Menu.Group;
-export const DropdownGroupLabel = Menu.GroupLabel;
 
 export function DropdownContent(props: React.ComponentProps<typeof Menu.Popup>) {
   return (
@@ -43,14 +40,13 @@ export function DropdownItem(props: React.ComponentProps<typeof Menu.Item>) {
 export function DropdownLink({
   to,
   ...props
-}: React.ComponentProps<typeof Menu.Item> & { to: To }) {
+}: React.ComponentProps<typeof Menu.Item> & { to: string }) {
   return (
-    <NavLink to={to}>
-      <Menu.Item
-        {...props}
-        className={styles.item}
-      />
-    </NavLink>
+    <Menu.Item
+      {...props}
+      className={styles.item}
+      render={<Link to={to} />}
+    />
   );
 }
 

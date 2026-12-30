@@ -5,4 +5,6 @@ export interface ModeCardProps {
   variant?: "primary" | "solid";
   isLocked?: boolean;
   premiumOnly?: boolean;
+  // Already played today: the outline fades without changing the card's size
+  done?: boolean;
 }

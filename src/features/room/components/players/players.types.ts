@@ -8,4 +8,5 @@ export interface PlayerListProps {
   meId: string;
   canManage: boolean;
   onKick: (userId: string) => void;
+  onMakeHost: (userId: string) => void;
 }

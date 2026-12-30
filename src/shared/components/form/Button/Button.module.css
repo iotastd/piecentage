@@ -13,6 +13,7 @@
   > .label {
     font-size: 1rem;
     font-weight: normal;
+    transition: var(--time-delay-all) color;
   }
   > .icon {
     fill: var(--color-text-icon);
@@ -22,6 +23,18 @@
   }
 
   transition: var(--time-delay-all) all;
+}
+.button.floating {
+  width: 0.8em;
+  max-height: 3em;
+  position: fixed;
+
+  bottom: 1em;
+  right: 1em;
+
+  .icon {
+    font-size: 1.2rem !important;
+  }
 }
 .button:active {
   scale: 0.98;
@@ -39,8 +52,38 @@
     fill: var(--color-text-label);
   }
 }
+.button.solid > .label {
+  color: var(--color-text-summary);
+}
 .button.solid-raised {
   background: var(--color-surface-overlay);
+}
+.button.danger {
+  background: var(--color-status-error);
+
+  > .icon {
+    fill: var(--color-text-primary);
+  }
+}
+.button.danger-reduced {
+  background: var(--color-status-error-reduced);
+
+  > .label {
+    color: var(--color-status-error);
+  }
+  > .icon {
+    fill: var(--color-status-error);
+  }
+}
+.button.accent {
+  background: var(--color-brand-accent-reduced);
+
+  > .label {
+    color: var(--color-brand-primary);
+  }
+  > .icon {
+    fill: var(--color-brand-primary);
+  }
 }
 .button.active {
   background: var(--color-text-label);
@@ -74,8 +117,25 @@
   .button.primary:is(:hover, :focus-visible) {
     background: var(--color-brand-primary-raised);
   }
+  .button.danger:is(:hover, :focus-visible) {
+    background: var(--color-status-error-raised);
+  }
   .button:not(.primary, .active, :disabled):is(:hover, :focus-visible) {
     background: var(--color-surface-raised);
+  }
+  .button.danger-reduced:is(:hover, :focus-visible) {
+    background: var(--color-status-error);
+  }
+  .button.accent:is(:hover, :focus-visible) {
+    background: var(--color-brand-accent);
+  }
+  .button:is(.danger-reduced, .accent):hover {
+    > .label {
+      color: var(--color-text-primary);
+    }
+    > .icon {
+      fill: var(--color-text-primary);
+    }
   }
 }
 

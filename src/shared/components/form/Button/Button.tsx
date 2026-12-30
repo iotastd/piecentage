@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { cx } from "@utils";
 import type { ButtonProps } from "./Button.types";
 import styles from "./Button.module.css";
@@ -14,6 +14,7 @@ export function Button({
   title,
   shape = "round",
   className = "",
+  mode = "default",
   onClick,
   iconPosition = "left",
   path,
@@ -31,6 +32,7 @@ export function Button({
         styles[variant],
         active && styles.active,
         styles[shape],
+        styles[mode],
         className,
       )}
       aria-label={ariaLabel}
@@ -40,7 +42,7 @@ export function Button({
       onClick={(event) => {
         onClick?.(event);
 
-        if (path) navigate(path);
+        if (path) navigate({ to: path });
       }}
     >
       {Icon && iconPosition === "left" && (

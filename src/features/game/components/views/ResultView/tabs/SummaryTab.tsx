@@ -1,6 +1,6 @@
 import { Card } from "@components";
 import type { Round } from "@features/game/types";
-import { TIERS, biggestMiss, roundScore, tierFor, totalScore } from "@features/game/utils";
+import { TIERS, biggestMiss, roundScore, tierFor } from "@features/game/utils";
 import { MiniPie, Legend, ScoreDial } from "@features/game/components";
 
 import type { ResultViewProps } from "../ResultView.types";
@@ -28,14 +28,13 @@ function Duo({ round }: { round: Round }) {
 
 export function SummaryTab({ mode, game }: ResultViewProps) {
   const { history } = game;
-  const total = totalScore(history);
-  const average = Math.round(total / (history.length || 1));
+  const average = game.score;
   const ranked = [...history].sort((a, b) => roundScore(b) - roundScore(a));
   const miss = biggestMiss(history);
   const counts = TIERS.map(
     (tier) => history.filter((round) => tierFor(roundScore(round)) === tier).length,
   );
-  const bestAverage = Math.round(Math.max(game.previousBest, total) / (history.length || 1));
+  const bestAverage = Math.max(game.previousBest, average);
 
   return (
     <>
@@ -46,7 +45,9 @@ export function SummaryTab({ mode, game }: ResultViewProps) {
           numbered
           caption={tierFor(average).label}
         />
-        <small className={styles.summary}>The fuller the pie, the closer you were</small>
+        <small className={styles.summary}>
+          The fuller the pie, the closer you were
+        </small>
       </Card>
       {history.length > 1 && (
         <>
@@ -84,7 +85,11 @@ export function SummaryTab({ mode, game }: ResultViewProps) {
         </Card>
       )}
       {mode === "solo" && (
-        <Card title={total > game.previousBest ? "A new personal best" : "Against your best"}>
+        <Card
+          title={
+            average > game.previousBest ? "A new personal best" : "Against your best"
+          }
+        >
           <div className={styles.duo}>
             <ScoreDial
               score={average}

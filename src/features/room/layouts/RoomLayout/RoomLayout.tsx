@@ -1,5 +1,5 @@
 import { ViewTransition, useEffect } from "react";
-import { Outlet, useNavigate } from "react-router";
+import { Outlet, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar, Navigator, PageHeader } from "@components";
 import { useAuth } from "@hooks";
@@ -10,16 +10,22 @@ import { RoomNavbar } from "./RoomNavbar";
 export function RoomLayout() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const mine = useQuery({ queryKey: ["rooms", "mine"], queryFn: roomApi.mine, staleTime: 0 });
+  const mine = useQuery({
+    queryKey: ["rooms", "mine"],
+    queryFn: roomApi.mine,
+    staleTime: 0,
+  });
 
   // Someone already in a room goes straight back to it instead of starting another
   useEffect(() => {
-    if (mine.data) {
-      navigate(roomPath(mine.data.code, mine.data.status === "playing" ? "play" : "lobby"), {
+    // Only a fresh answer counts: a cached one may be the room that was just left
+    if (mine.data && mine.isFetchedAfterMount) {
+      navigate({
+        to: roomPath(mine.data.code, mine.data.status === "playing" ? "play" : "lobby"),
         replace: true,
       });
     }
-  }, [mine.data, navigate]);
+  }, [mine.data, mine.isFetchedAfterMount, navigate]);
 
   return (
     <>
@@ -31,6 +37,7 @@ export function RoomLayout() {
         variant="fill"
       />
       <Navbar
+        role="tablist"
         ariaLabel="Room options"
         centered
       >

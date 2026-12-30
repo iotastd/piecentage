@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Card, UserAvatar } from "@components";
 import { MiniPie, Legend } from "@features/game/components";
@@ -8,10 +8,11 @@ import { useRoomState } from "@features/room/hooks";
 import { isRoomCode, normalizeCode } from "@features/room/utils";
 import styles from "./results.module.css";
 import { cx } from "@utils";
+import { avatarProps } from "@types";
 import { FaCrown } from "react-icons/fa";
 
 export function RoomLobbyResultPage() {
-  const { roomId = "" } = useParams();
+  const { roomId = "" } = useParams({ strict: false });
   const code = normalizeCode(roomId);
   const room = useRoomState(code, isRoomCode(code));
   const meId = room.data?.me.userId;
@@ -40,8 +41,10 @@ export function RoomLobbyResultPage() {
     );
   }
 
-  const { ranking, rounds, winnerId } = result.data;
-  const names = new Map(ranking.map((entry) => [entry.player.id, entry.player.displayName]));
+  const { ranking, rounds, winnerId, endedEarly } = result.data;
+  const names = new Map(
+    ranking.map((entry) => [entry.player.id, entry.player.displayName]),
+  );
 
   return (
     <main
@@ -52,6 +55,14 @@ export function RoomLobbyResultPage() {
         className={styles.scroll}
         aria-label="Results"
       >
+        {endedEarly && (
+          <p
+            className="text-summary"
+            role="status"
+          >
+            The game ended early because there weren’t enough players left.
+          </p>
+        )}
         <Card
           title="Ranking"
           className={cx(styles.card, styles.container)}
@@ -76,17 +87,25 @@ export function RoomLobbyResultPage() {
                 )}
                 <UserAvatar
                   className={styles.avatar}
-                  color={entry.player.avatarColor}
+                  {...avatarProps(entry.player)}
                   name={entry.player.displayName}
                 />
                 <span className={styles.name}>
                   {entry.player.displayName}
-                  {entry.player.id === meId ? <span className={styles.badge}>you</span> : ""}
+                  {entry.player.id === meId ? (
+                    <span className={styles.badge}>you</span>
+                  ) : (
+                    ""
+                  )}
                 </span>
                 <span className={styles.score}>
                   <strong>{entry.totalScore}</strong>
                   <small>
-                    {tierFor(Math.round(entry.totalScore / Math.max(1, entry.scores.length))).label}
+                    {
+                      tierFor(
+                        Math.round(entry.totalScore / Math.max(1, entry.scores.length)),
+                      ).label
+                    }
                   </small>
                 </span>
               </li>
@@ -96,7 +115,7 @@ export function RoomLobbyResultPage() {
         {rounds.map((round) => (
           <Card
             key={round.index}
-            caption={`#${round.index + 1}`}
+            caption={`#${round.index + 1}${round.author ? ` · suggested by @${round.author}` : ""}`}
             title={round.prompt}
             className={styles.card}
           >

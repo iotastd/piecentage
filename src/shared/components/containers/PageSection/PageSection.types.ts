@@ -5,6 +5,8 @@ export interface PageSectionProps {
   id?: string;
   title: string;
   children?: React.ReactNode;
+  variant?: "solid" | "transparent";
+  className?: string;
   action?: {
     icon?: IconType;
     title: string;

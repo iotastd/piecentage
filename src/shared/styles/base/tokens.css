@@ -72,9 +72,31 @@
   --size-border-radius: 12px;
   --size-border-thickness: 1px;
   --size-blur-sm: 6px;
+
+  /* Overlaying colors (so the colors that overlay) */
+  --color-overlay: rgb(0 0 0 / 60%);
+  --shadow-modal: 0 12px 40px rgb(0 0 0 / 40%);
+  --shadow-dropdown: 0 8px 24px rgb(0 0 0 / 30%);
   --size-media-sm: 400px;
+
+  /* Stacking (bcs the app is one isolated layer, so portalled overlays are always above it) */
+  --layer-dropdown: 100;
+  --layer-backdrop: 200;
+  --layer-modal: 201;
 
   /* Timings */
   --time-delay-all: 100ms;
   --time-delay-page: 100ms;
+}
+
+/* The "Color blind mode" setting. btw, these are Okabe-Ito palettes */
+:root[data-color-blind="true"] {
+  --slice-1: #e69f00;
+  --slice-2: #56b4e9;
+  --slice-3: #009e73;
+  --slice-4: #f0e442;
+  --slice-5: #0072b2;
+  --slice-6: #d55e00;
+  --slice-7: #cc79a7;
+  --slice-8: #999999;
 }

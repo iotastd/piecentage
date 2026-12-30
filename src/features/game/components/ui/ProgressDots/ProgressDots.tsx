@@ -15,7 +15,11 @@ export function ProgressDots({ total, current }: ProgressDotsProps) {
           key={i}
           title={`
                         Round ${i + 1}/${total} ${
-                          i < current ? "(Completed)" : i > current ? "(Not started)" : "(Current)"
+                          i < current
+                            ? "(Completed)"
+                            : i > current
+                              ? "(Not started)"
+                              : "(Current)"
                         }
                     `}
           className={cx(

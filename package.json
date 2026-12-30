@@ -11,20 +11,19 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --pretty",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "bun test tests"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.22",
     "@tanstack/react-query": "^5.108.8",
-    "class-variance-authority": "^0.7.1",
+    "@tanstack/react-router": "^1",
     "input-otp": "^1.5.0",
-    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
     "react-icons": "^5.7.0",
-    "react-router": "^8.5.4",
     "sonner": "^2.0.8",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
@@ -44,6 +43,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",

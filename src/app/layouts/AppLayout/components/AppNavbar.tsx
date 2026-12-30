@@ -1,12 +1,31 @@
 import { Navbar } from "@components";
+import { useAuth } from "@hooks";
 
-import { AccountPageNavigator, LandingPageNavigator, InboxPageNavigator } from "./Navigators";
+import {
+  AccountPageNavigator,
+  LandingPageNavigator,
+  UserFriendsIncommingPageNavigator,
+} from "./Navigators";
+import { useLocation } from "@tanstack/react-router";
 
 export function AppNavbar() {
+  const { user } = useAuth();
+  const { pathname } = useLocation();
+
+  const friendsPath = `/user/${user.username}/friends`;
+  const friendsPages = [
+    friendsPath,
+    `${friendsPath}/incomming`,
+    `${friendsPath}/outgoing`,
+    "/user/search",
+  ];
+
   return (
     <Navbar ariaLabel="Main navigation">
       <LandingPageNavigator />
-      <InboxPageNavigator />
+      {!user.isGuest && !friendsPages.includes(pathname) && (
+        <UserFriendsIncommingPageNavigator />
+      )}
       <AccountPageNavigator />
     </Navbar>
   );

@@ -2,7 +2,13 @@ import { cx } from "@utils";
 import styles from "./navigations.module.css";
 import type { NavbarProps } from "./navigations.types";
 
-export function Navbar({ children, centered = false, ariaLabel, role, className }: NavbarProps) {
+export function Navbar({
+  children,
+  centered = false,
+  ariaLabel,
+  role,
+  className,
+}: NavbarProps) {
   const navbarClassName = cx(
     styles.navbar,
     centered && styles.centered,

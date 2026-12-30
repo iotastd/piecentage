@@ -10,10 +10,11 @@ export function CodeField({ onChange, onClick, onComplete }: CodeFieldProps) {
         id="room-join-code"
         name="room-join"
         maxLength={6}
+        pattern="^\d*$"
+        pasteTransformer={(text) => text.replace(/\D/g, "")}
         onChange={onChange}
         onComplete={onComplete}
-        inputMode="text"
-        autoCapitalize="characters"
+        inputMode="numeric"
         autoComplete="off"
         aria-label="Room code"
         className={styles.input}
@@ -21,7 +22,7 @@ export function CodeField({ onChange, onClick, onComplete }: CodeFieldProps) {
       />
       <button
         type="button"
-        onClick={onClick}
+        onClick={() => onClick?.()}
         className={styles.action}
         title="Click to join room by code."
       >

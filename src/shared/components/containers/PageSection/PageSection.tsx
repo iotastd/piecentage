@@ -1,12 +1,20 @@
 import type { PageSectionProps } from "./PageSection.types";
 import { Button } from "@components";
 import styles from "./PageSection.module.css";
+import { cx } from "@utils";
 
-export function PageSection({ id, title, children, action }: PageSectionProps) {
+export function PageSection({
+  id,
+  title,
+  children,
+  className = "",
+  action,
+  variant = "solid",
+}: PageSectionProps) {
   return (
     <section
       id={id}
-      className={styles.section}
+      className={cx(styles.section, styles[variant], className)}
       aria-label={title}
     >
       <header className={styles.header}>
@@ -21,7 +29,7 @@ export function PageSection({ id, title, children, action }: PageSectionProps) {
           />
         )}
       </header>
-      <div className={styles.body}>{children}</div>
+      <div className={cx(styles.body, `${className}-body`)}>{children}</div>
     </section>
   );
 }

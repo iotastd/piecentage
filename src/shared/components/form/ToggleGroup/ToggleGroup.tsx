@@ -29,9 +29,13 @@ export function ToggleGroupItem({ className, ...props }: ToggleGroupItemProps) {
       style={(state) => ({
         cursor: "pointer",
         padding: "0.625rem 1.25rem",
-        backgroundColor: state.pressed ? "var(--color-text-icon)" : "var(--color-surface)",
+        backgroundColor: state.pressed
+          ? "var(--color-text-icon)"
+          : "var(--color-surface)",
         color: state.pressed ? "var(--color-background)" : "var(--color-text-summary)",
-        borderColor: state.pressed ? "var(--color-brand-accent)" : "var(--color-surface-overlay)",
+        borderColor: state.pressed
+          ? "var(--color-brand-accent)"
+          : "var(--color-surface-overlay)",
       })}
     />
   );

@@ -51,7 +51,12 @@ export function biggestMiss(history: Round[]) {
       const gap = actual - round.guess[i];
 
       if (Math.abs(gap) > (miss?.size ?? 0)) {
-        miss = { size: Math.abs(gap), label: round.question.labels[i], under: gap > 0, round };
+        miss = {
+          size: Math.abs(gap),
+          label: round.question.labels[i],
+          under: gap > 0,
+          round,
+        };
       }
     });
   }

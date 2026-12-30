@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@components";
 import { ApiClientError } from "@services";
@@ -19,12 +19,18 @@ async function load(mode: "daily" | "solo") {
 }
 
 const messageOf = (error: unknown) =>
-  error instanceof ApiClientError ? error.message : error ? "Could not reach the server" : null;
+  error instanceof ApiClientError
+    ? error.message
+    : error
+      ? "Could not reach the server"
+      : null;
 
 export function useGameSession(mode: "daily" | "solo"): RoundSession {
   const client = useQueryClient();
   const [review, setReview] = useState<Review | null>(null);
   const [expired, setExpired] = useState<number | null>(null);
+  const notified = useRef<string | null>(null);
+  const submittedRound = useRef<string | null>(null);
 
   const query = useQuery({
     queryKey: gameKey(mode),
@@ -41,8 +47,15 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
   const round = state?.round ?? null;
 
   const submit = useMutation({
-    mutationFn: ({ gameId, index, guess }: { gameId: string; index: number; guess: number[] }) =>
-      gameApi.submit(gameId, index, guess),
+    mutationFn: ({
+      gameId,
+      index,
+      guess,
+    }: {
+      gameId: string;
+      index: number;
+      guess: number[];
+    }) => gameApi.submit(gameId, index, guess),
     onSuccess: (data, variables) => {
       client.setQueryData<GameState>(gameKey(mode), data.state);
       setReview(toReview({ ...data.result, guess: variables.guess }));
@@ -58,7 +71,29 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
     },
   });
 
-  const phase = !state ? "loading" : review ? "reviewing" : round ? "answering" : "over";
+  // The next question is asked for only once this screen is ready to show it, which starts its clock
+  const next = useMutation({
+    mutationFn: gameApi.next,
+    onSuccess: (data) => client.setQueryData<GameState>(gameKey(mode), data),
+  });
+  const needsRound = !!state && state.game.status === "inProgress" && !round && !review;
+  const { mutate: openRound, isIdle, isSuccess } = next;
+
+  useEffect(() => {
+    if (needsRound && state && (isIdle || isSuccess)) {
+      openRound(state.game.id);
+    }
+  }, [needsRound, state, isIdle, isSuccess, openRound]);
+
+  const phase = !state
+    ? "loading"
+    : review
+      ? "reviewing"
+      : round
+        ? "answering"
+        : state.game.status === "inProgress"
+          ? "loading"
+          : "over";
 
   return {
     phase,
@@ -73,19 +108,31 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
     review,
     countdown: null,
     waiting: false,
+    expired: expired !== null && expired === round?.index,
     submitting: submit.isPending,
-    last: !!state && (review ? !round : (round?.index ?? 0) >= state.game.totalRounds - 1),
+    last:
+      !!state && (review ? !round : (round?.index ?? 0) >= state.game.totalRounds - 1),
     game: state ? toGame(mode, state) : null,
-    error: messageOf(query.error),
+    error: messageOf(query.error ?? next.error),
+    retry: () => {
+      next.reset();
+      void query.refetch();
+    },
     submit: (guess) => {
-      if (state && round && !submit.isPending) {
+      const key = `${state?.game.id}:${round?.index}`;
+
+      if (state && round && submittedRound.current !== key && !submit.isPending) {
+        submittedRound.current = key;
         submit.mutate({ gameId: state.game.id, index: round.index, guess });
       }
     },
     next: () => setReview(null),
     expire: () => {
-      if (round && phase === "answering") {
-        toast.info("Time's up! Moving on");
+      const key = `${state?.game.id}:${round?.index}`;
+
+      if (round && phase === "answering" && notified.current !== key) {
+        notified.current = key;
+        toast.info("Time's up! Submitting your guess...");
         setExpired(round.index);
       }
     },

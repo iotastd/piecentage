@@ -1,0 +1,101 @@
+:has(> .item) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  align-items: center;
+  justify-content: center;
+
+  padding-inline: 1em;
+  padding-bottom: 1em;
+
+  overflow: auto;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+
+  background: var(--color-surface-reduced);
+  border-radius: var(--size-border-radius);
+
+  justify-self: center;
+
+  width: 100%;
+  max-width: 600px;
+  height: 100%;
+  padding: 1em;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+.body {
+  display: flex;
+  justify-content: space-around;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 0.4em;
+  padding-bottom: 0.5em;
+  margin-block: 0.6em 0.8em;
+
+  width: 100%;
+
+  border-bottom: var(--size-border-thickness) solid var(--color-surface-raised);
+}
+.time {
+  color: var(--color-text-icon);
+  font-size: 0.8rem;
+}
+
+.status {
+  align-self: center;
+  justify-self: right;
+  font-size: 0.8rem;
+  padding: 0.2em 0.6rem;
+  border-radius: var(--size-border-radius);
+}
+.status.pending {
+  color: var(--color-text-summary);
+  background: var(--color-surface);
+}
+.status.approved {
+  color: var(--color-brand-primary-raised);
+  background: var(--color-brand-accent-reduced);
+}
+.status.rejected {
+  color: var(--color-status-error-raised);
+  background: var(--color-status-error-reduced);
+}
+
+.pie {
+  width: fit-content;
+}
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(1fr, 100px));
+}
+.note {
+  border-top: var(--size-border-thickness) solid var(--color-surface-raised);
+  padding-top: 0.5em;
+  margin-top: 1em;
+  font-size: 0.8rem;
+  color: var(--color-text-summary);
+}
+.actionList {
+  display: flex;
+  border-top: var(--size-border-thickness) solid var(--color-surface-raised);
+  justify-content: space-evenly;
+  padding-top: 1em;
+  gap: 0.8em;
+  margin-top: 1em;
+
+  > * {
+    width: 100%;
+  }
+}

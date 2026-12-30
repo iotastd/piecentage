@@ -1,25 +1,38 @@
 import { useAuth } from "@hooks";
 import { useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router";
+import { Navigate, useParams } from "@tanstack/react-router";
 import { UserAvatar } from "@components";
-import { ActionButton, ColorContainer, DisplayNameField, IconContainer } from "./components";
-import { getIconFromLabel, profileColorOptions, profileIconOptions, type ColorType } from "@types";
+import { ActionButton } from "./components/ActionButton";
+import { ColorContainer } from "./components/ColorContainer";
+import { DisplayNameField } from "./components/DisplayNameField";
+import { IconContainer } from "./components/IconContainer";
+import { avatarProps } from "@types";
+import { messageOf, useUpdateProfile } from "@features/user/hooks";
+import { SettingsFieldDivider } from "@features/user/components";
+import { userPath } from "@features/user/utils";
+import styles from "./components/components.module.css";
 
 export function UserProfileEditPage() {
-  const { userId = "" } = useParams();
+  const { username = "" } = useParams({ strict: false });
   const { user } = useAuth();
-  const [avatarColor, setAvatarColor] = useState<ColorType>(profileColorOptions[0].color);
-  const [iconLabel, setIconLabel] = useState(profileIconOptions[0].label);
+  const [displayName, setDisplayName] = useState(user.displayName);
+  const [avatarColor, setAvatarColor] = useState(user.avatarColor);
+  const [iconLabel, setIconLabel] = useState(user.avatarIcon);
+  const update = useUpdateProfile();
+  const unchanged =
+    displayName.trim() === user.displayName &&
+    avatarColor === user.avatarColor &&
+    iconLabel === user.avatarIcon;
 
   useEffect(() => {
     document.title = "Piecentage - Edit profile";
   }, []);
 
-  // uhh.. if it's not you then get out i guess
-  if (userId !== user.id) {
+  // Only your own profile can be edited
+  if (username !== user.username) {
     return (
       <Navigate
-        to={`/user/${userId}`}
+        to={userPath(username)}
         replace
       />
     );
@@ -30,21 +43,42 @@ export function UserProfileEditPage() {
       id="page-user-profile-edit"
       className="page"
     >
-      <DisplayNameField />
-      <UserAvatar
-        className="avatar"
-        color={avatarColor}
-        IconComponent={getIconFromLabel(iconLabel)}
+      <DisplayNameField
+        value={displayName}
+        onChange={setDisplayName}
       />
-      <IconContainer
-        label={iconLabel}
-        setIconLabel={setIconLabel}
+      <div className={styles.stage}>
+        <UserAvatar
+          className="avatar"
+          {...avatarProps({ avatarColor, avatarIcon: iconLabel })}
+        />
+        <IconContainer
+          label={iconLabel}
+          setIconLabel={setIconLabel}
+        />
+        <ColorContainer
+          color={avatarColor}
+          setColor={setAvatarColor}
+        />
+      </div>
+      {update.error && (
+        <p
+          className="text-summary"
+          role="alert"
+        >
+          {messageOf(update.error)}
+        </p>
+      )}
+      <ActionButton
+        disabled={unchanged || !displayName.trim() || update.isPending}
+        onClick={() =>
+          update.mutate({
+            displayName: displayName.trim(),
+            avatarColor,
+            avatarIcon: iconLabel,
+          })
+        }
       />
-      <ColorContainer
-        color={avatarColor}
-        setColor={setAvatarColor}
-      />
-      <ActionButton />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import { isFull, polar } from "./pie.utils";
+import { isFull, polar } from "@utils";
 
 const LINE_HEIGHT = 10;
 const CHIP_SPACE = 26;
@@ -51,7 +51,14 @@ function angleOf(x: number, y: number) {
 }
 
 // True when the label's box sits completely inside the slice.
-function fits(x: number, y: number, width: number, height: number, start: number, end: number) {
+function fits(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  start: number,
+  end: number,
+) {
   const full = isFull(start, end);
 
   return [-1, 0, 1].every((i) =>
@@ -60,7 +67,9 @@ function fits(x: number, y: number, width: number, height: number, start: number
       const py = y + (j * height) / 2;
       const angle = angleOf(px, py);
 
-      return Math.hypot(px, py) <= SAFE_RADIUS && (full || (angle >= start && angle <= end));
+      return (
+        Math.hypot(px, py) <= SAFE_RADIUS && (full || (angle >= start && angle <= end))
+      );
     }),
   );
 }
@@ -111,7 +120,14 @@ export function layoutLabels(names: string[], values: number[], lockMode: boolea
       labels.push(place(index, lines, spot[0], spot[1], "middle", lockMode, true));
     } else {
       const [ax, ay] = polar(mid, 94);
-      sides[ax >= 0 ? 0 : 1].push({ index, ax, ay, y: ay * 1.3, lines, height: height + 6 });
+      sides[ax >= 0 ? 0 : 1].push({
+        index,
+        ax,
+        ay,
+        y: ay * 1.3,
+        lines,
+        height: height + 6,
+      });
     }
 
     start = end;

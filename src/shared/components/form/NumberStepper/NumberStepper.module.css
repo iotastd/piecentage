@@ -16,7 +16,7 @@
   align-items: stretch;
   border: var(--size-border-thickness) solid var(--color-surface-overlay);
   border-radius: var(--size-border-radius);
-  background-color: var(--color-surface);
+  background: var(--color-surface);
   overflow: hidden;
 }
 
@@ -29,14 +29,14 @@
   background: transparent;
   font-size: 1.125rem;
   cursor: pointer;
-  transition: background-color var(--time-delay-all);
+  transition: background var(--time-delay-all);
   > * {
     fill: var(--color-text-summary);
   }
 }
 
 .button:hover {
-  background-color: var(--color-surface-raised);
+  background: var(--color-surface-raised);
 }
 
 .button[data-disabled] {
@@ -58,7 +58,7 @@
 }
 
 .input:focus-visible {
-  background-color: var(--color-surface-raised);
+  background: var(--color-surface-raised);
 }
 
 .root.medium * {

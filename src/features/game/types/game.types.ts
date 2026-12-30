@@ -11,12 +11,16 @@ export interface Round {
   guess: number[];
   // The score the server gave. Without it (never the case for real games) it is worked out from the guess.
   score?: number;
+  // The player who suggested the question
+  author?: string | null;
 }
 
 // What the result screens need to know about a finished game
 export interface Game {
   mode: GameMode;
   history: Round[];
+  // The whole game on the 0 to 1000 scale, as scored by the server
+  score: number;
   previousBest: number;
 }
 
@@ -45,10 +49,13 @@ export interface RoundSession {
   countdown: number | null;
   // Online only: you answered and others are still playing
   waiting: boolean;
+  // Time ran out on this round: nothing can be changed any more
+  expired: boolean;
   submitting: boolean;
   last: boolean;
   game: Game | null;
   error: string | null;
+  retry: () => void;
   submit: (guess: number[]) => void;
   next: () => void;
   expire: () => void;

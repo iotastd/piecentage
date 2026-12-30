@@ -1,20 +1,18 @@
 import { PageHeader, UserAvatar } from "@components";
 import styles from "./sections.module.css";
-import type { ProfileColorObject } from "@types";
+import { avatarProps } from "@types";
 
 interface UserProfileActionsSectionProps {
   isGuest: boolean;
   displayName?: string;
-  avatarColor?: ProfileColorObject;
+  avatar?: { avatarColor: string; avatarIcon: string };
   username?: string | null;
-  bio?: string;
 }
 export function UserProfileHeaderSection({
   isGuest,
-  avatarColor,
+  avatar,
   displayName = "Guest",
-  username = "@guest",
-  bio,
+  username,
 }: UserProfileActionsSectionProps) {
   return (
     <section
@@ -22,7 +20,7 @@ export function UserProfileHeaderSection({
       className={styles.header}
     >
       <UserAvatar
-        color={avatarColor}
+        {...(avatar && avatarProps(avatar))}
         name={isGuest ? "Guest" : displayName}
         className={styles.avatar}
       />
@@ -32,7 +30,6 @@ export function UserProfileHeaderSection({
         subtitle={isGuest ? "@guest" : "@" + username}
         className={styles.container}
       />
-      <article className={styles.bio}>{bio}</article>
     </section>
   );
 }

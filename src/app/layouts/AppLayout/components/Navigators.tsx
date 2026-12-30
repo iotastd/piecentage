@@ -11,17 +11,19 @@ import {
 
 import { useAuth } from "@hooks";
 import { useLogout } from "@features/auth/hooks";
+import { userPath } from "@features/user/utils";
 import { useState } from "react";
-import { IoMdNotificationsOutline } from "react-icons/io";
+import { avatarIconFor } from "./avatarIcon";
 
 import {
   MdAccountCircle,
+  MdGroup,
   MdNavigateBefore,
-  MdNotifications,
   MdOutlineAccountCircle,
+  MdOutlineGroup,
 } from "react-icons/md";
 
-import { useLocation } from "react-router";
+import { useLocation } from "@tanstack/react-router";
 
 export function BrandLogo() {
   return (
@@ -55,7 +57,11 @@ export function AccountPageNavigator() {
       <DropdownTrigger
         render={
           <Navigator
-            icons={[MdOutlineAccountCircle, MdAccountCircle]}
+            icons={
+              user.isGuest
+                ? [MdOutlineAccountCircle, MdAccountCircle]
+                : [avatarIconFor(user), avatarIconFor(user)]
+            }
             ariaLabel="Account"
             title="Account"
             onClick={() => {}}
@@ -65,16 +71,29 @@ export function AccountPageNavigator() {
       />
 
       <DropdownContent>
-        <DropdownLink to={`/user/${user.id}`}>Profile</DropdownLink>
-        <DropdownLink to={`/user/${user.id}/friends`}>Friends</DropdownLink>
+        {user.isGuest || (
+          <DropdownLink to={userPath(user.username)}>Profile</DropdownLink>
+        )}
         <DropdownLink to="/premium">Premium</DropdownLink>
-        <DropdownLink to={`/user/${user.id}/settings`}>Settings</DropdownLink>
+        {!user.isGuest && (
+          <>
+            <DropdownLink to="/suggestions">Suggestions</DropdownLink>
+          </>
+        )}
+        {user.role === "admin" && (
+          <DropdownLink to="/moderation">Moderation</DropdownLink>
+        )}
         <DropdownSeparator />
 
         {user.isGuest ? (
-          <DropdownLink to="/login">Sign in</DropdownLink>
+          <>
+            <DropdownLink to="/login">Login</DropdownLink>
+            <DropdownLink to="/register">Register</DropdownLink>
+          </>
         ) : (
-          <DropdownDangerItem onClick={() => setAsking(true)}>Log out</DropdownDangerItem>
+          <DropdownDangerItem onClick={() => setAsking(true)}>
+            Log out
+          </DropdownDangerItem>
         )}
       </DropdownContent>
 
@@ -85,19 +104,23 @@ export function AccountPageNavigator() {
         description="You can sign back in any time."
         confirmLabel="Log out"
         pending={logout.isPending}
-        onConfirm={() => logout.mutate(undefined, { onSettled: () => setAsking(false) })}
+        onConfirm={() =>
+          logout.mutate(undefined, { onSettled: () => setAsking(false) })
+        }
       />
     </Dropdown>
   );
 }
 
-export function InboxPageNavigator() {
+export function UserFriendsIncommingPageNavigator() {
+  const { user } = useAuth();
+
   return (
     <Navigator
-      to="/inbox"
-      icons={[IoMdNotificationsOutline, MdNotifications]}
-      ariaLabel="Inbox"
-      title="Inbox"
+      to={userPath(user.username, "friends")}
+      icons={[MdOutlineGroup, MdGroup]}
+      ariaLabel="Friends"
+      title="My friends"
     />
   );
 }

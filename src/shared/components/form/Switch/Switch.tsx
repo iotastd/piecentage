@@ -4,7 +4,12 @@ import styles from "./Switch.module.css";
 
 import type { SwitchProps } from "./Switch.types";
 
-export function Switch({ label, size = "large", className = "", ...props }: SwitchProps) {
+export function Switch({
+  label,
+  size = "large",
+  className = "",
+  ...props
+}: SwitchProps) {
   return (
     <label className={cx(styles.field, styles[size])}>
       <span className={styles.label}>{label}</span>

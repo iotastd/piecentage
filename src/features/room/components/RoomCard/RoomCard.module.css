@@ -1,20 +1,114 @@
 .card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 1em;
-  width: 100%;
-}
-.info {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "host code"
+    "stack icon"
+    "tags icon";
+
+  background: var(--color-surface-reduced);
+  border-radius: var(--size-border-radius);
   row-gap: 0.4em;
-  min-width: 0;
+
+  cursor: pointer;
+
+  width: 100%;
+  padding: 1em;
+  transition: var(--time-delay-all) all;
 }
-.summary {
-  color: var(--color-text-summary);
-  font-size: 0.85rem;
+
+/* Childrens */
+.code,
+.icon {
+  align-self: center;
+  justify-self: right;
 }
-.summary strong {
-  color: var(--color-text-label);
+.host {
+  grid-area: host;
+
+  display: flex;
+  column-gap: 0.2em;
+
+  > :is(.label, .link) {
+    font-size: 1rem;
+    color: var(--color-text-summary);
+  }
+  > .link {
+    text-decoration: underline;
+    color: var(--color-brand-primary);
+  }
+}
+.code {
+  grid-area: code;
+  font-size: 0.7rem;
+
+  padding: 0.2em 0.6em;
+  border-radius: var(--size-border-radius);
+  background: var(--color-surface);
+
+  transition: var(--time-delay-all) all;
+  color: var(--color-text-icon);
+}
+.stack {
+  grid-area: stack;
+}
+.card > .icon {
+  grid-area: icon;
+  font-size: 1.8em;
+  fill: var(--color-text-icon);
+}
+.tags {
+  display: flex;
+  column-gap: 0.4rem;
+  padding-top: 1em;
+
+  > .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.3em;
+
+    padding: 0.2em 0.6em;
+    border-radius: var(--size-border-radius);
+    background: var(--color-surface);
+
+    transition: var(--time-delay-all) all;
+
+    > :is(.icon, .label) {
+      font-size: 0.8rem;
+    }
+    > .label {
+      text-wrap: nowrap;
+      color: var(--color-text-icon);
+    }
+    > .icon {
+      fill: var(--color-text-icon);
+    }
+  }
+}
+
+/* States */
+.card.disabled {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@media (min-width: 400px) {
+  .card:hover {
+    background: var(--color-surface);
+
+    > :is(.code, .item) {
+      background: var(--color-surface-raised);
+    }
+  }
+  .host > .link {
+    outline: none;
+    text-decoration: none;
+    color: var(--color-text-summary);
+  }
+  .host > .link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    color: var(--color-brand-primary);
+  }
 }

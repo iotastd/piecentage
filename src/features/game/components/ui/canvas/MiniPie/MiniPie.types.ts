@@ -3,4 +3,5 @@ export interface MiniPieProps {
   label: string;
   colors?: string[];
   caption?: string;
+  className?: string;
 }

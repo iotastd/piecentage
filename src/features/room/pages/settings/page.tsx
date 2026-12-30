@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Button } from "@components";
 import { RoomOptions } from "@features/room/components/RoomOptions";
@@ -8,7 +8,7 @@ import { useRoomSettings, useRoomState } from "@features/room/hooks";
 import { roomPath } from "@features/room/utils";
 
 export function RoomLobbySettingsPage() {
-  const { roomId = "" } = useParams();
+  const { roomId = "" } = useParams({ strict: false });
   const navigate = useNavigate();
   const room = useRoomState(roomId);
   const save = useRoomSettings(roomId);
@@ -20,7 +20,7 @@ export function RoomLobbySettingsPage() {
 
   useEffect(() => {
     if (state && !allowed) {
-      navigate(roomPath(roomId, "lobby"), { replace: true });
+      navigate({ to: roomPath(roomId, "lobby"), replace: true });
     }
   }, [state, allowed, roomId, navigate]);
 
@@ -50,7 +50,11 @@ export function RoomLobbySettingsPage() {
         label="Save"
         variant="primary"
         disabled={save.isPending || draft === null}
-        onClick={() => save.mutate(value, { onSuccess: () => navigate(roomPath(roomId, "lobby")) })}
+        onClick={() =>
+          save.mutate(value, {
+            onSuccess: () => navigate({ to: roomPath(roomId, "lobby") }),
+          })
+        }
       />
     </main>
   );
