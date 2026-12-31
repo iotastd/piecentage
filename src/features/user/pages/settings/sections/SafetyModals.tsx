@@ -131,7 +131,7 @@ export function ReportedModal(props: SafetyModalProps) {
                 />
               )}
               <Button
-                icon={report.blocked ? Md : MdBlock}
+                icon={report.blocked ? MdUndo : MdBlock}
                 variant={report.blocked ? "accent" : "danger-reduced"}
                 ariaLabel={`${report.blocked ? "Unblock" : "Block"} ${player.displayName}`}
                 disabled={action.isPending}
