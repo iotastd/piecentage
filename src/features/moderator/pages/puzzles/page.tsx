@@ -1,17 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AsyncList, Button, Card, PageHeader, toast } from "@components";
+// import { useQuery } from "@tanstack/react-query";
+import { PageHeader } from "@components";
 import { useTitle } from "@hooks";
-import { SettingsFieldDivider } from "@features/user/components";
-import { messageOf } from "@features/user/hooks";
-import { socialApi, suggestionApi } from "@features/user/api";
-import styles from "@features/user/pages/friends/components/social.module.css";
+// import { SettingsFieldDivider } from "@features/user/components";
+// import { messageOf } from "@features/user/hooks";
+// import { socialApi } from "@features/user/api";
 import { PuzzlesListSection } from "./sections/PuzzlesModerationList";
 
 export function PuzzlesModerationPage() {
-  const reports = useQuery({
-    queryKey: ["moderation", "reports"],
-    queryFn: socialApi.openReports,
-  });
+  // const reports = useQuery({
+  //   queryKey: ["moderation", "reports"],
+  //   queryFn: socialApi.openReports,
+  // });
   useTitle("Piecentage - Moderation");
 
   return (

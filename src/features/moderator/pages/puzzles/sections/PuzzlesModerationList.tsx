@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AsyncList, Button, Card, toast } from "@components";
-import { socialApi, suggestionApi } from "@features/user/api";
+import { AsyncList, Button, toast } from "@components";
+import { suggestionApi } from "@features/user/api";
 import styles from "@features/suggestions/pages/list/sections/sections.module.css";
 import { Legend, MiniPie } from "@features/game/components";
 import { cx, timeAgo } from "@utils";
-import { useTitle } from "@hooks";
+// import { useTitle } from "@hooks";
 import { messageOf } from "@features/user/hooks";
 
 export function PuzzlesListSection() {
