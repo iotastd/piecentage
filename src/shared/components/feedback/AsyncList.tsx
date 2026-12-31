@@ -1,10 +1,13 @@
-import { cx } from "@utils";
 import type { ReactNode } from "react";
-import { Skeleton } from "./Skeleton";
-import { EmptyState } from "./EmptyState";
-import styles from "./feedback.module.css";
 import type { IconType } from "react-icons";
 import { MdBlock } from "react-icons/md";
+
+import { cx } from "@utils";
+
+import { Skeleton } from "./Skeleton";
+import { EmptyState } from "./EmptyState";
+
+import styles from "./feedback.module.css";
 
 interface AsyncListProps<T> {
   query: {

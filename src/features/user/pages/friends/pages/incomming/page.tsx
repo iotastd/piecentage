@@ -1,6 +1,7 @@
-import { Button, PageHeader } from "@components";
-import { useAuth, useTitle } from "@hooks";
 import { MdArrowForward } from "react-icons/md";
+
+import { Button } from "@components";
+import { useAuth, useTitle } from "@hooks";
 import { IncommingList } from "@features/user/pages/friends/components";
 
 export function UserFriendsIncommingPage() {

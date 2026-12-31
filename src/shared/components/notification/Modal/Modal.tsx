@@ -1,5 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
+
 import type { ModalProps } from "./Modal.types";
+
 import styles from "./Modal.module.css";
 
 // A general purpose dialog: focus is trapped inside, Escape closes it, and the page behind can't be reached

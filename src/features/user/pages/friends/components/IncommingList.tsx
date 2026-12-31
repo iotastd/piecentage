@@ -1,10 +1,11 @@
+import { MdCheck, MdCheckCircle, MdClose } from "react-icons/md";
+
 import { AsyncList, Button } from "@components";
 import { useFriends, useSocialAction } from "@features/user/hooks";
-
 import { PlayerRow } from "@features/user/pages/friends/components/PlayerRow";
 import { useAuth } from "@hooks";
+
 import styles from "./social.module.css";
-import { MdCheck, MdCheckCircle, MdClose } from "react-icons/md";
 
 export function IncommingList() {
   const { user } = useAuth();
@@ -28,6 +29,7 @@ export function IncommingList() {
               key={name}
               variant={name === "accept" ? "accent" : "danger-reduced"}
               icon={name === "accept" ? MdCheck : MdClose}
+              ariaLabel={name === "accept" ? "Accept request" : "Decline request"}
               disabled={action.isPending}
               onClick={(e) => {
                 e.preventDefault();

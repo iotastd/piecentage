@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
 import { toast } from "@components";
 import { ApiClientError } from "@services";
 import type { GameState } from "@types";
+
 import { gameApi } from "../api";
 import type { GameMode, Review, RoundSession } from "../types";
 import { clockSkew, toGame, toReview } from "../utils";
@@ -61,7 +63,10 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
       setReview(toReview({ ...data.result, guess: variables.guess }));
       void client.invalidateQueries({ queryKey: ["stats"] });
     },
+    // A dropped connection gets another try while the server is still accepting the round
+    retry: (failures, error) => !(error instanceof ApiClientError) && failures < 2,
     onError: (error) => {
+      submittedRound.current = null;
       toast.error(messageOf(error) ?? "Could not save your answer");
 
       // The round may have moved on while the answer was on its way
@@ -111,7 +116,10 @@ export function useGameSession(mode: "daily" | "solo"): RoundSession {
     expired: expired !== null && expired === round?.index,
     submitting: submit.isPending,
     last:
-      !!state && (review ? !round : (round?.index ?? 0) >= state.game.totalRounds - 1),
+      !!state &&
+      (review
+        ? state.game.status !== "inProgress"
+        : (round?.index ?? 0) >= state.game.totalRounds - 1),
     game: state ? toGame(mode, state) : null,
     error: messageOf(query.error ?? next.error),
     retry: () => {

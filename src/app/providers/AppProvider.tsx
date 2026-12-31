@@ -1,5 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Outlet } from "@tanstack/react-router";
+
 import { ProgressBar, Toast } from "@components";
 import { queryClient } from "@services";
 import { AuthProvider } from "@providers";

@@ -3,8 +3,9 @@ import { MdPerson } from "react-icons/md";
 
 import { cx } from "@utils";
 
-import styles from "./UserAvatar.module.css";
 import type { UserAvatarProps } from "./UserAvatar.types";
+
+import styles from "./UserAvatar.module.css";
 
 export function UserAvatar({
   avatarUrl,

@@ -1,5 +1,6 @@
-import type { ButtonVariants } from "@components";
 import type { IconType } from "react-icons";
+
+import type { ButtonVariants } from "@components";
 export interface Action {
   icon?: IconType;
   label?: string;

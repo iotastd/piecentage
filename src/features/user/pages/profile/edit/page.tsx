@@ -8,7 +8,6 @@ import { DisplayNameField } from "./components/DisplayNameField";
 import { IconContainer } from "./components/IconContainer";
 import { avatarProps } from "@types";
 import { messageOf, useUpdateProfile } from "@features/user/hooks";
-import { SettingsFieldDivider } from "@features/user/components";
 import { userPath } from "@features/user/utils";
 import styles from "./components/components.module.css";
 

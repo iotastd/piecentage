@@ -1,6 +1,7 @@
 import { cx } from "@utils";
 
 import type { ProgressDotsProps } from "./ProgressDots.types";
+
 import styles from "./ProgressDots.module.css";
 
 export function ProgressDots({ total, current }: ProgressDotsProps) {

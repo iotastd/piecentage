@@ -1,7 +1,9 @@
 import { Menu } from "@base-ui/react/menu";
-import styles from "./Dropdown.module.css";
-import { cx } from "@utils";
 import { Link } from "@tanstack/react-router";
+
+import { cx } from "@utils";
+
+import styles from "./Dropdown.module.css";
 
 export const Dropdown = Menu.Root;
 export const DropdownTrigger = Menu.Trigger;

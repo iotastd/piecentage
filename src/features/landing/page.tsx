@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+
 import { PageHeader } from "@components";
 import { gameApi } from "@features/game/api/game.api";
+
 import { ModeCard, SocialFooter } from "./components";
 
 export function LandingPage() {

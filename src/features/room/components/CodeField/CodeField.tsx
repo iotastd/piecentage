@@ -1,7 +1,10 @@
-import { InputOTP } from "@components";
-import type { CodeFieldProps } from "./CodeField.types";
-import styles from "./CodeField.module.css";
 import { FaPlay } from "react-icons/fa";
+
+import { InputOTP } from "@components";
+
+import type { CodeFieldProps } from "./CodeField.types";
+
+import styles from "./CodeField.module.css";
 
 export function CodeField({ onChange, onClick, onComplete }: CodeFieldProps) {
   return (

@@ -1,7 +1,9 @@
-import type { PageHeaderProps } from "./PageHeader.types";
-import styles from "./PageHeader.module.css";
 import { cx } from "@utils";
 import { ScoreDial } from "@features/game/components";
+
+import type { PageHeaderProps } from "./PageHeader.types";
+
+import styles from "./PageHeader.module.css";
 
 export function PageHeader({
   title,

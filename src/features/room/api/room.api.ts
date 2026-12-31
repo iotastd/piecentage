@@ -1,8 +1,10 @@
 import { z } from "zod";
+
 import { api } from "@services";
 import {
   myRoomSchema,
   roomPageSchema,
+  roomInviteSchema,
   roomResultSchema,
   roomStateSchema,
 } from "@types";
@@ -39,5 +41,11 @@ export const roomApi = {
     api.post(`/rooms/${code}/rounds/${index}/ready`, roomStateSchema),
   submit: (code: string, index: number, guess: number[]) =>
     api.post(`/rooms/${code}/rounds/${index}/submit`, roomStateSchema, { guess }),
+  invites: () => api.get("/rooms/invites", z.array(roomInviteSchema)),
+  invite: (code: string, userId: string) =>
+    api.post(`/rooms/${code}/invites/${userId}`, empty),
+  acceptInvite: (id: string) =>
+    api.post(`/rooms/invites/${id}/accept`, roomStateSchema),
+  declineInvite: (id: string) => api.delete(`/rooms/invites/${id}`, empty),
   result: (code: string) => api.get(`/rooms/${code}/result`, roomResultSchema),
 };

@@ -1,5 +1,6 @@
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import { Toggle } from "@base-ui/react/toggle";
+
 import { cx } from "@utils";
 
 import type { ToggleGroupProps, ToggleGroupItemProps } from "./ToggleGroup.types";

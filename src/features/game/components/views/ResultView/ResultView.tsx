@@ -1,5 +1,4 @@
 import { useState } from "react";
-
 import { useNavigate } from "@tanstack/react-router";
 
 import { Button, Navbar, Navigator } from "@components";
@@ -7,9 +6,7 @@ import { useStartSolo } from "@features/game/hooks";
 import { useAuth } from "@hooks";
 
 import { CompareTab } from "./tabs/CompareTab";
-
 import type { ResultsProps, ResultTab } from "./ResultView.types";
-
 import { SummaryTab } from "./tabs/SummaryTab";
 
 import styles from "./ResultView.module.css";

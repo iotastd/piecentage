@@ -7,5 +7,5 @@ export function normalizeCode(value: string) {
 
 export const isRoomCode = (value: string) => ROOM_CODE_PATTERN.test(value);
 
-export const roomPath = (code: string, page: "lobby" | "result" | "play" = "lobby") =>
+export const roomPath = (code: string, page: "lobby" | "results" | "play" = "lobby") =>
   page === "play" ? `/room/${code}` : `/room/${code}/${page}`;

@@ -1,5 +1,6 @@
 import { NumberStepper, Switch } from "@components";
 import type { RoomSettingsInput } from "@features/room/api";
+
 import { SelectPlayers } from "./SelectPlayers";
 
 export type RoomOptionValues = Required<RoomSettingsInput>;

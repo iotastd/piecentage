@@ -148,7 +148,9 @@
   flex-direction: column;
   align-items: start;
   gap: 1em;
+  max-width: 500px;
   padding-inline: 1em;
+  margin-inline: auto;
 }
 #page-error {
   justify-content: center;

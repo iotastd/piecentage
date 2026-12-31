@@ -1,15 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
+
 import { PageHeader, toast } from "@components";
 import { ApiClientError } from "@services";
 import { PlayerList } from "@features/room/components/players/PlayerList";
 import {
+  useCountdownDial,
   useJoinRoom,
   useKick,
   useRoomState,
   useTransferHost,
 } from "@features/room/hooks";
 import { isRoomCode, normalizeCode, roomPath } from "@features/room/utils";
+
 import { ActionsSection, WaitingSection } from "./sections";
 
 export function RoomLobbyPage() {
@@ -23,16 +26,11 @@ export function RoomLobbyPage() {
   const transferHost = useTransferHost(code);
   const tried = useRef(false);
   const state = room.data;
-  const [counter, setCounter] = useState<number>(1000);
-
-  useEffect(() => {
-    // run timer for 90s
-    const interval = setInterval(() => {
-      setCounter((prev) => Math.max(0, prev - 100 / 90));
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, []);
+  const counter = useCountdownDial(
+    state?.expiresInMs ?? null,
+    room.dataUpdatedAt,
+    room.refetch,
+  );
 
   // Opening a room link joins the room, as in most party games
   const notIn =
@@ -66,7 +64,11 @@ export function RoomLobbyPage() {
 
   useEffect(() => {
     if (missing) {
-      toast.error("That room doesn't exist or has closed");
+      if (tried.current) {
+        toast.info("The room was dismissed");
+      } else {
+        toast.error("That room doesn't exist or has closed");
+      }
       navigate({ to: "/room/join", replace: true });
     }
   }, [missing, navigate]);
@@ -77,7 +79,7 @@ export function RoomLobbyPage() {
     }
   }, [state?.room.status, code, navigate]);
 
-  if (!state) {
+  if (!state || missing) {
     return (
       <main
         id="page-room-lobby"

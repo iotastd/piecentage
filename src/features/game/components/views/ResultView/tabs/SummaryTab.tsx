@@ -4,6 +4,7 @@ import { TIERS, biggestMiss, roundScore, tierFor } from "@features/game/utils";
 import { MiniPie, Legend, ScoreDial } from "@features/game/components";
 
 import type { ResultViewProps } from "../ResultView.types";
+
 import styles from "../ResultView.module.css";
 
 function Duo({ round }: { round: Round }) {

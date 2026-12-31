@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { api } from "@services";
 import { publicProfileSchema, statsSchema, userSchema } from "@types";
 import type { Preferences } from "@types";

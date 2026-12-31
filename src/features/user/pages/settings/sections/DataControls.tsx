@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { MdDelete, MdDownload } from "react-icons/md";
+
 import { Button, ConfirmDialog, Field, Modal, toast } from "@components";
 import type { ApiUser } from "@types";
 import { useEndSession } from "@features/auth/hooks";
 import { userApi } from "@features/user/api";
 import { messageOf } from "@features/user/hooks";
-import styles from "./sections.module.css";
 import { SettingsInputField } from "@features/user/components";
-import { MdDelete, MdDownload } from "react-icons/md";
+
+import styles from "./sections.module.css";
 
 export function DataControls({ user }: { user: ApiUser }) {
   const navigate = useNavigate();
@@ -16,6 +18,7 @@ export function DataControls({ user }: { user: ApiUser }) {
 
   const [asking, setAsking] = useState(false);
   const [password, setPassword] = useState("");
+  const [downloading, setDownloading] = useState(false);
 
   const download = useMutation({
     mutationFn: userApi.exportData,
@@ -32,6 +35,7 @@ export function DataControls({ user }: { user: ApiUser }) {
       link.click();
 
       setTimeout(() => URL.revokeObjectURL(url), 0);
+      setDownloading(false);
     },
     onError: (error) => toast.error(messageOf(error)),
   });
@@ -50,10 +54,35 @@ export function DataControls({ user }: { user: ApiUser }) {
   return (
     <div className={styles.stack}>
       <SettingsInputField
-        label={download.isPending ? "Preparing download..." : "Download my data"}
+        label="Download my data"
         IconComponent={MdDownload}
-        disabled={download.isPending}
-        onClick={() => download.mutate()}
+        onClick={() => setDownloading(true)}
+      />
+
+      <Modal
+        open={downloading}
+        onOpenChange={(open) => {
+          if (!download.isPending) {
+            setDownloading(open);
+          }
+        }}
+        title="Download my data"
+        description="Your profile, games and results in one file."
+        footer={
+          <>
+            <Button
+              label="Cancel"
+              disabled={download.isPending}
+              onClick={() => setDownloading(false)}
+            />
+            <Button
+              label={download.isPending ? "Preparing..." : "Download"}
+              variant="primary"
+              disabled={download.isPending}
+              onClick={() => download.mutate()}
+            />
+          </>
+        }
       />
 
       <SettingsInputField

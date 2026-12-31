@@ -1,6 +1,9 @@
 import { AlertDialog } from "@base-ui/react/alert-dialog";
+
 import { cx } from "@utils";
+
 import type { ConfirmDialogProps } from "./ConfirmDialog.types";
+
 import styles from "./ConfirmDialog.module.css";
 
 // Asks before something that can't be undone. Unlike a normal dialog it can't be dismissed by clicking outside.

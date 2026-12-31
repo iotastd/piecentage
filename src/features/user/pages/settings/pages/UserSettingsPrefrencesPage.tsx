@@ -1,9 +1,9 @@
-import { NumberStepper, Switch } from "@components";
+import { Switch } from "@components";
 import { useAuth } from "@hooks";
 import { LFFooter, SettingsFieldDivider } from "@features/user/components";
 import { useUpdatePreferences } from "@features/user/hooks";
 import { userPath } from "@features/user/utils";
-import { vibrate } from "@utils";
+import { setHapticsEnabled, vibrate } from "@utils";
 
 export function UserSettingsPrefrencesPage() {
   const { user } = useAuth();
@@ -32,20 +32,19 @@ export function UserSettingsPrefrencesPage() {
         <Switch
           label="Sound effects"
           size="medium"
-          checked
-        />
-        <NumberStepper
-          label="Vibration intensity"
-          size="medium"
-          value={user.preferences.haptics}
-          min={0}
-          max={10}
+          checked={user.preferences.sound}
           disabled={update.isPending}
-          onValueCommitted={(value) => {
-            if (value !== null) {
-              vibrate(value);
-              update.mutate({ haptics: value });
-            }
+          onCheckedChange={(sound) => update.mutate({ sound })}
+        />
+        <Switch
+          label="Vibration"
+          size="medium"
+          checked={user.preferences.haptics}
+          disabled={update.isPending}
+          onCheckedChange={(haptics) => {
+            setHapticsEnabled(haptics);
+            vibrate();
+            update.mutate({ haptics });
           }}
         />
       </div>

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
 import { toast } from "@components";
 import { ApiClientError } from "@services";
 import type { ApiUser } from "@types";
@@ -37,5 +38,3 @@ export const useUpdateProfile = () =>
   useAccountMutation(userApi.updateProfile, "Profile saved");
 export const useUpdatePreferences = () =>
   useAccountMutation(userApi.updatePreferences, "Preferences saved");
-export const useChangeEmail = () =>
-  useAccountMutation(userApi.changeEmail, "Email changed. Please confirm it");

@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import styles from "./LFFooter.module.css";
+
 import type { LFFooterProps } from "./LFFooter.types";
+
+import styles from "./LFFooter.module.css";
 
 export function LFFooter({ options }: LFFooterProps) {
   return (

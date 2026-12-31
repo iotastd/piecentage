@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
+
 import { UserAvatar } from "@components";
 import { avatarProps, type Player } from "@types";
 import { userPath } from "@features/user/utils";
+
 import styles from "./social.module.css";
 
 interface PlayerRowProps {
@@ -9,9 +11,11 @@ interface PlayerRowProps {
   children?: React.ReactNode;
   params?: Parameters<typeof userPath>[1];
   search?: { from?: string };
+  // Extra words after the username
+  note?: string;
 }
 
-export function PlayerRow({ player, children, params, search }: PlayerRowProps) {
+export function PlayerRow({ player, children, params, search, note }: PlayerRowProps) {
   return (
     <Link
       className={styles.item}
@@ -28,7 +32,10 @@ export function PlayerRow({ player, children, params, search }: PlayerRowProps) 
       />
       <div className={styles.name}>
         <strong className={styles.displayName}>{player.displayName}</strong>
-        <small className={styles.username}>@{player.username}</small>
+        <small className={styles.username}>
+          @{player.username}
+          {note && ` · ${note}`}
+        </small>
       </div>
       <div
         onClick={(e) => e.stopPropagation()}

@@ -1,8 +1,11 @@
-import { AsyncList } from "@components";
-import { PlayerRow } from "../../friends/components";
 import type { UseQueryResult } from "@tanstack/react-query";
-import styles from "./sections.module.css";
 import { MdPersonSearch } from "react-icons/md";
+
+import { AsyncList } from "@components";
+
+import { PlayerRow } from "../../friends/components";
+
+import styles from "./sections.module.css";
 
 interface SearchFieldSectionProps {
   searchQuery: UseQueryResult<

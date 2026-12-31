@@ -1,7 +1,14 @@
+import { useState } from "react";
+
 import { SettingsFieldDivider, SettingsInputField } from "@features/user/components";
-import { LoginSessions } from "../sections";
+import { useAuth } from "@hooks";
+
+import { AccountCredentialModals, LoginSessions, type Credential } from "../sections";
 
 export function UserSettingsSecurityPage() {
+  const { user } = useAuth();
+  const [credential, setCredential] = useState<Credential>(null);
+
   return (
     <main
       id="page-user-settings-security"
@@ -11,6 +18,7 @@ export function UserSettingsSecurityPage() {
       <SettingsInputField
         id="password"
         label="Change password"
+        onClick={() => setCredential("password")}
       />
       <SettingsFieldDivider
         label="Login sessions"
@@ -19,6 +27,11 @@ export function UserSettingsSecurityPage() {
       <div className="container">
         <LoginSessions />
       </div>
+      <AccountCredentialModals
+        user={user}
+        credential={credential}
+        onClose={() => setCredential(null)}
+      />
     </main>
   );
 }

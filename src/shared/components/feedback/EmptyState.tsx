@@ -1,5 +1,7 @@
-import { Button } from "@components";
 import type { IconType } from "react-icons";
+
+import { Button } from "@components";
+
 import styles from "./feedback.module.css";
 
 interface EmptyStateProps {

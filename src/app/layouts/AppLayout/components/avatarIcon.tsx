@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+
 import { getColorFromLabel, getIconFromLabel } from "@types";
 
 const cache = new Map<string, IconType>();

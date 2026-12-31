@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { Button, Modal, toast } from "@components";
 import { REPORT_REASONS } from "@types";
 import { messageOf } from "@features/user/hooks";
+
 import { socialApi } from "../../../api/social.api";
+
 import styles from "./social.module.css";
 
 interface ReportDialogProps {

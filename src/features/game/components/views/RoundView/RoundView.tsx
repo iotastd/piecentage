@@ -1,6 +1,7 @@
-import { useAuth } from "@hooks";
-import { vibrate } from "@utils";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { MdArrowForward, MdCheck } from "react-icons/md";
+
+import { playScore, playSliderTick, playTimeUp, vibrate } from "@utils";
 import { cx } from "@utils";
 import { Button } from "@components";
 import { useGameStore } from "@features/game/stores";
@@ -15,8 +16,8 @@ import {
 } from "@features/game/components";
 
 import type { RoundViewProps } from "./RoundView.types";
+
 import styles from "./RoundView.module.css";
-import { MdArrowForward, MdCheck } from "react-icons/md";
 
 export type ButtonStates =
   | "waiting-for-round"
@@ -35,25 +36,32 @@ export function RoundView({ session }: RoundViewProps) {
 
   const [values, setValues] = useState(() => evenSplit(labels.length));
   const [locks, setLocks] = useState(() => labels.map(() => false));
-  const [submitted, setSubmitted] = useState(false);
 
   const target = reviewing ? (showGuess ? review.guess : review.answer) : values;
   const waiting = session.waiting;
 
   const handleExpire = () => {
-    if (submitted) return;
-
-    setSubmitted(true);
+    // Whatever is on the chart when time runs out is the answer
     session.submit(values);
     session.expire();
+    playTimeUp();
+    vibrate(150);
   };
+
+  const score = reviewing ? review.score : null;
+
+  useEffect(() => {
+    if (score !== null) {
+      playScore(score);
+    }
+  }, [score]);
 
   const label = reviewing
     ? session.countdown !== null
       ? `Next round in ${Math.max(1, Math.ceil(session.countdown / 1000))}`
       : session.last
-        ? "Continue"
-        : "View results"
+        ? "View results"
+        : "Continue"
     : waiting
       ? "Waiting for others.."
       : session.expired
@@ -69,8 +77,7 @@ export function RoundView({ session }: RoundViewProps) {
       ? "waiting-for-others"
       : "submit-guess";
 
-  const { user } = useAuth();
-  const locked = !reviewing && (submitted || waiting || session.expired);
+  const locked = !reviewing && (session.submitting || waiting || session.expired);
   const disabled =
     session.submitting || locked || (reviewing && session.countdown !== null);
 
@@ -84,12 +91,18 @@ export function RoundView({ session }: RoundViewProps) {
         lockMode={lockMode && !reviewing && !locked}
         editable={!reviewing && !locked}
         animate={reviewing}
-        onChange={setValues}
-        onToggleLock={(index) =>
+        onChange={(next) => {
+          if (next.some((value, i) => value !== values[i])) {
+            playSliderTick();
+          }
+          setValues(next);
+        }}
+        onToggleLock={(index) => {
+          vibrate();
           setLocks((current) =>
             current.map((locked, i) => (i === index ? !locked : locked)),
-          )
-        }
+          );
+        }}
       />
       <div className={styles.controls}>
         <div
@@ -145,8 +158,7 @@ export function RoundView({ session }: RoundViewProps) {
               if (reviewing) {
                 session.next();
               } else {
-                vibrate(user.preferences.haptics);
-                setSubmitted(true);
+                vibrate();
                 session.submit(values);
               }
             }}

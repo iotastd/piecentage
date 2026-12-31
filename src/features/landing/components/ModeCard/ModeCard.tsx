@@ -5,8 +5,9 @@ import { FaCrown } from "react-icons/fa";
 import { cx } from "@utils";
 import { useAuth } from "@hooks";
 
-import styles from "./ModeCard.module.css";
 import type { ModeCardProps } from "./ModeCard.types";
+
+import styles from "./ModeCard.module.css";
 
 export function ModeCard({
   path,

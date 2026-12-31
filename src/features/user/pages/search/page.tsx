@@ -1,9 +1,11 @@
 import { useDeferredValue, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { socialApi } from "@features/user/api";
-import { SearchListSection, SearchFieldSection } from "./sections";
-import { EmptyState } from "@components";
 import { MdGroups3 } from "react-icons/md";
+
+import { socialApi } from "@features/user/api";
+import { EmptyState } from "@components";
+
+import { SearchListSection, SearchFieldSection } from "./sections";
 
 export function UserSearchPage() {
   const [term, setTerm] = useState("");

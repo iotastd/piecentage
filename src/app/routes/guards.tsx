@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Navigate, useParams } from "@tanstack/react-router";
+import { Navigate, useLocation, useParams } from "@tanstack/react-router";
+
 import { useAuth } from "@hooks";
 import { AccessGate } from "@features/auth/components/AccessGate/AccessGate";
 import { userPath } from "@features/user/utils";
@@ -24,14 +25,24 @@ export function GuestOnly({ children }: { children: React.ReactNode }) {
 export function OwnPage({ children }: { children: React.ReactNode }) {
   const { username = "" } = useParams({ strict: false });
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const [nameOnArrival] = useState(user.username);
+  // You renamed yourself on this very page: stay on it, under the new name
+  const renamed = username === nameOnArrival && username !== user.username;
+  // The address changes a moment before the route's parameter does, so compare whole segments
+  const segments = pathname.split("/");
+  const arrived = segments[2] === user.username;
+  const target = renamed
+    ? segments.map((part, index) => (index === 2 ? user.username : part)).join("/")
+    : userPath(username);
 
   return (
     <AccessGate need="member">
-      {username === user.username ? (
+      {username === user.username || (renamed && arrived) ? (
         children
       ) : (
         <Navigate
-          to={userPath(username)}
+          to={target}
           replace
         />
       )}

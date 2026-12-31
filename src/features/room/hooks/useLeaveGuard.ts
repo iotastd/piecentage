@@ -1,7 +1,9 @@
 import { useBlocker } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+
 import { ApiClientError } from "@services";
 import { toast } from "@components";
+
 import { useLeaveRoom } from "./useRoomActions";
 import { roomKey } from "./useRoomState";
 
@@ -36,7 +38,14 @@ export function useLeaveGuard(code: string, active: boolean) {
           setTimeout(() => client.removeQueries({ queryKey: roomKey(code) }));
         },
         // Still a member on the server, so stay rather than pretend
-        onError: () => toast.error("Could not leave the room. Please try again"),
+        onError: (error) => {
+          // Already gone on the server is as good as left
+          if (error instanceof ApiClientError && error.status === 404) {
+            blocker.proceed?.();
+          } else {
+            toast.error("Could not leave the room. Please try again");
+          }
+        },
       });
     },
   };

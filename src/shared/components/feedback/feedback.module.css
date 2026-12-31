@@ -32,7 +32,7 @@
     color: var(--color-text-summary);
   }
 }
-.empty .progress {
+.progress {
   position: fixed;
   inset: env(safe-area-inset-top, 0) 0 auto;
   height: 3px;

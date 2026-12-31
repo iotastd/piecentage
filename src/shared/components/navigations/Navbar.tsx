@@ -1,6 +1,8 @@
 import { cx } from "@utils";
-import styles from "./navigations.module.css";
+
 import type { NavbarProps } from "./navigations.types";
+
+import styles from "./navigations.module.css";
 
 export function Navbar({
   children,

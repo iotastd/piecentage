@@ -1,7 +1,8 @@
-import { Button, PageHeader } from "@components";
-import { useAuth, useTitle } from "@hooks";
 import { FaCrown } from "react-icons/fa";
 import { MdArrowBack } from "react-icons/md";
+
+import { Button, PageHeader } from "@components";
+import { useAuth, useTitle } from "@hooks";
 
 export function PremiumPage() {
   const { user } = useAuth();

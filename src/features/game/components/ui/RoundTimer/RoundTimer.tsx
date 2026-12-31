@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+
+import { playWarning } from "@utils";
+
 import type { RoundTimerProps } from "./RoundTimer.types";
+
 import styles from "./RoundTimer.module.css";
 
 const LOW_SECONDS = 5;
@@ -17,17 +21,21 @@ export function RoundTimer({ deadline, limitMs, onExpire }: RoundTimerProps) {
   useEffect(() => {
     expired.current = false;
     let frame = 0;
+    const expire = () => {
+      if (!expired.current) {
+        expired.current = true;
+        callback.current();
+      }
+    };
+    // Animation frames stop in a hidden tab; this still fires there, so the guess is sent in time
+    const fallback = setTimeout(expire, Math.max(0, deadline - Date.now()));
 
     const tick = () => {
       const left = Math.max(0, deadline - Date.now());
       setRemaining(left);
 
       if (left === 0) {
-        if (!expired.current) {
-          expired.current = true;
-          callback.current();
-        }
-
+        expire();
         return;
       }
 
@@ -35,12 +43,21 @@ export function RoundTimer({ deadline, limitMs, onExpire }: RoundTimerProps) {
     };
 
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(fallback);
+    };
   }, [deadline]);
 
   const seconds = Math.ceil(remaining / 1000);
   const fraction = Math.min(1, remaining / limitMs);
   const low = seconds <= LOW_SECONDS;
+
+  useEffect(() => {
+    if (low && seconds > 0) {
+      playWarning();
+    }
+  }, [low, seconds]);
 
   return (
     <div

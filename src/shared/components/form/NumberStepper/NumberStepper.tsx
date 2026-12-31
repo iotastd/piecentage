@@ -1,10 +1,12 @@
 import { useId } from "react";
 import { NumberField } from "@base-ui/react/number-field";
+import { MdAdd, MdRemove } from "react-icons/md";
+
+import { cx } from "@utils";
+
+import type { NumberStepperProps } from "./NumberStepper.types";
 
 import styles from "./NumberStepper.module.css";
-import type { NumberStepperProps } from "./NumberStepper.types";
-import { MdAdd, MdRemove } from "react-icons/md";
-import { cx } from "@utils";
 
 export function NumberStepper({ label, size = "large", ...props }: NumberStepperProps) {
   const id = useId();

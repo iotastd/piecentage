@@ -1,3 +1,5 @@
+import { useLocation } from "@tanstack/react-router";
+
 import { Navbar } from "@components";
 import { useAuth } from "@hooks";
 
@@ -6,7 +8,6 @@ import {
   LandingPageNavigator,
   UserFriendsIncommingPageNavigator,
 } from "./Navigators";
-import { useLocation } from "@tanstack/react-router";
 
 export function AppNavbar() {
   const { user } = useAuth();

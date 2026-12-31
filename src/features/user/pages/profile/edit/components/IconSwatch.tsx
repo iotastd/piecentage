@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
-import styles from "./components.module.css";
-import { cx } from "@utils";
 import type React from "react";
 import type { IconType } from "react-icons";
+
+import { cx } from "@utils";
+
+import styles from "./components.module.css";
 
 interface IconSwatchProps {
   Icon: IconType;

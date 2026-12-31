@@ -1,5 +1,6 @@
-import styles from "./StatsChip.module.css";
 import type { StatsChipProps } from "./StatsChip.types";
+
+import styles from "./StatsChip.module.css";
 
 export function StatsChip({ IconElement, label, value }: StatsChipProps) {
   return (

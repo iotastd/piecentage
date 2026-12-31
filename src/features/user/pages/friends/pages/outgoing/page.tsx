@@ -1,6 +1,7 @@
+import { MdArrowForward } from "react-icons/md";
+
 import { Button } from "@components";
 import { useAuth, useTitle } from "@hooks";
-import { MdArrowForward } from "react-icons/md";
 import { OutgoingList } from "@features/user/pages/friends/components";
 
 export function UserFriendsOutgoingPage() {

@@ -1,9 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
+
 import { AsyncList } from "@components";
 import { suggestionApi } from "@features/user/api";
-import styles from "./sections.module.css";
 import { Legend, MiniPie } from "@features/game/components";
 import { capitalize, cx, timeAgo } from "@utils";
+
+import { hasFigures } from "../../../utils";
+
+import styles from "./sections.module.css";
 
 export function SuggestionListSection() {
   const mine = useQuery({ queryKey: ["suggestions"], queryFn: suggestionApi.mine });
@@ -25,11 +29,13 @@ export function SuggestionListSection() {
           </header>
           <h1 className={styles.prompt}>{item.prompt}</h1>
           <div className={styles.body}>
-            <MiniPie
-              label="hi"
-              values={item.slices.flatMap((v) => v.weight)}
-              className={styles.pie}
-            />
+            {hasFigures(item.slices) && (
+              <MiniPie
+                label={item.prompt}
+                values={item.slices.map((v) => v.weight ?? 0)}
+                className={styles.pie}
+              />
+            )}
             <Legend
               className={styles.legend}
               labels={item.slices.flatMap((v) => v.label)}

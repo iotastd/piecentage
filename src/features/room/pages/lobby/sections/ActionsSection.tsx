@@ -1,15 +1,15 @@
 import { MdAdd, MdArrowBack, MdCheck, MdLink, MdTimer } from "react-icons/md";
+import { FaPlay } from "react-icons/fa";
+import { useState } from "react";
 
 import { Button, Modal, toast } from "@components";
 import { copyText } from "@utils";
 import { useStartRoom } from "@features/room/hooks";
-
-import styles from "./sections.module.css";
-import { FaPlay } from "react-icons/fa";
-import { useState } from "react";
 import { FriendsList } from "@features/user/pages/friends/components";
 import { AccessGate } from "@features/auth/components/AccessGate/AccessGate";
 import { useAuth } from "@hooks";
+
+import styles from "./sections.module.css";
 
 export interface MeType {
   userId: string;
@@ -64,7 +64,7 @@ export function ActionsSection({ code, me, enough }: ActionsSectionProps) {
         />
       </div>
       <InvitationModal
-        me={me}
+        code={code}
         open={friendsModal}
         onOpenChange={setFriendsModal}
       />
@@ -75,9 +75,9 @@ export function ActionsSection({ code, me, enough }: ActionsSectionProps) {
 interface InvitationModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  me: MeType;
+  code: string;
 }
-function InvitationModal({ open, onOpenChange }: InvitationModalProps) {
+function InvitationModal({ open, onOpenChange, code }: InvitationModalProps) {
   const { user } = useAuth();
 
   return (
@@ -104,10 +104,12 @@ function InvitationModal({ open, onOpenChange }: InvitationModalProps) {
         )
       }
     >
-      <AccessGate
-        need="member"
-        children={<FriendsList objective="invite" />}
-      />
+      <AccessGate need="member">
+        <FriendsList
+          objective="invite"
+          code={code}
+        />
+      </AccessGate>
     </Modal>
   );
 }

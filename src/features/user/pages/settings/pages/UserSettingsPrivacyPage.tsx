@@ -34,6 +34,13 @@ export function UserSettingsPrivacyPage() {
           disabled={update.isPending}
           onCheckedChange={(friendRequests) => update.mutate({ friendRequests })}
         />
+        <Switch
+          label="Allow invitations"
+          size="medium"
+          checked={user.preferences.allowInvites}
+          disabled={update.isPending}
+          onCheckedChange={(allowInvites) => update.mutate({ allowInvites })}
+        />
       </div>
     </main>
   );

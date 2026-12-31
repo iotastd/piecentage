@@ -1,10 +1,5 @@
 import { useState } from "react";
-
 import { MdMoreVert } from "react-icons/md";
-
-import styles from "./players.module.css";
-
-import type { RoomPlayerEntry } from "./players.types";
 
 import {
   ConfirmDialog,
@@ -18,6 +13,10 @@ import {
 } from "@components";
 import { avatarProps } from "@types";
 import { userPath } from "@features/user/utils";
+
+import type { RoomPlayerEntry } from "./players.types";
+
+import styles from "./players.module.css";
 
 interface PlayerItemProps {
   entry: RoomPlayerEntry;

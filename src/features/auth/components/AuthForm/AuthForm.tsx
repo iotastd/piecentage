@@ -1,5 +1,7 @@
 import { PageHeader } from "@components";
+
 import type { AuthFormProps } from "./AuthForm.types";
+
 import styles from "./AuthForm.module.css";
 
 export function AuthForm({

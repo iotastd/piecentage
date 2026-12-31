@@ -1,7 +1,9 @@
-import type { PageSectionProps } from "./PageSection.types";
 import { Button } from "@components";
-import styles from "./PageSection.module.css";
 import { cx } from "@utils";
+
+import type { PageSectionProps } from "./PageSection.types";
+
+import styles from "./PageSection.module.css";
 
 export function PageSection({
   id,

@@ -1,3 +1,13 @@
+import { useState } from "react";
+import {
+  MdAccountCircle,
+  MdGroup,
+  MdNavigateBefore,
+  MdOutlineAccountCircle,
+  MdOutlineGroup,
+} from "react-icons/md";
+import { useLocation } from "@tanstack/react-router";
+
 import {
   ConfirmDialog,
   Dropdown,
@@ -8,22 +18,11 @@ import {
   DropdownTrigger,
   Navigator,
 } from "@components";
-
 import { useAuth } from "@hooks";
 import { useLogout } from "@features/auth/hooks";
 import { userPath } from "@features/user/utils";
-import { useState } from "react";
+
 import { avatarIconFor } from "./avatarIcon";
-
-import {
-  MdAccountCircle,
-  MdGroup,
-  MdNavigateBefore,
-  MdOutlineAccountCircle,
-  MdOutlineGroup,
-} from "react-icons/md";
-
-import { useLocation } from "@tanstack/react-router";
 
 export function BrandLogo() {
   return (

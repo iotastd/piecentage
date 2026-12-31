@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { MdArrowForward, MdMoreVert } from "react-icons/md";
+
 import {
   Button,
   ConfirmDialog,
@@ -17,6 +18,7 @@ import type { PublicProfile } from "@types";
 import { ReportDialog } from "@features/user/pages/friends/components/ReportDialog";
 import { useSocialAction, type SocialAction } from "@features/user/hooks";
 import { userPath } from "@features/user/utils";
+
 import styles from "./sections.module.css";
 
 const PRIMARY: Partial<Record<PublicProfile["relationship"], [string, SocialAction]>> =

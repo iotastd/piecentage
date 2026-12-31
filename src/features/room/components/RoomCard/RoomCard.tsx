@@ -1,10 +1,13 @@
-import { AvatarStack } from "@components";
-import type { RoomCardProps } from "./RoomCard.types";
-import styles from "./RoomCard.module.css";
 import { MdGroup, MdNavigateNext, MdPublic, MdTimer } from "react-icons/md";
 import { Link } from "@tanstack/react-router";
-import { cx } from "@utils";
 import type { IconType } from "react-icons";
+
+import { AvatarStack } from "@components";
+import { cx } from "@utils";
+
+import type { RoomCardProps } from "./RoomCard.types";
+
+import styles from "./RoomCard.module.css";
 
 const ListItem = ({
   IconComponent,

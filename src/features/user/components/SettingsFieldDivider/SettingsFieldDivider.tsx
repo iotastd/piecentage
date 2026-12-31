@@ -1,6 +1,8 @@
-import type { SettingsFieldDividerProps } from "./SettingsFieldDivider.types.ts";
-import styles from "./SettingsFieldDivider.module.css";
 import { cx } from "@utils";
+
+import type { SettingsFieldDividerProps } from "./SettingsFieldDivider.types.ts";
+
+import styles from "./SettingsFieldDivider.module.css";
 
 export function SettingsFieldDivider({ label, margin }: SettingsFieldDividerProps) {
   return (

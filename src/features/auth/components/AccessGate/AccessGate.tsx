@@ -1,10 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Button, PageHeader } from "@components";
-import { useAuth } from "@hooks";
 import { MdLock } from "react-icons/md";
 
-import styles from "./AccessGate.module.css";
+import { Button, PageHeader } from "@components";
+import { useAuth } from "@hooks";
 import { cx } from "@utils";
+
+import styles from "./AccessGate.module.css";
 
 interface AccessGateProps {
   need: "member" | "premium" | "admin";

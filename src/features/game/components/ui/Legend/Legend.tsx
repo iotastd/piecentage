@@ -1,5 +1,7 @@
 import { cx, sliceColor } from "@utils";
+
 import type { LegendProps } from "./Legend.types";
+
 import styles from "./Legend.module.css";
 
 export function Legend({ labels, colors, className }: LegendProps) {

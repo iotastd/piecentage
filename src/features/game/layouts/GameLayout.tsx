@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, ViewTransition } from "react";
-
 import {
   MdBalance,
   MdCheck,
@@ -8,8 +7,8 @@ import {
   MdOutlineLockOpen,
 } from "react-icons/md";
 import { BiCopy } from "react-icons/bi";
-
 import { Outlet, useNavigate, useParams } from "@tanstack/react-router";
+
 import { ConfirmDialog, Navbar, Navigator } from "@components";
 import { useRouteName } from "@hooks";
 import { copyText } from "@utils";

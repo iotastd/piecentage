@@ -1,13 +1,16 @@
+import { useState } from "react";
+import { IoMdCloseCircle } from "react-icons/io";
+import { MdPhone } from "react-icons/md";
+
 import {
   SettingsFieldDivider,
   LFFooter,
   SettingsInputField,
 } from "@features/user/components";
-import { useState } from "react";
-import { IoMdCloseCircle } from "react-icons/io";
-import { MdPhone } from "react-icons/md";
-import { AccountCredentialModals, DataControls } from "../sections";
 import { useAuth } from "@hooks";
+import { userPath } from "@features/user/utils";
+
+import { AccountCredentialModals, DataControls } from "../sections";
 
 export function UserSettingsAccountPage() {
   const { user } = useAuth();
@@ -66,11 +69,11 @@ export function UserSettingsAccountPage() {
       <LFFooter
         options={[
           {
-            path: `/user/${user.id}/edit`,
+            path: userPath(user.username, "edit"),
             label: "Change avatar or display name",
           },
           {
-            path: `/user/${user.id}/settings/security`,
+            path: userPath(user.username, "settings/security"),
             label: "Change password",
           },
         ]}

@@ -1,4 +1,5 @@
 import type { GameState, RoundResult } from "@types";
+
 import type { Game, GameMode, Review, Round } from "../types";
 
 export function toRound(result: RoundResult): Round {

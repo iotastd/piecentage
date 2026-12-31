@@ -1,4 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
+
 import type { GameMode } from "../types";
 
 export function useGameMode(): GameMode {

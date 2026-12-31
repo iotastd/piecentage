@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { api } from "@services";
 import {
   friendOverviewSchema,
@@ -31,6 +32,7 @@ export const socialApi = {
     details: string;
   }) => api.post("/social/reports", empty, input),
   myReports: () => api.get("/social/reports", z.array(reportSchema)),
+  withdrawReport: (id: string) => api.delete(`/social/reports/${id}`, empty),
   openReports: () => api.get("/social/moderation/reports", z.array(openReportSchema)),
   closeReport: (id: string, status: "resolved" | "dismissed") =>
     api.patch(`/social/moderation/reports/${id}`, empty, { status }),
@@ -39,12 +41,14 @@ export const socialApi = {
 export interface SuggestionInput {
   prompt: string;
   category: string;
-  slices: { label: string; weight: number }[];
+  slices: { label: string; weight?: number }[];
 }
 
 export const suggestionApi = {
   mine: () => api.get("/suggestions", z.array(suggestionSchema)),
   create: (input: SuggestionInput) => api.post("/suggestions", suggestionSchema, input),
+  edit: (id: string, input: SuggestionInput) =>
+    api.patch(`/suggestions/${id}`, suggestionSchema, input),
   pending: () => api.get("/suggestions/pending", z.array(suggestionSchema)),
   review: (id: string, approve: boolean, note: string) =>
     api.post(`/suggestions/${id}/review`, suggestionSchema, { approve, note }),

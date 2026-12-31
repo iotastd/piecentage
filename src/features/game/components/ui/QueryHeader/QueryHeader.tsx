@@ -1,4 +1,5 @@
 import type { QueryHeaderProps } from "./QueryHeader.types";
+
 import styles from "./QueryHeader.module.css";
 
 export function QueryHeader({ query }: QueryHeaderProps) {

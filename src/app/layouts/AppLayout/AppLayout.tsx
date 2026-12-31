@@ -1,6 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
-
 import { ViewTransition } from "react";
+
 import { AppNavbar } from "./components/AppNavbar";
 
 export function AppLayout() {

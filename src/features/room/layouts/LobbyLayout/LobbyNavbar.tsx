@@ -8,6 +8,7 @@ import {
   MdSettings,
 } from "react-icons/md";
 import { useNavigate, useParams } from "@tanstack/react-router";
+
 import { ConfirmDialog, Navbar, Navigator } from "@components";
 import { useLeaveGuard, useRoomState } from "@features/room/hooks";
 import { isRoomCode } from "@features/room/utils";
@@ -36,7 +37,7 @@ export function LobbyNavbar() {
         icons={[MdOutlineGroup, MdGroup]}
       />
       <Navigator
-        to={currentRoom + "/result"}
+        to={currentRoom + "/results"}
         title="Results"
         icons={[MdOutlinePieChart, MdPieChart]}
       />

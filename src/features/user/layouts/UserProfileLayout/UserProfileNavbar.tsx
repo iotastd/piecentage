@@ -1,6 +1,7 @@
 import { MdNavigateBefore, MdOutlineSettings, MdSettings } from "react-icons/md";
-import { Navbar, Navigator } from "@components";
 import { useLocation, useParams, useSearch } from "@tanstack/react-router";
+
+import { Navbar, Navigator } from "@components";
 import { useAuth } from "@hooks";
 import { userPath } from "@features/user/utils";
 

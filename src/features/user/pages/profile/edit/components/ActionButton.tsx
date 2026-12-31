@@ -1,6 +1,8 @@
-import { Button } from "@components";
-import styles from "./components.module.css";
 import { MdCheck } from "react-icons/md";
+
+import { Button } from "@components";
+
+import styles from "./components.module.css";
 
 interface ActionButtonProps {
   disabled: boolean;

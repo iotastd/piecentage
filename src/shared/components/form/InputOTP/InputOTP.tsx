@@ -1,5 +1,7 @@
 import { OTPInput } from "input-otp";
+
 import type { InputOTPProps } from "./InputOTP.types";
+
 import styles from "./InputOTP.module.css";
 
 export function InputOTP(props: InputOTPProps) {

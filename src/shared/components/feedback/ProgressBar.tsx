@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useIsFetching, useIsMutating } from "@tanstack/react-query";
+
 import styles from "./feedback.module.css";
 
 export function ProgressBar() {

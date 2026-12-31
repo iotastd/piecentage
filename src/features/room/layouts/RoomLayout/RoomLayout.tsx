@@ -1,10 +1,12 @@
 import { ViewTransition, useEffect } from "react";
 import { Outlet, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+
 import { Navbar, Navigator, PageHeader } from "@components";
 import { useAuth } from "@hooks";
 import { roomApi } from "@features/room/api";
 import { roomPath } from "@features/room/utils";
+
 import { RoomNavbar } from "./RoomNavbar";
 
 export function RoomLayout() {

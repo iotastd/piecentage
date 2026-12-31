@@ -1,4 +1,4 @@
-import { FriendsList } from "@features/user/pages/friends/components";
+import { FriendsList, InvitationList } from "@features/user/pages/friends/components";
 import { useTitle } from "@hooks";
 
 export function UserFriendsListPage() {
@@ -9,6 +9,7 @@ export function UserFriendsListPage() {
       id="page-friends"
       className="page"
     >
+      <InvitationList />
       <FriendsList />
     </main>
   );

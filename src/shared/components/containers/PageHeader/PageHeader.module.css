@@ -59,3 +59,10 @@
 .header.fill {
   background: var(--color-surface);
 }
+
+/* Sizing */
+@media (min-width: 500px) {
+  .header.fill {
+    padding-inline: calc((100% - 500px + 2em) / 2);
+  }
+}

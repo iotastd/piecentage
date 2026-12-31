@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthContext } from "@contexts";
 import { ConfirmDialog } from "@components";
 import { setSessionLostHandler } from "@services";
+import { playSliderTick, setHapticsEnabled, setSoundEnabled } from "@utils";
 import { meKey } from "@features/auth/hooks";
 import { isMember, resetSession, setMember } from "@features/auth/utils";
 import { ErrorPage } from "@features";
@@ -49,6 +50,23 @@ export function AuthProvider({ children }: DefaultProviderProps) {
     document.documentElement.dataset.motion = motion ?? "system";
   }, [motion]);
   useEffect(() => me.data && setMember(!me.data.isGuest), [me.data]);
+
+  const sound = me.data?.preferences.sound ?? true;
+  const haptics = me.data?.preferences.haptics ?? false;
+  useEffect(() => setSoundEnabled(sound), [sound]);
+  useEffect(() => setHapticsEnabled(haptics), [haptics]);
+
+  // One listener gives every control the same click sound
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element).closest("button, a, [role='switch']")) {
+        playSliderTick();
+      }
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   const user = me.data;
   const value = useMemo(

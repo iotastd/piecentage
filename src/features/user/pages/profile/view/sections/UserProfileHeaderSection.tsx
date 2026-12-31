@@ -1,6 +1,7 @@
 import { PageHeader, UserAvatar } from "@components";
-import styles from "./sections.module.css";
 import { avatarProps } from "@types";
+
+import styles from "./sections.module.css";
 
 interface UserProfileActionsSectionProps {
   isGuest: boolean;

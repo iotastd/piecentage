@@ -29,7 +29,9 @@ export const preferencesSchema = z.object({
   motion: z.enum(["system", "reduce"]),
   publicStats: z.boolean(),
   friendRequests: z.boolean(),
-  haptics: z.number(),
+  haptics: z.boolean(),
+  sound: z.boolean(),
+  allowInvites: z.boolean(),
   colorBlind: z.boolean(),
 });
 
@@ -236,6 +238,14 @@ export const roomStateSchema = z.object({
     })
     .nullable(),
   results: z.array(closedRoundSchema),
+  expiresInMs: z.number().nullable(),
+  lastMatch: z
+    .object({
+      id: z.string(),
+      endedEarly: z.boolean(),
+      finalRound: closedRoundSchema.nullable(),
+    })
+    .nullable(),
   serverTime: iso,
 });
 
@@ -373,22 +383,32 @@ export const friendOverviewSchema = z.object({
   incoming: z.array(playerSchema),
   outgoing: z.array(playerSchema),
 });
-export const reportSchema = z.object({
+const reportBase = z.object({
   id: z.string(),
   targetType: z.enum(["user", "puzzle"]),
-  username: z.string().nullable(),
+  player: playerSchema.nullable(),
   reason: z.string(),
-  status: z.enum(["open", "resolved", "dismissed"]),
   createdAt: iso,
 });
-export const openReportSchema = reportSchema
-  .omit({ status: true })
-  .extend({ targetId: z.string(), details: z.string() });
+export const reportSchema = reportBase.extend({
+  blocked: z.boolean(),
+  status: z.enum(["open", "resolved", "dismissed"]),
+});
+export const openReportSchema = reportBase.extend({
+  targetId: z.string(),
+  details: z.string(),
+});
+export const roomInviteSchema = z.object({
+  id: z.string(),
+  from: playerSchema,
+  code: z.string(),
+  expiresInMs: z.number(),
+});
 export const suggestionSchema = z.object({
   id: z.string(),
   prompt: z.string(),
   category: z.string(),
-  slices: z.array(z.object({ label: z.string(), weight: z.number() })),
+  slices: z.array(z.object({ label: z.string(), weight: z.number().nullable() })),
   status: z.enum(["pending", "approved", "rejected"]),
   note: z.string(),
   author: z.string().nullable(),

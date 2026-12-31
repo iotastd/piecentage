@@ -1,8 +1,10 @@
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch";
+
 import { cx } from "@utils";
-import styles from "./Switch.module.css";
 
 import type { SwitchProps } from "./Switch.types";
+
+import styles from "./Switch.module.css";
 
 export function Switch({
   label,

@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { toast } from "@components";
-import { authApi } from "../api";
 import { ApiClientError } from "@services";
+
+import { authApi } from "../api";
 import { resetSession, setMember } from "../utils";
 import type { RegisterInput } from "../api";
 

@@ -1,6 +1,8 @@
-import { Button, PageHeader } from "@components";
-import { SuggestionListSection } from "./sections";
 import { MdAdd } from "react-icons/md";
+
+import { Button, PageHeader } from "@components";
+
+import { SuggestionListSection } from "./sections";
 
 export function SuggestionsListPage() {
   return (
@@ -18,6 +20,7 @@ export function SuggestionsListPage() {
         shape="circle"
         variant="primary"
         mode="floating"
+        ariaLabel="New suggestion"
         icon={MdAdd}
       />
     </main>

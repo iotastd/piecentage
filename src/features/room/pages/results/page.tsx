@@ -1,41 +1,52 @@
-import { useParams } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { FaCrown } from "react-icons/fa";
+
 import { Card, UserAvatar } from "@components";
 import { MiniPie, Legend } from "@features/game/components";
 import { tierFor } from "@features/game/utils";
 import { roomApi } from "@features/room/api";
 import { useRoomState } from "@features/room/hooks";
-import { isRoomCode, normalizeCode } from "@features/room/utils";
-import styles from "./results.module.css";
+import { isRoomCode, normalizeCode, roomPath } from "@features/room/utils";
 import { cx } from "@utils";
 import { avatarProps } from "@types";
-import { FaCrown } from "react-icons/fa";
+
+import styles from "./results.module.css";
 
 export function RoomLobbyResultPage() {
   const { roomId = "" } = useParams({ strict: false });
   const code = normalizeCode(roomId);
   const room = useRoomState(code, isRoomCode(code));
   const meId = room.data?.me.userId;
-  const finished = room.data?.room.status === "finished";
+  const playing = room.data?.room.status === "playing";
+  const navigate = useNavigate();
 
+  // Stored apart from the room, so it can be read even after the room is gone
   const result = useQuery({
-    queryKey: ["room", code, "result"],
+    queryKey: ["match", code, room.data?.lastMatch?.id ?? null],
     queryFn: () => roomApi.result(code),
-    enabled: finished,
+    enabled: isRoomCode(code),
     staleTime: Infinity,
+    retry: false,
   });
 
-  if (!finished || !result.data) {
+  // The next match started: back into it
+  useEffect(() => {
+    if (playing) {
+      navigate({ to: roomPath(code, "play"), replace: true });
+    }
+  }, [playing, code, navigate]);
+
+  if (!result.data) {
     return (
       <main
         id="page-room-lobby-result"
         className="page"
-        aria-busy={finished}
+        aria-busy={result.isFetching}
       >
         <p className="text-summary">
-          {room.data?.room.status === "playing"
-            ? "The match is still going.."
-            : "Match hasn't started yet.."}
+          {playing ? "The match is still going.." : "Match hasn't started yet.."}
         </p>
       </main>
     );

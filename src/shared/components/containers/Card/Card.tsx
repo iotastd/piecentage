@@ -1,4 +1,5 @@
 import type { CardProps } from "./Card.types";
+
 import styles from "./Card.module.css";
 
 export function Card({ title, caption, children, className = "" }: CardProps) {

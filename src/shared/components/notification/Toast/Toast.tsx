@@ -1,7 +1,9 @@
 import { Toaster as Sonner } from "sonner";
-import styles from "./Toast.module.css";
 import { MdCheck, MdError } from "react-icons/md";
+
 import { cx } from "@utils";
+
+import styles from "./Toast.module.css";
 
 export function Toast() {
   return (

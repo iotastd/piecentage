@@ -1,0 +1,1 @@
+{"root":["./e2e/access.spec.ts","./e2e/fixtures.ts","./e2e/game.spec.ts","./e2e/rooms.spec.ts","./e2e/settings.spec.ts","./e2e/social.spec.ts","./playwright.config.ts"],"version":"6.0.3"}

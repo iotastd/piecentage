@@ -1,10 +1,12 @@
+import type { IconType } from "react-icons";
+
 import { UserAvatar } from "@components";
 import { cx } from "@utils";
 import { avatarProps } from "@types";
 
-import styles from "./AvatarStack.module.css";
 import type { AvatarStackProps } from "./AvatarStack.type";
-import type { IconType } from "react-icons";
+
+import styles from "./AvatarStack.module.css";
 
 const EmptyIcon: IconType = () => <svg />;
 

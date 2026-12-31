@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
-import type { ColorType } from "@types";
-import styles from "./components.module.css";
-import { cx } from "@utils";
 import type React from "react";
+
+import type { ColorType } from "@types";
+import { cx } from "@utils";
+
+import styles from "./components.module.css";
 
 interface ColorSwatchProps {
   color: ColorType;

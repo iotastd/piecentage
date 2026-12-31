@@ -1,5 +1,6 @@
-import type { ColorType } from "@types";
 import type { IconType } from "react-icons";
+
+import type { ColorType } from "@types";
 
 export interface UserAvatarProps {
   avatarUrl?: string;

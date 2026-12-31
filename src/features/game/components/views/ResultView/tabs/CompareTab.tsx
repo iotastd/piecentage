@@ -3,6 +3,7 @@ import { roundScore, tierFor } from "@features/game/utils";
 import { MiniPie, Legend } from "@features/game/components";
 
 import type { ResultViewProps } from "../ResultView.types";
+
 import styles from "../ResultView.module.css";
 
 export function CompareTab({ game }: ResultViewProps) {

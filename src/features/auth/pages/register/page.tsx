@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { Field } from "@components";
 import { useAuth } from "@hooks";
 import { ApiClientError } from "@services";
+
 import { AuthForm } from "../../components";
 import { useRegister } from "../../hooks";
 import { registerSchema } from "../../schemas";

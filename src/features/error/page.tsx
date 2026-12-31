@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 
 import { Button, PageHeader } from "@components";
+
 import type { ErrorPageProps } from "./types";
 
 export function ErrorPage({ code, message, action }: ErrorPageProps) {

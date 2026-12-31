@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
+
 import { cx } from "@utils";
-import styles from "./navigations.module.css";
+
 import type { NavigatorProps } from "./navigations.types";
+
+import styles from "./navigations.module.css";
 
 export function Navigator({
   id,

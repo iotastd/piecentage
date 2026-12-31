@@ -1,6 +1,7 @@
 import { PlayerItem } from "./PlayerItem";
-import styles from "./players.module.css";
 import type { PlayerListProps } from "./players.types";
+
+import styles from "./players.module.css";
 
 export function PlayerList({
   players,

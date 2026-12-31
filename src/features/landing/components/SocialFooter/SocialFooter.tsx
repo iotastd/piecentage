@@ -1,9 +1,10 @@
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { MdHelp } from "react-icons/md";
+import { useState } from "react";
+
+import { Modal } from "@components";
 
 import styles from "./SocialFooter.module.css";
-import { useState } from "react";
-import { Modal } from "@components";
 
 export function SocialFooter() {
   const [helpModal, setHelpModal] = useState<boolean>(false);

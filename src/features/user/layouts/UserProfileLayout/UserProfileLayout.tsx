@@ -1,6 +1,7 @@
 import { Outlet } from "@tanstack/react-router";
-import { UserProfileNavbar } from "./UserProfileNavbar";
 import { ViewTransition } from "react";
+
+import { UserProfileNavbar } from "./UserProfileNavbar";
 
 export function UserProfileLayout() {
   return (

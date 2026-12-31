@@ -1,4 +1,5 @@
 import { MdArrowBack, MdRefresh } from "react-icons/md";
+
 import { Skeleton } from "@components";
 import { ErrorPage } from "@features/error/page";
 

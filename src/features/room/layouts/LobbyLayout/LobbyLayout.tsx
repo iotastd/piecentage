@@ -1,6 +1,7 @@
 import { Outlet } from "@tanstack/react-router";
-import { LobbyNavbar } from "./LobbyNavbar";
 import { ViewTransition } from "react";
+
+import { LobbyNavbar } from "./LobbyNavbar";
 
 export function LobbyLayout() {
   return (

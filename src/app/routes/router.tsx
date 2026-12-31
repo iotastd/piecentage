@@ -8,7 +8,6 @@ import {
 
 import { AppProvider } from "@providers";
 import { AppLayout } from "@layouts";
-
 import {
   AuthForgotPasswordPage,
   AuthLoginPage,
@@ -43,13 +42,14 @@ import {
   SuggestionsNewPage,
   SuggestionsListPage,
 } from "@features";
-
 import { AuthLayout } from "@features/auth/layouts";
 import { AccessGate } from "@features/auth/components/AccessGate/AccessGate";
 import { PremiumPage } from "@features/premium/page";
-import { PuzzlesModerationPage } from "@features/moderator/pages/puzzles/page";
-import { GuestOnly, OwnPage } from "./guards";
+import { ModeratorLayout } from "@features/moderator/layouts/ModeratorLayout/ModeratorLayout";
+import { ReviewSuggestedPuzzles } from "@features/moderator/pages/puzzles/page";
+import { ReviewReportedUsers } from "@features/moderator/pages/users/page";
 
+import { GuestOnly, OwnPage } from "./guards";
 import { NotFound, RouteError, RoutePending } from "./RouteStates";
 
 const rootRoute = createRootRoute({
@@ -71,6 +71,16 @@ const roomLayout = layout("rooms", RoomLayout);
 const lobbyLayout = layout("lobby", LobbyLayout);
 const gameLayout = layout("game", GameLayout);
 const authLayout = layout("auth", AuthLayout);
+
+const moderatorLayout = createRoute({
+  getParentRoute: () => appLayout,
+  id: "moderator",
+  component: () => (
+    <AccessGate need="admin">
+      <ModeratorLayout />
+    </AccessGate>
+  ),
+});
 
 const friendsLayout = createRoute({
   getParentRoute: () => appLayout,
@@ -176,15 +186,18 @@ const routeTree = rootRoute.addChildren([
         </AccessGate>
       ),
     }),
-    createRoute({
-      getParentRoute: () => appLayout,
-      path: "/moderation",
-      component: () => (
-        <AccessGate need="admin">
-          <PuzzlesModerationPage />
-        </AccessGate>
-      ),
-    }),
+    moderatorLayout.addChildren([
+      createRoute({
+        getParentRoute: () => moderatorLayout,
+        path: "/moderation",
+        component: ReviewSuggestedPuzzles,
+      }),
+      createRoute({
+        getParentRoute: () => moderatorLayout,
+        path: "/moderation/users",
+        component: ReviewReportedUsers,
+      }),
+    ]),
 
     friendsLayout.addChildren([
       createRoute({
@@ -231,7 +244,7 @@ const routeTree = rootRoute.addChildren([
 
   lobbyLayout.addChildren([
     lobbyPage("/room/$roomId/lobby", RoomLobbyPage),
-    lobbyPage("/room/$roomId/result", RoomLobbyResultPage),
+    lobbyPage("/room/$roomId/results", RoomLobbyResultPage),
     lobbyPage("/room/$roomId/settings", RoomLobbySettingsPage),
   ]),
 

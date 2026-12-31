@@ -1,8 +1,11 @@
-import { profileIconOptions } from "@types";
-import { IconSwatch } from "./IconSwatch";
-import styles from "./components.module.css";
 import type React from "react";
+
+import { profileIconOptions } from "@types";
 import { cx } from "@utils";
+
+import { IconSwatch } from "./IconSwatch";
+
+import styles from "./components.module.css";
 
 interface IconContainerProps {
   label: string;
