@@ -22,10 +22,6 @@ export function UserFriendsNavbar() {
         to={baseURL + "/outgoing"}
         label="Outgoing"
       />
-      <Navigator
-        to="/user/search"
-        label="Search user"
-      />
     </Navbar>
   );
 }

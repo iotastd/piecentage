@@ -9,7 +9,7 @@ export function UserFriendsLayout() {
     <>
       <PageHeader
         title="My friends"
-        align="center"
+        variant="fill"
       />
       <UserFriendsNavbar />
       <Outlet />

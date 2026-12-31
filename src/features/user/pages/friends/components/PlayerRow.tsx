@@ -11,7 +11,6 @@ interface PlayerRowProps {
   children?: React.ReactNode;
   params?: Parameters<typeof userPath>[1];
   search?: { from?: string };
-  // Extra words after the username
   note?: string;
 }
 
@@ -34,7 +33,7 @@ export function PlayerRow({ player, children, params, search, note }: PlayerRowP
         <strong className={styles.displayName}>{player.displayName}</strong>
         <small className={styles.username}>
           @{player.username}
-          {note && ` · ${note}`}
+          {note && ` (${note})`}
         </small>
       </div>
       <div

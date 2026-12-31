@@ -7,6 +7,7 @@ import {
   AccountPageNavigator,
   LandingPageNavigator,
   UserFriendsIncommingPageNavigator,
+  UserSearchNavigator,
 } from "./Navigators";
 
 export function AppNavbar() {
@@ -27,6 +28,7 @@ export function AppNavbar() {
       {!user.isGuest && !friendsPages.includes(pathname) && (
         <UserFriendsIncommingPageNavigator />
       )}
+      {!user.isGuest && friendsPages.includes(pathname) && <UserSearchNavigator />}
       <AccountPageNavigator />
     </Navbar>
   );

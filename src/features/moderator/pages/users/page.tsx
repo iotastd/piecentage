@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MdCheck, MdCheckCircle, MdClose } from "react-icons/md";
+import { MdCheck, MdClose, MdPersonOff } from "react-icons/md";
 
 import { AsyncList, Button, toast } from "@components";
 import { useTitle } from "@hooks";
@@ -30,7 +30,7 @@ export function ReviewReportedUsers() {
       <AsyncList
         query={reports}
         empty="No open reports."
-        EmptyStateIconComponent={MdCheckCircle}
+        EmptyStateIconComponent={MdPersonOff}
         render={(report) => {
           const note = [report.reason.replace("_", " "), report.details]
             .filter(Boolean)

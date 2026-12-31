@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MdBlock, MdLockOpen, MdUndo } from "react-icons/md";
+import { MdBlock, MdPersonOff, MdReportOff, MdUndo } from "react-icons/md";
 
 import { AsyncList, Button, Modal, toast } from "@components";
 import { socialApi } from "@features/user/api";
@@ -61,6 +61,7 @@ export function BlockedModal(props: SafetyModalProps) {
     >
       <AsyncList
         query={blocked}
+        EmptyStateIconComponent={MdPersonOff}
         empty="You haven’t blocked anyone."
         render={(player) => (
           <PlayerRow
@@ -68,8 +69,8 @@ export function BlockedModal(props: SafetyModalProps) {
             player={player}
           >
             <Button
-              icon={MdLockOpen}
-              variant="accent"
+              icon={MdUndo}
+              variant="solid"
               ariaLabel={`Unblock ${player.displayName}`}
               disabled={action.isPending}
               onClick={act(() =>
@@ -105,6 +106,7 @@ export function ReportedModal(props: SafetyModalProps) {
     >
       <AsyncList
         query={reports}
+        EmptyStateIconComponent={MdReportOff}
         empty="You haven’t reported anyone."
         render={(report) => {
           const note = `${report.reason.replace("_", " ")} · ${report.status}`;
@@ -129,7 +131,7 @@ export function ReportedModal(props: SafetyModalProps) {
                 />
               )}
               <Button
-                icon={report.blocked ? MdLockOpen : MdBlock}
+                icon={report.blocked ? Md : MdBlock}
                 variant={report.blocked ? "accent" : "danger-reduced"}
                 ariaLabel={`${report.blocked ? "Unblock" : "Block"} ${player.displayName}`}
                 disabled={action.isPending}

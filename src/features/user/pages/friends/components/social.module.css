@@ -115,6 +115,35 @@
   padding-inline: 1em;
 }
 
+.sectionList{
+  display: flex;
+  flex-direction: column;
+
+  padding: 0.5em 0;
+  margin-bottom: 0.5em;
+
+  border-bottom: var(--size-border-thickness) solid var(--color-surface-raised);
+
+  > div{
+    padding: 0;
+  }
+  > div > div{
+    padding: 0;
+  }
+}
+.friendList{
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+
+  > div{
+    padding: 0;
+  }
+  > div > div{
+    padding: 0;
+  }
+}
+
 @media (min-width: 500px) {
   .item::before {
     border-radius: var(--size-border-radius);

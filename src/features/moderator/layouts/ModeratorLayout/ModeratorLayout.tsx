@@ -11,7 +11,7 @@ export function ModeratorLayout() {
     <>
       <PageHeader
         title="Moderation"
-        subtitle={users ? "Review reported users" : "Review puzzles"}
+        subtitle={users ? "Review reported users" : "Review suggested puzzles"}
         align="left"
         variant="fill"
       />

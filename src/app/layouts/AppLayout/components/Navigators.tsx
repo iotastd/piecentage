@@ -5,6 +5,8 @@ import {
   MdNavigateBefore,
   MdOutlineAccountCircle,
   MdOutlineGroup,
+  MdOutlineSearch,
+  MdSearch,
 } from "react-icons/md";
 import { useLocation } from "@tanstack/react-router";
 
@@ -138,4 +140,14 @@ export function LandingPageNavigator() {
       icons={[MainIcon]}
     />
   );
+}
+
+export function UserSearchNavigator(){
+    return(
+        <Navigator
+          to="/user/search"
+          icons={[MdOutlineSearch, MdSearch]}
+          title="Search for a user"
+        />
+    );
 }

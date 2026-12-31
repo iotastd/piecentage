@@ -11,6 +11,7 @@ import { suggestionApi } from "@features/user/api";
 import { messageOf } from "@features/user/hooks";
 
 import styles from "@features/suggestions/pages/list/sections/sections.module.css";
+import { MdExtensionOff } from "react-icons/md";
 
 function useModeration() {
   const client = useQueryClient();
@@ -128,7 +129,8 @@ export function PuzzlesModerationList() {
   return (
     <AsyncList
       query={pending}
-      empty="Nothing waiting."
+      EmptyStateIconComponent={MdExtensionOff}
+      empty="No puzzles suggested."
       skeletonHeight={8}
       render={(item) => (
         <ReviewItem

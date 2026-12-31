@@ -64,5 +64,11 @@
 @media (min-width: 500px) {
   .header.fill {
     padding-inline: calc((100% - 500px + 2em) / 2);
+
+    * {
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+    }
   }
 }

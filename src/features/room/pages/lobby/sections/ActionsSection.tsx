@@ -46,6 +46,7 @@ export function ActionsSection({ code, me, enough }: ActionsSectionProps) {
         iconPosition={me.isHost ? "right" : "left"}
         disabled={!me.isHost || !enough || start.isPending}
         onClick={() => start.mutate(undefined)}
+        className={styles.actionBtn}
       />
       <div className="container-x center">
         <Button
@@ -54,6 +55,7 @@ export function ActionsSection({ code, me, enough }: ActionsSectionProps) {
           label="Copy room link"
           title="Copy invite link"
           onClick={() => void copyLink()}
+          className={styles.solidBtn}
         />
         <Button
           icon={MdAdd}

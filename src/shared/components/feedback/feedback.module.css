@@ -8,6 +8,8 @@
 .skeleton {
   display: block;
   width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
   border-radius: 0.8rem;
   background: var(--color-surface);
   animation: pulse 0.8s ease-in-out infinite alternate;
