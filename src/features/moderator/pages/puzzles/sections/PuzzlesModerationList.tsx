@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
 import { AsyncList, Button, toast } from "@components";
-import type { Suggestion } from "@types";
-import { cx, timeAgo } from "@utils";
-import { Legend, MiniPie } from "@features/game/components";
-import { SuggestionFields } from "@features/suggestions/components/SuggestionFields";
-import { checkDraft, hasFigures, toDraft, toInput } from "@features/suggestions/utils";
 import { suggestionApi } from "@features/user/api";
+import styles from "@features/suggestions/pages/list/sections/sections.module.css";
+import { Legend, MiniPie } from "@features/game/components";
+import { cx, timeAgo } from "@utils";
+// import { useTitle } from "@hooks";
 import { messageOf } from "@features/user/hooks";
 
 import styles from "@features/suggestions/pages/list/sections/sections.module.css";
